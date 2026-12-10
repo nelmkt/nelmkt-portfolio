@@ -4495,17 +4495,6 @@ html[data-mode="pro"] .cv-card-body h3 {
   outline-offset: 2px;
 }
 
-/* TEMPORARY: Korean translation */
-html[lang="ko"] {
-  --body: "Chakra Petch", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  --pixel: pixel, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", monospace;
-}
-.lang-toggle:lang(ko) {
-  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 5px 9px 6px;
-}
 
 html[data-mode="pro"] .thanks-pro {
   display: block;
@@ -4739,5 +4728,48 @@ html[lang="ar"] .mode-switch button {
   }
   .start-menu .start-choice {
     width: 210px;
+  }
+}
+
+/* phones: smaller icons, more room for text */
+@media (max-width: 560px) {
+  .trophy {
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 14px 14px;
+  }
+  .trophy-icon,
+  .trophy.legendary .trophy-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+  .trophy-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  .highlight-icon {
+    width: 26px;
+    height: 26px;
+  }
+  .highlight-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+  .link {
+    grid-template-columns: 22px 1fr auto;
+    gap: 2px 10px;
+    padding: 9px 12px;
+  }
+  .link .contact-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .to-top {
+    right: 12px;
+    bottom: 12px;
+    padding: 7px 9px;
+    font-size: 9px;
+    gap: 5px;
   }
 }

@@ -31,7 +31,7 @@ export default function Portfolio() {
   useEffect(() => {
     try {
       const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "ar" || saved === "ko") {
+      if (saved === "ar") {
         setLang(saved);
         applyLang(saved);
       }
@@ -39,18 +39,11 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const title = ar ? "نيللي المكتوم" : lang === "ko" ? "넬리 알막툼" : "Nelly Almaktoum";
+    const title = ar ? "نيللي المكتوم" : "Nelly Almaktoum";
     document.title = title;
     const id = setTimeout(() => (document.title = title), 50);
     return () => clearTimeout(id);
-  }, [ar, lang]);
-
-  // TEMPORARY: Korean toggle
-  function switchKo() {
-    const next = lang === "ko" ? "en" : "ko";
-    applyLang(next);
-    setLang(next);
-  }
+  }, [ar]);
 
   function switchLang() {
     const next = ar ? "en" : "ar";
@@ -128,10 +121,6 @@ export default function Portfolio() {
         </button>
         <button type="button" className="lang-toggle" onClick={switchLang} lang={ar ? "en" : "ar"} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>
           {ar ? "EN" : "ع"}
-        </button>
-        {/* TEMPORARY: Korean toggle */}
-        <button type="button" className="lang-toggle ko-toggle" onClick={switchKo} lang={lang === "ko" ? "en" : "ko"} aria-label={lang === "ko" ? "Switch to English" : "한국어로 보기"}>
-          {lang === "ko" ? "EN" : "한"}
         </button>
         <div className="mode-switch" role="group" aria-label="Choose view">
           <button type="button" className="ms-arcade" onClick={() => setMode("arcade")}>
