@@ -16,7 +16,7 @@ export const profile = {
     "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. You'll find my work under Research & projects below.",
   ],
   highlight: "Youngest UN-certified Saudi researcher",
-  highlightDetail: "8 national & international recognitions - 4 national & international awards",
+  highlightDetail: "8 national & international recognitions - 7 national & international awards",
   stats: [
     { label: "CLASS", pro: "Role", value: "ML Researcher - Inventor - Developer" },
     { label: "GUILD", pro: "University", value: "KAU - BS Computer Science - Waed track" },
@@ -127,6 +127,14 @@ export const quests: Quest[] = [
 ];
 
 export const trophies = [
+  {
+    year: "DEC 2026",
+    title: "International Special Awards - SIIF’26",
+    detail: "Three special awards from scientific councils in Taiwan, Hong Kong and Thailand for Wahaj at the Seoul International Invention Fair 2026, including the NRCT Gold Medal for Best International Invention and a Special Medal for Breakthrough Invention. Youngest inventor in the King Abdulaziz University delegation",
+    by: "Seoul International Invention Fair 2026, COEX Seoul",
+    tier: "gold",
+    proof: "https://x.com/nelmkt/status/2130191466756493548",
+  },
   {
     year: "PATENT",
     title: "Patent - Aykah Smart Bin",
