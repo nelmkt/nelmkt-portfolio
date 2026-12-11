@@ -164,16 +164,19 @@ export default function Portfolio() {
                   <span className="ar-plain" lang="ar">{profile.nameAr}</span>
                 </span>
               </h1>
-              <p className="player-headline">
-                {tr(profile.headline)
-                  .split(" - ")
-                  .map((part, i) => (
-                    <span key={part}>
-                      {i > 0 && <span className="hl-sep"> - </span>}
-                      <bdi>{part}</bdi>
-                    </span>
-                  ))}
-              </p>
+              {(() => {
+                const [school, ...badges] = tr(profile.headline).split(" - ");
+                return (
+                  <div className="player-headline">
+                    <p className="hl-school">{school}</p>
+                    <ul className="hl-chips">
+                      {badges.map((b) => (
+                        <li key={b} className="hl-chip"><bdi>{b}</bdi></li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })()}
               <p className="player-tag">{tr(profile.tagline)}</p>
               <div className="highlight">
                 <span className="highlight-icon" aria-hidden="true">
