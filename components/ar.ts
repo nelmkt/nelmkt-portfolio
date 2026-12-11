@@ -78,8 +78,8 @@ export const AR: Record<string, string> = {
   "THANKS FOR PLAYING!": "شكرًا على اللعب!",
   "© 2026 Nelly Almaktoum - Built with Next.js, TypeScript, HTML & CSS": "© 2026 نيللي المكتوم - بُني باستخدام Next.js وTypeScript وHTML وCSS",
 
-  "FCIT Student @ KAU - Waed ’26 - IEEE ’25 - UNCCD COP16 ’24 - Mawhiba Alumna":
-    "طالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز - واعد 2026 - IEEE 2025 - UNCCD COP16 2024 - خريجة موهبة",
+  "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Patent Holder - Mawhiba Alumna":
+    "طالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز (واعد 2026) - SIIF 2026 - UNCCD COP16 2024 - IEEE 2025 - حاصلة على براءة اختراع - خريجة موهبة",
   "Undergraduate researcher and developer working across software, hardware, data and AI/ML.": "باحثة ومطوّرة في مرحلة البكالوريوس، أعمل في البرمجيات والعتاد والبيانات والذكاء الاصطناعي وتعلّم الآلة.",
   "I'm a computer science student at King Abdulaziz University who loves solving problems with code and hardware, from machine learning models and full-stack web apps to Aykah, a solar-powered smart waste bin I designed, built and prototyped end to end.": "أدرس علوم الحاسب في جامعة الملك عبدالعزيز، وأستمتع بحل المشكلات بالبرمجة والعتاد: من نماذج تعلّم الآلة وتطبيقات الويب المتكاملة، إلى «آيكة»، حاوية النفايات الذكية العاملة بالطاقة الشمسية التي صممتها وبنيتها بنفسي من الفكرة حتى النموذج الأولي.",
   "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. My projects are in the Quest Log below.": "تربط أبحاثي الحوسبة بأنظمة من الواقع: مسارات تعلّم آلة قابلة لإعادة الإنتاج، وبيانات الأقمار الصناعية، وإنترنت الأشياء، من قياس الأثر الحقيقي للتشجير الحضري في «وهّاج» إلى رصد تسريبات الأنابيب لحظيًا في «مَعين». أطمح إلى الدكتوراه ومسيرة أكاديمية، وتجد مشاريعي في سجل المشاريع بالأسفل.",

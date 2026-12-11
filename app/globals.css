@@ -4850,3 +4850,18 @@ html[lang="ar"] .mode-switch button {
 
 /* arabic: project name in arabic first, english as a quiet tag */
 .quest-en { font-size: 0.62em; opacity: 0.7; margin-inline-start: 6px; letter-spacing: 0.02em; }
+
+/* headline: school line + achievement chips */
+.player-headline .hl-school { margin: 0 0 8px; font-weight: 600; color: var(--ink-soft); }
+.player-headline .hl-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.player-headline .hl-chip {
+  font-size: 12px; font-weight: 600; line-height: 1; letter-spacing: 0.02em;
+  padding: 6px 10px; border-radius: 999px; white-space: nowrap;
+  color: var(--ink);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border-width: 2px; }
+@media (max-width: 560px) {
+  .player-headline .hl-chip { font-size: 11px; padding: 5px 8px; }
+}
