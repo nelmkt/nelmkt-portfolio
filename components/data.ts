@@ -16,7 +16,7 @@ export const profile = {
     "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. You'll find my work under Research & projects below.",
   ],
   highlight: "Youngest UN-certified Saudi researcher",
-  highlightDetail: "8 national & international recognitions - 7 national & international awards",
+  highlightDetail: "8 national & international recognitions - 9 national & international awards",
   stats: [
     { label: "CLASS", pro: "Role", value: "ML Researcher - Inventor - Developer" },
     { label: "GUILD", pro: "University", value: "KAU - BS Computer Science - Waed track" },
@@ -75,7 +75,7 @@ export const quests: Quest[] = [
   {
     id: "wahaj",
     title: "Wahaj",
-    titleAr: "وهاج",
+    titleAr: "وهّاج",
     status: "MAIN QUEST - JUN–OCT 2026 - RELEASED",
     statusPro: "Jun–Oct 2026 - Released",
     url: "https://github.com/nelmkt/Wahaj-Framework",
@@ -129,8 +129,24 @@ export const quests: Quest[] = [
 export const trophies = [
   {
     year: "DEC 2026",
-    title: "International Special Awards - SIIF’26",
-    detail: "Three special awards from scientific councils in Taiwan, Hong Kong and Thailand for Wahaj at the Seoul International Invention Fair 2026, including the NRCT Gold Medal for Best International Invention and a Special Medal for Breakthrough Invention. Youngest inventor in the King Abdulaziz University delegation",
+    title: "NRCT Gold Medal - SIIF’26",
+    detail: "Gold medal for Best International Invention across the participating countries, awarded to Wahaj at the Seoul International Invention Fair 2026",
+    by: "National Research Council of Thailand (NRCT)",
+    tier: "gold",
+    proof: "https://x.com/nelmkt/status/2130191466756493548",
+  },
+  {
+    year: "DEC 2026",
+    title: "Special Medal for Breakthrough Invention - SIIF’26",
+    detail: "Special medal for a breakthrough invention, awarded to Wahaj at the Seoul International Invention Fair 2026",
+    by: "Seoul International Invention Fair 2026, COEX Seoul",
+    tier: "gold",
+    proof: "https://x.com/nelmkt/status/2130191466756493548",
+  },
+  {
+    year: "DEC 2026",
+    title: "International Special Award - SIIF’26",
+    detail: "Special award for excellence in research and invention from an international scientific council, for Wahaj at the Seoul International Invention Fair 2026. Youngest inventor in the King Abdulaziz University delegation",
     by: "Seoul International Invention Fair 2026, COEX Seoul",
     tier: "gold",
     proof: "https://x.com/nelmkt/status/2130191466756493548",
@@ -273,7 +289,6 @@ export const party = [
   { role: "Tech Department Vice Leader", where: "Programming Club, 2027 term", when: "Oct 2026 – now" },
   { role: "Tech Department Vice Leader", where: "Microsoft Learn Student Ambassadors Club (LSAC), KAU", when: "Oct 2026 – now" },
   { role: "CM Experience Member", where: "Google Developer Groups, KAU", when: "Oct 2026 – now" },
-  { role: "Organizer & Event Coordinator", where: "English Language Olympiad (ELO), KAU", when: "Oct 2026" },
   { role: "Project Coordinator, Talks X", where: "Engineering Day 2027, KAU", when: "Sep 2026 – now" },
   { role: "Layout & Design Specialist", where: "Engineering Day 2027 Planning Department", when: "Aug 2026 – now" },
   { role: "Member", where: "Scientific Research Club, KAU", when: "Sep 2026 – now" },
