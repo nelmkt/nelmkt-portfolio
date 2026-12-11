@@ -323,10 +323,12 @@ export default function Portfolio() {
                   <PixelIcon name={t.tier === "legendary" ? "star" : t.tier === "patent" ? "scroll" : "trophy"} size={26} />
                 </span>
                 <div className="trophy-body">
-                  <p className="trophy-year">
-                    <Dual a={`ACHIEVEMENT UNLOCKED${t.tier === "legendary" ? " - LEGENDARY" : ""}`} p={t.tier === "patent" ? "Patent" : t.tier === "legendary" ? "Distinction" : "Award"} />
-                  </p>
                   <h3>{tr(t.title)}</h3>
+                  {t.medal && (
+                    <p className="trophy-medal">
+                      <PixelIcon name="star" size={10} /> {tr(t.medal)}
+                    </p>
+                  )}
                   <p className="trophy-detail">{tr(t.detail)}</p>
                 </div>
                 <div className="trophy-meta">
