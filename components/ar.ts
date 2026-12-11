@@ -76,7 +76,7 @@ export const AR: Record<string, string> = {
   "The quickest way to reach me is LinkedIn or email. I work in Arabic and English.": "أسرع طريقة للتواصل معي هي LinkedIn أو البريد الإلكتروني، وأعمل باللغتين العربية والإنجليزية.",
   "End of file - for now.": "نهاية الملف، حتى الآن.",
   "THANKS FOR PLAYING!": "شكرًا على اللعب!",
-  "© 2026 Nelly Almaktoum - Built with Next.js, TypeScript, HTML & CSS": "© 2026 نيللي المكتوم - بُني باستخدام Next.js وTypeScript وHTML وCSS",
+  "© 2027 Nelly Almaktoum - Built with Next.js, TypeScript, HTML & CSS": "© 2027 نيللي المكتوم - بُني باستخدام Next.js وTypeScript وHTML وCSS",
 
   "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Patent Holder - Mawhiba Alumna":
     "طالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز (واعد 2026) - SIIF 2026 - UNCCD COP16 2024 - IEEE 2025 - حاصلة على براءة اختراع - خريجة موهبة",
