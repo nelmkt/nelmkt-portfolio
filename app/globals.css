@@ -4847,3 +4847,6 @@ html[lang="ar"] .mode-switch button {
     gap: 8px 5px;
   }
 }
+
+/* arabic: project name in arabic first, english as a quiet tag */
+.quest-en { font-size: 0.62em; opacity: 0.7; margin-inline-start: 6px; letter-spacing: 0.02em; }

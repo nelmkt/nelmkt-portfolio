@@ -271,7 +271,11 @@ export default function Portfolio() {
                   </p>
                   <h3>
                     <a href={q.url} target="_blank" rel="noreferrer">
-                      {q.title} <span className="quest-ar">- <PixelText text={q.titleAr} size={16} scale={2} /><span className="ar-plain" lang="ar">{q.titleAr}</span></span>
+                      {ar ? (
+                        <><span lang="ar">{q.titleAr}</span> <span className="quest-ar quest-en" lang="en" dir="ltr">{q.title}</span></>
+                      ) : (
+                        <>{q.title} <span className="quest-ar">- <PixelText text={q.titleAr} size={16} scale={2} /><span className="ar-plain" lang="ar">{q.titleAr}</span></span></>
+                      )}
                     </a>
                   </h3>
                   <p>{tr(q.summary)}</p>
