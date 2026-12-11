@@ -135,6 +135,7 @@ export const cv = {
   ] as CvEntry[],
 
   moreAwards: [
+    { lead: "Three International Special Awards, Seoul International Invention Fair (SIIF) 2026", text: "for Wahaj, incl. the NRCT Gold Medal for Best International Invention and a Special Medal for Breakthrough Invention", date: "Dec 2026" },
     { lead: "Bronze Medal, International Invention, Innovation & Entrepreneurship Idea Competition 2026 (i3EC’26)", text: "representing King Abdulaziz University with Aykah; recognized by the Malaysia Innovation, Invention & Creativity Association (MIICA)", date: "Nov 2026" },
     { lead: "Poster Finalist, Saudi HPC/AI Conference 2026", text: "KAUST, student poster session: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "Nov 2026" },
     { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
@@ -167,7 +168,6 @@ export const cv = {
   ] as CvLine[],
 
   submissions: [
-    { lead: "Seoul International Invention Fair (SIIF) 2026, COEX, Seoul", text: "nominated by King Abdulaziz University to exhibit Wahaj", date: "Dec 2026" },
     { lead: "Global Sustainability Challenge 2026–27 (Stanford Doerr School of Sustainability and partner universities)", text: "submitted (team 1330)", date: "Oct 2026" },
     { lead: "KAUST Academy Artificial Intelligence Specialization 2026/27", text: "application submitted, under review", date: "Oct 2026" },
     { lead: "2nd International Online Conference on Environments (IOCE 2027), MDPI", text: "abstract submitted (Sciforum-215772)", date: "Oct 2026" },
@@ -314,6 +314,7 @@ export const cvAr: typeof cv = {
   ],
 
   moreAwards: [
+    { lead: "ثلاث جوائز دولية خاصة، معرض سيول الدولي للاختراعات (SIIF) 2026", text: "عن وهّاج، منها ذهبية NRCT لأفضل اختراع دولي", date: "ديسمبر 2026" },
     { lead: "الميدالية البرونزية، i3EC’26 (ماليزيا)", text: "ممثلةً جامعة الملك عبدالعزيز بآيكة، مع تكريم من MIICA", date: "نوفمبر 2026" },
     { lead: "متأهلة للنهائيات في جلسة الملصقات، مؤتمر الحوسبة عالية الأداء والذكاء الاصطناعي السعودي 2026", text: "كاوست: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "نوفمبر 2026" },
     { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
@@ -346,7 +347,6 @@ export const cvAr: typeof cv = {
   ],
 
   submissions: [
-    { lead: "معرض سيول الدولي للاختراعات (SIIF) 2026", text: "ترشيح من الجامعة لعرض وهّاج", date: "ديسمبر 2026" },
     { lead: "تحدي الاستدامة العالمي 2026–27 (كلية دور للاستدامة بجامعة ستانفورد وجامعات شريكة)", text: "تم التقديم (الفريق 1330)", date: "أكتوبر 2026" },
     { lead: "تخصص الذكاء الاصطناعي في أكاديمية كاوست 2026/27", text: "تم التقديم، قيد المراجعة", date: "أكتوبر 2026" },
     { lead: "المؤتمر الدولي الثاني الإلكتروني للبيئات (IOCE 2027)، MDPI", text: "تم تقديم الملخص (Sciforum-215772)", date: "أكتوبر 2026" },

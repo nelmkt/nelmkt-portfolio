@@ -4773,3 +4773,77 @@ html[lang="ar"] .mode-switch button {
     gap: 5px;
   }
 }
+
+/* phones: calmer, less crowded top bar */
+@media (max-width: 560px) {
+  .hud {
+    gap: 8px 6px;
+  }
+  .hud-nav a .code {
+    display: none;
+  }
+  .hud-nav {
+    gap: 2px;
+  }
+  .hud-nav a {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
+  .lang-toggle {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  .lang-toggle:lang(ar) {
+    font-size: 12px;
+    padding: 0 6px 2px;
+  }
+  .mode-switch button {
+    padding: 5px 6px;
+    font-size: 9px;
+  }
+  html[data-mode="pro"] .hud-logo {
+    font-size: 14px;
+  }
+  html[data-mode="pro"] .theme-toggle {
+    width: 28px;
+    height: 28px;
+  }
+  html[data-mode="pro"] .theme-toggle svg {
+    width: 13px;
+    height: 13px;
+  }
+  html[data-mode="pro"] .lang-toggle {
+    height: 28px;
+  }
+  html[data-mode="pro"] .mode-switch {
+    padding: 2px;
+  }
+  html[data-mode="pro"] .mode-switch button {
+    padding: 4px 8px;
+    font-size: 10.5px;
+  }
+  html[data-mode="pro"] .hud-nav a {
+    font-size: 13px;
+    padding: 6px 7px;
+  }
+}
+@media (max-width: 560px) {
+  html[data-mode="pro"] .hud-logo {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 400px) {
+  html[data-mode="pro"] .mode-switch button {
+    padding: 4px 6px;
+    font-size: 10px;
+  }
+  .hud {
+    gap: 8px 5px;
+  }
+}
