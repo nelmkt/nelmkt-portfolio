@@ -15,7 +15,7 @@ import StartScreen from "./StartScreen";
 import { type Lang, LangContext, LANG_KEY, applyLang, translate, useT } from "./lang";
 import { setMode, toggleTheme } from "./mode";
 import { cvPage, cvPdfs } from "./cv";
-import { academy, languages, links, party, profile, quests, sideQuests, skillTree, stages, trophies } from "./data";
+import { academy, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
 
 const STORE_KEY = "nelmkt-collected";
 
@@ -346,7 +346,7 @@ export default function Portfolio() {
         </section>
 
         <section id="academy" className="stage">
-          <StageTag code="1-5" label="ACADEMY & SIDE QUESTS" pro="Education & activities" />
+          <StageTag code="1-5" label="ACADEMY" pro="Education" />
           <div className="academy">
             {academy.map((a, i) => (
               <div key={a.school} className="box school ramp" style={ramp(i, academy.length)}>
@@ -357,20 +357,6 @@ export default function Portfolio() {
               </div>
             ))}
           </div>
-          <h3 className="sub-tag"><Dual a="SIDE QUESTS CLEARED" p="Programs & certificates" /></h3>
-          <ul className="side-quests">
-            {sideQuests.map((s, i) => (
-              <li key={s.title} className="box side ramp" style={ramp(i, sideQuests.length)}>
-                <span className="side-check"><PixelIcon name="check" size={14} /></span>
-                <div>
-                  <h4>{tr(s.title)}</h4>
-                  <p>
-                    {s.by ? `${tr(s.by)} - ${tr(s.when)}` : tr(s.when)}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
         <section id="skills" className="stage">
