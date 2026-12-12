@@ -314,15 +314,6 @@ export const academy = [
   },
 ];
 
-export const sideQuests: { title: string; by?: string; when: string }[] = [
-  { title: "Miyahthon 2027", by: "Saudi Water Authority", when: "2027" },
-  { title: "2nd Conference on Sustainability and Quality of Life - Research paper", by: "King Abdulaziz University", when: "2026" },
-  { title: "Hackathon Al Hareeq", by: "Ministry of Environment, Water & Agriculture", when: "Dec 2025" },
-  { title: "Consulting Championship 2025", by: "Aramco", when: "Dec 2025" },
-  { title: "The 2nd Scientific Forum", by: "King Abdulaziz University", when: "Nov 2025" },
-  { title: "Organizing Waed’s Annual Introductory Meeting & Workshop", by: "King Abdulaziz University", when: "Sep 2026" },
-];
-
 export const links = [
   { label: "LinkedIn", value: "in/nelmkt", url: "https://www.linkedin.com/in/nelmkt/" },
   { label: "Email", value: "nelly@nelmkt.com", url: "mailto:nelly@nelmkt.com" },
