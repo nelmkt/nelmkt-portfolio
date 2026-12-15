@@ -43,7 +43,7 @@ const arabicHeading = localFont({
 export const metadata: Metadata = {
   title: "Nelly Almaktoum (نيللي المكتوم) - Youngest Saudi UN Researcher",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector with Aykah, her patented solar-powered smart bin. She also won the UNCCD COP16 Young Researchers Award at 16. A computer science researcher at King Abdulaziz University, she won three international special awards and two medals at SIIF 2026, including the NRCT Gold Medal for Best International Invention.",
+    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector. She won the UNCCD COP16 Young Researchers Award at 16 for Aykah, her patented solar-powered smart bin. A computer science researcher at King Abdulaziz University, she won three international special awards and two medals at SIIF 2026, including the NRCT Gold Medal for Best International Invention.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],

@@ -16,7 +16,7 @@ export const profile = {
     "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. You'll find my work under Research & projects below.",
   ],
   highlight: "Youngest Saudi UN Researcher",
-  highlightDetail: "Title for excellence in research in the technology sector, for Aykah - 9 national & international awards",
+  highlightDetail: "Title for excellence in research in the technology sector - 9 national & international awards",
   stats: [
     { label: "CLASS", pro: "Role", value: "ML Researcher - Inventor - Developer" },
     { label: "GUILD", pro: "University", value: "KAU - BS Computer Science - Waed track" },
@@ -130,7 +130,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "UN TITLE",
     title: "Youngest Saudi UN Researcher",
-    detail: "Title for excellence in research in the technology sector, won for my research on Aykah",
+    detail: "Title for excellence in research in the technology sector",
     by: "United Nations",
     tier: "legendary",
   },
