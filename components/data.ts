@@ -15,8 +15,8 @@ export const profile = {
     "I'm a computer science student at King Abdulaziz University who loves solving problems with code and hardware, from machine learning models and full-stack web apps to Aykah, a solar-powered smart waste bin I designed, built and prototyped end to end.",
     "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. You'll find my work under Research & projects below.",
   ],
-  highlight: "Youngest UN-certified Saudi researcher",
-  highlightDetail: "8 national & international recognitions - 9 national & international awards",
+  highlight: "Youngest Saudi UN Researcher",
+  highlightDetail: "Title for excellence in research in the technology sector, for Aykah - 9 national & international awards",
   stats: [
     { label: "CLASS", pro: "Role", value: "ML Researcher - Inventor - Developer" },
     { label: "GUILD", pro: "University", value: "KAU - BS Computer Science - Waed track" },
@@ -126,12 +126,27 @@ export const quests: Quest[] = [
   },
 ];
 
-export const trophies = [
+export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string }[] = [
+  {
+    year: "UN TITLE",
+    title: "Youngest Saudi UN Researcher",
+    detail: "Title for excellence in research in the technology sector, won for my research on Aykah",
+    by: "United Nations",
+    tier: "legendary",
+  },
+  {
+    year: "DEC 2024",
+    title: "Young Researchers Award - Modern Technologies",
+    proof: "/proof/unccd-cop16-young-researchers.jpg",
+    detail:
+      "Selected by an international panel and received at 16 for Aykah (youngest of 209 researchers and professors from 36 countries)",
+    by: "United Nations Convention to Combat Desertification (UNCCD COP16)",
+    tier: "legendary",
+  },
   {
     year: "DEC 2026",
     title: "International Special Award (Thailand) - SIIF’26",
-    medal: "Gold Medal for Best International Invention",
-    detail: "Representing Saudi Arabia: special award from the National Research Council of Thailand for Wahaj at the Seoul International Invention Fair 2026, naming it the best international invention across the participating countries",
+    detail: "Representing Saudi Arabia: special award from the National Research Council of Thailand for Wahaj at the Seoul International Invention Fair 2026",
     by: "National Research Council of Thailand (NRCT)",
     tier: "gold",
     proof: "https://x.com/nelmkt/status/2130191466756493548",
@@ -139,8 +154,7 @@ export const trophies = [
   {
     year: "DEC 2026",
     title: "International Special Award (Taiwan) - SIIF’26",
-    medal: "Special Medal for Breakthrough Invention",
-    detail: "Representing Saudi Arabia: special award from a Taiwanese scientific council for Wahaj at the Seoul International Invention Fair 2026, recognising it as a breakthrough invention",
+    detail: "Representing Saudi Arabia: special award from a Taiwanese scientific council for Wahaj at the Seoul International Invention Fair 2026",
     by: "Taiwan - Seoul International Invention Fair 2026",
     tier: "gold",
     proof: "https://x.com/nelmkt/status/2130191466756493548",
@@ -150,6 +164,22 @@ export const trophies = [
     title: "International Special Award (Hong Kong) - SIIF’26",
     detail: "Representing Saudi Arabia: special award for excellence in research and invention from a Hong Kong scientific council, for Wahaj at the Seoul International Invention Fair 2026. Youngest inventor in the King Abdulaziz University delegation",
     by: "Hong Kong - Seoul International Invention Fair 2026",
+    tier: "gold",
+    proof: "https://x.com/nelmkt/status/2130191466756493548",
+  },
+  {
+    year: "DEC 2026",
+    title: "Gold Medal for Best International Invention - SIIF’26",
+    detail: "Representing Saudi Arabia: gold medal from the National Research Council of Thailand naming Wahaj the best international invention across the participating countries at the Seoul International Invention Fair 2026",
+    by: "National Research Council of Thailand (NRCT)",
+    tier: "gold",
+    proof: "https://x.com/nelmkt/status/2130191466756493548",
+  },
+  {
+    year: "DEC 2026",
+    title: "Special Medal for Breakthrough Invention - SIIF’26",
+    detail: "Representing Saudi Arabia: special medal from a Taiwanese scientific council recognising Wahaj as a breakthrough invention at the Seoul International Invention Fair 2026",
+    by: "Taiwan - Seoul International Invention Fair 2026",
     tier: "gold",
     proof: "https://x.com/nelmkt/status/2130191466756493548",
   },
@@ -215,15 +245,6 @@ export const trophies = [
       "3rd place for best technological innovation in the Ideathon at the 22nd International Learning and Technology Conference (Effat University), as presenter and team lead of five",
     by: "IEEE",
     tier: "silver",
-  },
-  {
-    year: "DEC 2024",
-    title: "Young Researchers Award - Modern Technologies",
-    proof: "/proof/unccd-cop16-young-researchers.jpg",
-    detail:
-      "Selected by an international panel and received at 16, making me the youngest UN-certified Saudi researcher (youngest of 209 researchers and professors from 36 countries)",
-    by: "United Nations Convention to Combat Desertification (UNCCD COP16)",
-    tier: "legendary",
   },
   {
     year: "NATIONAL",

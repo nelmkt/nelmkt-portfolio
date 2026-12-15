@@ -41,16 +41,16 @@ const arabicHeading = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nelly Almaktoum (نيللي المكتوم) - ML Researcher & Inventor",
+  title: "Nelly Almaktoum (نيللي المكتوم) - Youngest Saudi UN Researcher",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) is a Saudi undergraduate researcher at King Abdulaziz University working on machine learning, AI and green technology, and the inventor of Aykah, a patented solar-powered IoT smart waste bin.",
+    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector with Aykah, her patented solar-powered smart bin. She also won the UNCCD COP16 Young Researchers Award at 16. A computer science researcher at King Abdulaziz University, she won three international special awards and two medals at SIIF 2026, including the NRCT Gold Medal for Best International Invention.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],
-  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "Saudi researcher"],
+  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest Saudi UN researcher", "أصغر باحثة سعودية في الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "Saudi researcher"],
   openGraph: {
-    title: "Nelly Almaktoum",
-    description: "ML researcher and inventor at King Abdulaziz University. Press start.",
+    title: "Nelly Almaktoum - Youngest Saudi UN Researcher",
+    description: "Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
     url: "https://nelmkt.com",
     siteName: "Nelly Almaktoum",
     type: "website",
@@ -65,8 +65,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nelly Almaktoum",
-    description: "ML researcher and inventor at King Abdulaziz University. Press start.",
+    title: "Nelly Almaktoum - Youngest Saudi UN Researcher",
+    description: "Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
     images: ["/og.png"],
   },
   icons: { icon: "/favicon.svg" },
