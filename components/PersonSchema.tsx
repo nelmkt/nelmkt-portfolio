@@ -12,8 +12,14 @@ const person = {
   image: "https://nelmkt.com/portrait.jpg",
   jobTitle: "ML Researcher & Inventor",
   disambiguatingDescription: "Youngest Saudi UN researcher",
+  subjectOf: {
+    "@type": "NewsArticle",
+    headline: "How curiosity led a Saudi teenager to develop a UN award-winning smart waste management solution",
+    publisher: { "@type": "Organization", name: "Saudi Gazette" },
+    url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution",
+  },
   description:
-    "Youngest Saudi UN researcher, a title won for excellence in research in the technology sector. Winner of the UNCCD COP16 Young Researchers Award at 16 for Aykah, a patented solar-powered IoT smart bin. Computer science researcher at King Abdulaziz University working on machine learning, remote sensing and IoT.",
+    "Youngest Saudi UN researcher (أصغر باحثة سعودية في الأمم المتحدة), a title won for excellence in research in the technology sector. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; winner of the UNCCD COP16 Young Researchers Award at 16 and of three international special awards and two medals at the Seoul International Invention Fair 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
@@ -54,6 +60,7 @@ const page = {
   "@id": "https://nelmkt.com/#profile",
   url: "https://nelmkt.com/",
   name: "Nelly Almaktoum - نيللي المكتوم",
+  description: "Portfolio of Nelly Almaktoum, the youngest Saudi UN researcher.",
   mainEntity: { "@id": "https://nelmkt.com/#person" },
   isPartOf: { "@id": "https://nelmkt.com/#website" },
 };

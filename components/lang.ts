@@ -19,11 +19,14 @@ export function useT() {
   return (s: string) => translate(lang, s);
 }
 
+export const TITLE_EN = "Nelly Almaktoum - Youngest Saudi UN Researcher";
+export const TITLE_AR = "نيللي المكتوم - أصغر باحثة سعودية في الأمم المتحدة";
+
 export function applyLang(lang: Lang) {
   const d = document.documentElement;
   d.lang = lang;
   d.dir = lang === "ar" ? "rtl" : "ltr";
-  document.title = lang === "ar" ? "نيللي المكتوم" : "Nelly Almaktoum";
+  document.title = lang === "ar" ? TITLE_AR : TITLE_EN;
   try {
     localStorage.setItem(LANG_KEY, lang);
   } catch {}
