@@ -13,7 +13,7 @@ const person = {
   jobTitle: "ML Researcher & Inventor",
   disambiguatingDescription: "Youngest Saudi UN researcher",
   description:
-    "Youngest Saudi UN researcher, a title won for excellence in research in the technology sector with Aykah, a patented solar-powered IoT smart bin. Winner of the UNCCD COP16 Young Researchers Award at 16. Computer science researcher at King Abdulaziz University working on machine learning, remote sensing and IoT.",
+    "Youngest Saudi UN researcher, a title won for excellence in research in the technology sector. Winner of the UNCCD COP16 Young Researchers Award at 16 for Aykah, a patented solar-powered IoT smart bin. Computer science researcher at King Abdulaziz University working on machine learning, remote sensing and IoT.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
