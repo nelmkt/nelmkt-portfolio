@@ -19,8 +19,8 @@ export function useT() {
   return (s: string) => translate(lang, s);
 }
 
-export const TITLE_EN = "Nelly Almaktoum - Youngest Saudi UN Researcher";
-export const TITLE_AR = "نيللي المكتوم - أصغر باحثة سعودية في الأمم المتحدة";
+export const TITLE_EN = "Nelly Almaktoum - Youngest Saudi UN Researcher, 9 Awards";
+export const TITLE_AR = "نيللي المكتوم - أصغر باحثة سعودية في الأمم المتحدة، 9 جوائز";
 
 export function applyLang(lang: Lang) {
   const d = document.documentElement;

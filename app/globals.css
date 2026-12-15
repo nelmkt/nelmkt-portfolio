@@ -4868,3 +4868,27 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
 
 /* medal line under a trophy title */
 .trophy-medal { display: flex; align-items: center; gap: 6px; margin: 2px 0 6px; font-size: 13px; font-weight: 700; color: var(--gold, #f5c542); }
+
+.award-count {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.award-count b {
+  font-size: 20px;
+  color: var(--ink);
+  margin-inline-end: 3px;
+}
+.group-count {
+  display: inline-block;
+  margin-inline-start: 8px;
+  padding: 0 7px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.85em;
+}

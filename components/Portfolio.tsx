@@ -185,6 +185,16 @@ export default function Portfolio() {
                 <div>
                   <p className="highlight-title">{tr(profile.highlight)}</p>
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
+                  <ul className="award-count">
+                    {[
+                      [trophies.filter((t) => t.group === "award").length, "awards"],
+                      [trophies.filter((t) => /medal/i.test(t.title)).length, "medals"],
+                      [trophies.filter((t) => t.group === "honour").length, "honours"],
+                      [1, "patent"],
+                    ].map(([n, w]) => (
+                      <li key={w}><b>{n}</b> {tr(String(w))}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
               <dl className="box stats">
@@ -323,7 +333,7 @@ export default function Portfolio() {
             const list = trophies.filter((t) => t.group === g);
             return (
               <div key={g} className="trophy-group">
-                <h3 className="sub-tag"><Dual a={a} p={p} /></h3>
+                <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count">{list.length}</span></h3>
                 <ol className="trophies">
                   {list.map((t, i) => (
                     <li key={t.title} className={`box trophy ramp ${t.tier}`} style={ramp(i, list.length)}>

@@ -41,16 +41,16 @@ const arabicHeading = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nelly Almaktoum - Youngest Saudi UN Researcher | نيللي المكتوم أصغر باحثة سعودية في الأمم المتحدة",
+  title: "Nelly Almaktoum - Youngest Saudi UN Researcher, 9 Awards | نيللي المكتوم أصغر باحثة سعودية في الأمم المتحدة",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. Her awards include the UNCCD COP16 Young Researchers Award at 16, three international special awards and two medals at SIIF 2026 (among them the NRCT Gold Medal for Best International Invention), i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
+    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. She has won 9 national and international awards, 3 of them medals, including the UNCCD COP16 Young Researchers Award at 16, three international special awards and two medals at SIIF 2026 (among them the NRCT Gold Medal for Best International Invention), i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],
   keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest Saudi UN researcher", "youngest Saudi researcher at the UN", "who is the youngest Saudi UN researcher", "أصغر باحثة سعودية في الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "Saudi researcher"],
   openGraph: {
     title: "Nelly Almaktoum - Youngest Saudi UN Researcher",
-    description: "Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
+    description: "Youngest Saudi UN Researcher with 9 national and international awards, 3 of them medals. Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
     url: "https://nelmkt.com",
     siteName: "Nelly Almaktoum",
     type: "website",
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nelly Almaktoum - Youngest Saudi UN Researcher",
-    description: "Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
+    description: "Youngest Saudi UN Researcher with 9 national and international awards, 3 of them medals. Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
     images: ["/og.png"],
   },
   icons: { icon: "/favicon.svg" },
