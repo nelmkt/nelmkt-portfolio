@@ -135,9 +135,12 @@ export const cv = {
   ] as CvEntry[],
 
   moreAwards: [
-    { lead: "International Special Award (Thailand), SIIF 2026", text: "with the NRCT Gold Medal for Best International Invention, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
-    { lead: "International Special Award (Taiwan), SIIF 2026", text: "with the Special Medal for Breakthrough Invention, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
+    { lead: "Youngest Saudi UN Researcher", text: "title for excellence in research in the technology sector" },
+    { lead: "International Special Award (Thailand), SIIF 2026", text: "National Research Council of Thailand, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
+    { lead: "International Special Award (Taiwan), SIIF 2026", text: "for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Hong Kong), SIIF 2026", text: "for Wahaj, representing Saudi Arabia; youngest inventor in the KAU delegation", date: "Dec 2026" },
+    { lead: "Gold Medal for Best International Invention, SIIF 2026", text: "NRCT, for Wahaj", date: "Dec 2026" },
+    { lead: "Special Medal for Breakthrough Invention, SIIF 2026", text: "Taiwan, for Wahaj", date: "Dec 2026" },
     { lead: "Bronze Medal, International Invention, Innovation & Entrepreneurship Idea Competition 2026 (i3EC’26)", text: "representing King Abdulaziz University with Aykah; recognized by the Malaysia Innovation, Invention & Creativity Association (MIICA)", date: "Nov 2026" },
     { lead: "Poster Finalist, Saudi HPC/AI Conference 2026", text: "KAUST, student poster session: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "Nov 2026" },
     { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
@@ -316,9 +319,12 @@ export const cvAr: typeof cv = {
   ],
 
   moreAwards: [
-    { lead: "جائزة دولية خاصة (تايلند)، SIIF 2026", text: "ميدالية NRCT الذهبية لأفضل اختراع دولي، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
-    { lead: "جائزة دولية خاصة (تايوان)، SIIF 2026", text: "الميدالية الخاصة للاختراع الثوري، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
+    { lead: "أصغر باحثة سعودية في الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية" },
+    { lead: "جائزة دولية خاصة (تايلند)، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
+    { lead: "جائزة دولية خاصة (تايوان)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (هونغ كونغ)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية، وأصغر مخترعة في وفد الجامعة", date: "ديسمبر 2026" },
+    { lead: "الميدالية الذهبية لأفضل اختراع دولي، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج", date: "ديسمبر 2026" },
+    { lead: "الميدالية الخاصة للاختراع الثوري، SIIF 2026", text: "تايوان، عن وهّاج", date: "ديسمبر 2026" },
     { lead: "الميدالية البرونزية، i3EC’26 (ماليزيا)", text: "ممثلةً جامعة الملك عبدالعزيز بآيكة، مع تكريم من MIICA", date: "نوفمبر 2026" },
     { lead: "متأهلة للنهائيات في جلسة الملصقات، مؤتمر الحوسبة عالية الأداء والذكاء الاصطناعي السعودي 2026", text: "كاوست: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "نوفمبر 2026" },
     { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
