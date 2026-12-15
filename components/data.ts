@@ -3,7 +3,7 @@ export const profile = {
   name: "Nelly Almaktoum",
   nameAr: "نيللي المكتوم",
   handle: "nelmkt",
-  headline: "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Patent Holder - Mawhiba Alumna",
+  headline: "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Patent Holder - American Diploma - Mawhiba Alumna",
   tagline:
     "Undergraduate researcher and developer working across software, hardware, data and AI/ML.",
   about: [
