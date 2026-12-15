@@ -12,7 +12,7 @@ import PixelIcon from "./PixelIcon";
 import PixelText from "./PixelText";
 import RunnerGame from "./RunnerGame";
 import StartScreen from "./StartScreen";
-import { type Lang, LangContext, LANG_KEY, applyLang, translate, useT } from "./lang";
+import { type Lang, LangContext, LANG_KEY, TITLE_AR, TITLE_EN, applyLang, translate, useT } from "./lang";
 import { setMode, toggleTheme } from "./mode";
 import { cvPage, cvPdfs } from "./cv";
 import { academy, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
@@ -39,7 +39,7 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
-    const title = ar ? "نيللي المكتوم" : "Nelly Almaktoum";
+    const title = ar ? TITLE_AR : TITLE_EN;
     document.title = title;
     const id = setTimeout(() => (document.title = title), 50);
     return () => clearTimeout(id);
@@ -316,33 +316,44 @@ export default function Portfolio() {
 
         <section id="trophies" className="stage">
           <StageTag code="1-4" label="TROPHY ROOM" pro="Recognition" />
-          <ol className="trophies">
-            {trophies.map((t, i) => (
-              <li key={t.title} className={`box trophy ramp ${t.tier}`} style={ramp(i, trophies.length)}>
-                <span className="trophy-icon" aria-hidden="true">
-                  <PixelIcon name={t.tier === "legendary" ? "star" : t.tier === "patent" ? "scroll" : "trophy"} size={26} />
-                </span>
-                <div className="trophy-body">
-                  <h3>{tr(t.title)}</h3>
-                  {t.medal && (
-                    <p className="trophy-medal">
-                      <PixelIcon name="star" size={10} /> {tr(t.medal)}
-                    </p>
-                  )}
-                  <p className="trophy-detail">{tr(t.detail)}</p>
-                </div>
-                <div className="trophy-meta">
-                  <span className="trophy-date">{tr(t.year)}</span>
-                  <span className="trophy-by">{tr(t.by)}</span>
-                  {t.proof && (
-                    <a className="trophy-proof" href={t.proof} target="_blank" rel="noopener noreferrer">
-                      {tr("View proof")} ↗
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
+          {([
+            ["award", "AWARDS & MEDALS", "Awards & medals"],
+            ["honour", "HONOURS", "Honours & recognition"],
+          ] as const).map(([g, a, p]) => {
+            const list = trophies.filter((t) => t.group === g);
+            return (
+              <div key={g} className="trophy-group">
+                <h3 className="sub-tag"><Dual a={a} p={p} /></h3>
+                <ol className="trophies">
+                  {list.map((t, i) => (
+                    <li key={t.title} className={`box trophy ramp ${t.tier}`} style={ramp(i, list.length)}>
+                      <span className="trophy-icon" aria-hidden="true">
+                        <PixelIcon name={t.tier === "legendary" ? "star" : t.tier === "patent" ? "scroll" : "trophy"} size={26} />
+                      </span>
+                      <div className="trophy-body">
+                        <h3>{tr(t.title)}</h3>
+                        {t.medal && (
+                          <p className="trophy-medal">
+                            <PixelIcon name="star" size={10} /> {tr(t.medal)}
+                          </p>
+                        )}
+                        <p className="trophy-detail">{tr(t.detail)}</p>
+                      </div>
+                      <div className="trophy-meta">
+                        <span className="trophy-date">{tr(t.year)}</span>
+                        <span className="trophy-by">{tr(t.by)}</span>
+                        {t.proof && (
+                          <a className="trophy-proof" href={t.proof} target="_blank" rel="noopener noreferrer">
+                            {tr("View proof")} ↗
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            );
+          })}
         </section>
 
         <section id="academy" className="stage">

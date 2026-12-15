@@ -126,10 +126,11 @@ export const quests: Quest[] = [
   },
 ];
 
-export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string }[] = [
+export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string; group: "award" | "honour" }[] = [
   {
     year: "UN TITLE",
     title: "Youngest Saudi UN Researcher",
+    group: "honour",
     detail: "Title for excellence in research in the technology sector",
     by: "United Nations",
     tier: "legendary",
@@ -137,6 +138,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2024",
     title: "Young Researchers Award - Modern Technologies",
+    group: "award",
     proof: "/proof/unccd-cop16-young-researchers.jpg",
     detail:
       "Selected by an international panel and received at 16 for Aykah (youngest of 209 researchers and professors from 36 countries)",
@@ -146,6 +148,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2026",
     title: "International Special Award (Thailand) - SIIF’26",
+    group: "award",
     detail: "Representing Saudi Arabia: special award from the National Research Council of Thailand for Wahaj at the Seoul International Invention Fair 2026",
     by: "National Research Council of Thailand (NRCT)",
     tier: "gold",
@@ -154,6 +157,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2026",
     title: "International Special Award (Taiwan) - SIIF’26",
+    group: "award",
     detail: "Representing Saudi Arabia: special award from a Taiwanese scientific council for Wahaj at the Seoul International Invention Fair 2026",
     by: "Taiwan - Seoul International Invention Fair 2026",
     tier: "gold",
@@ -162,6 +166,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2026",
     title: "International Special Award (Hong Kong) - SIIF’26",
+    group: "award",
     detail: "Representing Saudi Arabia: special award for excellence in research and invention from a Hong Kong scientific council, for Wahaj at the Seoul International Invention Fair 2026. Youngest inventor in the King Abdulaziz University delegation",
     by: "Hong Kong - Seoul International Invention Fair 2026",
     tier: "gold",
@@ -170,6 +175,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2026",
     title: "Gold Medal for Best International Invention - SIIF’26",
+    group: "award",
     detail: "Representing Saudi Arabia: gold medal from the National Research Council of Thailand naming Wahaj the best international invention across the participating countries at the Seoul International Invention Fair 2026",
     by: "National Research Council of Thailand (NRCT)",
     tier: "gold",
@@ -178,6 +184,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "DEC 2026",
     title: "Special Medal for Breakthrough Invention - SIIF’26",
+    group: "award",
     detail: "Representing Saudi Arabia: special medal from a Taiwanese scientific council recognising Wahaj as a breakthrough invention at the Seoul International Invention Fair 2026",
     by: "Taiwan - Seoul International Invention Fair 2026",
     tier: "gold",
@@ -186,6 +193,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "PATENT",
     title: "Patent - Aykah Smart Bin",
+    group: "honour",
     detail: "Patent for Aykah, the solar-powered IoT smart waste management system",
     by: "Inventor: Nelly Almaktoum",
     tier: "patent",
@@ -193,6 +201,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "NOV 2026",
     title: "Bronze Medal - i3EC’26",
+    group: "award",
     detail: "International Invention, Innovation & Entrepreneurship Idea Competition 2026, representing King Abdulaziz University with Aykah",
     by: "Kolej Poly-Tech MARA (KPTM), Malaysia",
     tier: "gold",
@@ -201,6 +210,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "NOV 2026",
     title: "International Recognition - MIICA",
+    group: "honour",
     detail: "Recognized for Aykah’s bronze-medal entry at i3EC’26, representing King Abdulaziz University",
     by: "Malaysia Innovation, Invention & Creativity Association (MIICA)",
     tier: "gold",
@@ -208,6 +218,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "NOV 2026",
     title: "Poster Finalist - Saudi HPC/AI Conference 2026",
+    group: "honour",
     proof: "/proof/kaust-hpcai-finalist.png",
     detail: "Finalist in the student poster session with “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”",
     by: "King Abdullah University of Science and Technology (KAUST)",
@@ -216,6 +227,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "SEP 2026",
     title: "Featured - Saudi Gazette",
+    group: "honour",
     proof: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution",
     detail: "Feature story on my journey from curiosity to the award-winning Aykah smart bin",
     by: "Saudi Gazette",
@@ -224,6 +236,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "SEP 2026",
     title: "Certificate of Appreciation",
+    group: "honour",
     proof: "/proof/kau-appreciation.jpg",
     detail: "For distinguished participation in local and international competitions",
     by: "King Abdulaziz University",
@@ -232,6 +245,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "JUN 2026",
     title: "Academic Excellence Award 2025–2026",
+    group: "award",
     proof: "/proof/kau-academic-excellence.jpg",
     detail: "GPA of 4.5 or higher across two consecutive semesters",
     by: "King Abdulaziz University",
@@ -240,6 +254,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "JAN 2025",
     title: "IEEE Ideation Competition - 3rd Place",
+    group: "award",
     proof: "/proof/ieee-ideation-effat.jpg",
     detail:
       "3rd place for best technological innovation in the Ideathon at the 22nd International Learning and Technology Conference (Effat University), as presenter and team lead of five",
@@ -249,6 +264,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "NATIONAL",
     title: "National Recognition - NCM",
+    group: "honour",
     proof: "https://x.com/NCMKSA/status/1867220237566849266",
     detail: "Official recognition of Aykah among the selected Young Researchers at UNCCD COP16",
     by: "National Center for Meteorology (NCM)",
@@ -257,6 +273,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "NATIONAL",
     title: "National Recognition - MEWA",
+    group: "honour",
     detail: "National recognition for the Aykah smart bin",
     by: "Ministry of Environment, Water and Agriculture (MEWA)",
     tier: "gold",
@@ -264,6 +281,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
   {
     year: "FEB 2022",
     title: "National Mathematics Olympiad - Final Stage",
+    group: "honour",
     proof: "/proof/math-olympiad-2022.jpg",
     detail: "Representing the Western Region in the competition’s fourth edition",
     by: "Ministry of Education, Saudi Arabia",
