@@ -132,7 +132,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     title: "Youngest Saudi UN Researcher",
     group: "honour",
     detail: "Title for excellence in research in the technology sector",
-    by: "United Nations",
+    by: "UN Open Source Week, UN Headquarters (New York)",
     tier: "legendary",
   },
   {
@@ -283,7 +283,7 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     title: "National Mathematics Olympiad - Final Stage",
     group: "honour",
     proof: "/proof/math-olympiad-2022.jpg",
-    detail: "Representing the Western Region in the competition’s fourth edition",
+    detail: "Representing the Western Region in the competition’s fourth edition; also part of the National Science and Mathematics Olympiad (NSMO) with Mawhiba",
     by: "Ministry of Education, Saudi Arabia",
     tier: "gold",
   },
