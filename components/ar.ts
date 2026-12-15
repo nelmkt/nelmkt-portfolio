@@ -84,6 +84,7 @@ export const AR: Record<string, string> = {
   "Title for excellence in research in the technology sector": "لقب التميّز في البحث العلمي في قطاع التقنية",
   "UN TITLE": "لقب أممي",
   "United Nations": "الأمم المتحدة",
+  "UN Open Source Week, UN Headquarters (New York)": "أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)",
   "AWARDS & MEDALS": "الجوائز والميداليات",
   "Awards & medals": "الجوائز والميداليات",
   "HONOURS": "التكريمات",
@@ -209,7 +210,7 @@ export const AR: Record<string, string> = {
   "National recognition for the Aykah smart bin": "تكريم وطني لحاوية آيكة الذكية",
   "Ministry of Environment, Water and Agriculture (MEWA)": "وزارة البيئة والمياه والزراعة",
   "National Mathematics Olympiad - Final Stage": "أولمبياد الرياضيات الوطني - المرحلة النهائية",
-  "Representing the Western Region in the competition’s fourth edition": "مثّلت المنطقة الغربية في النسخة الرابعة من المسابقة",
+  "Representing the Western Region in the competition’s fourth edition; also part of the National Science and Mathematics Olympiad (NSMO) with Mawhiba": "مثّلت المنطقة الغربية في النسخة الرابعة من المسابقة، وشاركت أيضًا في الأولمبياد الوطني للعلوم والرياضيات (NSMO) مع موهبة",
   "Ministry of Education, Saudi Arabia": "وزارة التعليم",
 
   "Front end": "الواجهة الأمامية",

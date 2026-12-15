@@ -19,14 +19,14 @@ const person = {
     url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution",
   },
   description:
-    "Youngest Saudi UN researcher (أصغر باحثة سعودية في الأمم المتحدة), a title won for excellence in research in the technology sector. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; winner of the UNCCD COP16 Young Researchers Award at 16 and of three international special awards and two medals at the Seoul International Invention Fair 2026.",
+    "Youngest Saudi UN researcher (أصغر باحثة سعودية في الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; winner of the UNCCD COP16 Young Researchers Award at 16 and of three international special awards and two medals at the Seoul International Invention Fair 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University" },
   knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "Green technology"],
   award: [
-    "Youngest Saudi UN Researcher, title for excellence in research in the technology sector",
+    "Youngest Saudi UN Researcher, title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)",
     "Young Researchers Award, Modern Technologies, UNCCD COP16 (2024)",
     "International Special Award (Thailand), Seoul International Invention Fair 2026 (NRCT)",
     "International Special Award (Taiwan), Seoul International Invention Fair 2026",

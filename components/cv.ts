@@ -135,7 +135,7 @@ export const cv = {
   ] as CvEntry[],
 
   moreAwards: [
-    { lead: "Youngest Saudi UN Researcher", text: "title for excellence in research in the technology sector" },
+    { lead: "Youngest Saudi UN Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)" },
     { lead: "International Special Award (Thailand), SIIF 2026", text: "National Research Council of Thailand, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Taiwan), SIIF 2026", text: "for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Hong Kong), SIIF 2026", text: "for Wahaj, representing Saudi Arabia; youngest inventor in the KAU delegation", date: "Dec 2026" },
@@ -146,7 +146,7 @@ export const cv = {
     { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
     { lead: "Certificate of Appreciation", text: "KAU, for distinguished participation in local and international competitions", date: "Sep 2026" },
     { lead: "Hackathon winner", text: "multiple local hackathons" },
-    { lead: "National Mathematics Olympiad", text: "final stage, representing the Western Region", date: "Feb 2022" },
+    { lead: "National Mathematics Olympiad", text: "final stage, representing the Western Region; National Science and Mathematics Olympiad (NSMO), Mawhiba", date: "Feb 2022" },
   ] as CvLine[],
 
   leadership: [
@@ -319,7 +319,7 @@ export const cvAr: typeof cv = {
   ],
 
   moreAwards: [
-    { lead: "أصغر باحثة سعودية في الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية" },
+    { lead: "أصغر باحثة سعودية في الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)" },
     { lead: "جائزة دولية خاصة (تايلند)، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (تايوان)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (هونغ كونغ)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية، وأصغر مخترعة في وفد الجامعة", date: "ديسمبر 2026" },
@@ -330,7 +330,7 @@ export const cvAr: typeof cv = {
     { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
     { lead: "شهادة شكر وتقدير", text: "جامعة الملك عبدالعزيز، للمشاركة المتميزة في المسابقات المحلية والدولية", date: "سبتمبر 2026" },
     { lead: "الفوز في هاكاثونات", text: "عدة هاكاثونات محلية" },
-    { lead: "أولمبياد الرياضيات الوطني", text: "المرحلة النهائية، ممثلةً للمنطقة الغربية", date: "فبراير 2022" },
+    { lead: "أولمبياد الرياضيات الوطني", text: "المرحلة النهائية، ممثلةً للمنطقة الغربية؛ الأولمبياد الوطني للعلوم والرياضيات (NSMO) مع موهبة", date: "فبراير 2022" },
   ],
 
   leadership: [
