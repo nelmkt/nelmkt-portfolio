@@ -133,6 +133,7 @@ export default function StartScreen() {
           <div className="start-thermal" aria-hidden="true" />
         </div>
         <div className="start-bottom">
+          <p className="start-honor">★ Youngest Saudi UN Researcher ★</p>
           <p className="start-sub">
             <span>ML Researcher &amp; Inventor</span>
             <br />
