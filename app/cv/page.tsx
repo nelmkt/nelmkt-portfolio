@@ -3,7 +3,7 @@ import CvDocument from "../../components/CvDocument";
 
 export const metadata: Metadata = {
   title: "CV - Nelly Almaktoum",
-  description: "The CV of Nelly Almaktoum: ML researcher and inventor at King Abdulaziz University.",
+  description: "The CV of Nelly Almaktoum, the youngest Saudi UN researcher: ML researcher and inventor at King Abdulaziz University, UNCCD COP16 Young Researchers Award, three international awards and two medals at SIIF 2026.",
   alternates: { canonical: "/cv/", languages: { en: "/cv/", ar: "/cv/ar/" } },
 };
 
