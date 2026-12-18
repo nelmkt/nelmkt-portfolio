@@ -4979,3 +4979,228 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
     transform: scale(0.75);
   }
 }
+
+/* fluid binary decode */
+.egg-flow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  column-gap: 0.5ch;
+}
+.egg-g {
+  display: inline-flex;
+  align-items: baseline;
+}
+.egg-g > span {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: max-width 380ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, transform 380ms ease, filter 380ms ease;
+  transition-delay: inherit;
+}
+.egg-bits {
+  max-width: 9ch;
+  opacity: 1;
+}
+.egg-ch {
+  max-width: 0;
+  opacity: 0;
+  transform: translateY(4px);
+  filter: blur(2px);
+}
+.egg-g.on .egg-bits {
+  max-width: 0;
+  opacity: 0;
+  filter: blur(2px);
+}
+.egg-g.on .egg-ch {
+  max-width: 2ch;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* ---------- phone layout: swipe rows instead of endless stacks ---------- */
+.swipe-hint {
+  display: none;
+  margin: -4px 0 8px;
+  font-size: 11px;
+  opacity: 0.7;
+}
+.quest-details > summary {
+  list-style: none;
+  pointer-events: none;
+}
+.quest-details > summary::-webkit-details-marker {
+  display: none;
+}
+.quest-count {
+  display: none;
+}
+@media (max-width: 600px) {
+  /* swipeable rows */
+  .trophies,
+  .party,
+  .quests {
+    display: flex !important;
+    grid-template-columns: none !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 4px 2px 12px;
+    scrollbar-width: thin;
+  }
+  .trophies > li,
+  .party > li,
+  .quests > article {
+    flex: 0 0 84%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .party > li {
+    flex-basis: 70%;
+  }
+  .trophy-group .sub-tag::after,
+  #quests .stage-tag ~ .quests::before {
+    content: none;
+  }
+  .trophies::-webkit-scrollbar,
+  .party::-webkit-scrollbar,
+  .quests::-webkit-scrollbar {
+    height: 4px;
+  }
+  .trophies::-webkit-scrollbar-thumb,
+  .party::-webkit-scrollbar-thumb,
+  .quests::-webkit-scrollbar-thumb {
+    background: var(--accent);
+  }
+  .swipe-hint {
+    display: block;
+  }
+
+  /* quest highlights fold away behind a tap */
+  .quest-details > summary {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+  .quest-details > summary h4 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quest-details > summary h4::after {
+    content: "+";
+    font-weight: 700;
+  }
+  .quest-details[open] > summary h4::after {
+    content: "−";
+  }
+  .quest-count {
+    display: inline-block;
+    min-width: 1.6em;
+    padding: 0 6px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 0.85em;
+    text-align: center;
+  }
+
+  /* two columns where items are short */
+  .stats {
+    grid-template-columns: 1fr 1fr !important;
+    column-gap: 14px !important;
+  }
+  .links {
+    gap: 8px !important;
+  }
+  .links .box {
+    padding: 8px 12px !important;
+  }
+
+  /* compact recognition cards */
+  .trophy {
+    padding: 12px !important;
+    gap: 8px 10px !important;
+  }
+  .trophy h3,
+  .trophy .trophy-title {
+    font-size: 15px !important;
+    line-height: 1.3 !important;
+  }
+  .trophy p,
+  .trophy .trophy-detail {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+  }
+  .trophy .trophy-by,
+  .trophy .trophy-date,
+  .trophy .trophy-medal,
+  .trophy .trophy-proof {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+  }
+  .trophy-icon,
+  .ramp .trophy-icon {
+    width: 28px !important;
+    height: 28px !important;
+  }
+}
+@media (max-width: 600px) {
+  .branches {
+    display: flex !important;
+    grid-template-columns: none !important;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    gap: 12px;
+    padding: 4px 2px 12px;
+    align-items: flex-start;
+  }
+  .branches > .box {
+    flex: 0 0 78%;
+    min-width: 0;
+    margin: 0 !important;
+    scroll-snap-align: start;
+  }
+  .branches::-webkit-scrollbar {
+    height: 4px;
+  }
+  .branches::-webkit-scrollbar-thumb {
+    background: var(--accent);
+  }
+  .lang-list {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+  .lang-list li {
+    min-width: 0;
+  }
+  .lang-list .lang-tier {
+    display: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .lang-list li {
+    grid-template-columns: 16px minmax(0, 1fr) !important;
+    column-gap: 8px !important;
+    row-gap: 4px !important;
+    padding: 7px 0 !important;
+  }
+  .lang-list .lang-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lang-list .lang-meter {
+    grid-column: 2;
+    gap: 2px;
+  }
+  .lang-list .lang-meter i {
+    width: 9px;
+    height: 9px;
+  }
+}

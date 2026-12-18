@@ -29,6 +29,16 @@ export default function Portfolio() {
   const tr = (s: string) => translate(lang, s);
   const ar = lang === "ar";
 
+  // on phones, quest highlights start folded so one card never fills the screen
+  const [phone, setPhone] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
   useEffect(() => {
     try {
       const saved = localStorage.getItem(LANG_KEY);
@@ -264,6 +274,7 @@ export default function Portfolio() {
 
         <section id="quests" className="stage">
           <StageTag code="1-3" label="QUEST LOG" pro="Research & projects" />
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
           <div className="quests">
             {quests.map((q, i) => (
               <article key={q.id} className="box quest ramp" style={ramp(i, quests.length)}>
@@ -294,12 +305,19 @@ export default function Portfolio() {
                     </a>
                   </h3>
                   <p>{tr(q.summary)}</p>
-                  <h4><Dual a="OBJECTIVES CLEARED" p="Highlights" /></h4>
-                  <ul className="objectives">
-                    {q.objectives.map((o) => (
-                      <li key={o}>{tr(o)}</li>
-                    ))}
-                  </ul>
+                  <details className="quest-details" open={!phone}>
+                    <summary>
+                      <h4>
+                        <Dual a="OBJECTIVES CLEARED" p="Highlights" />
+                        <span className="quest-count">{q.objectives.length}</span>
+                      </h4>
+                    </summary>
+                    <ul className="objectives">
+                      {q.objectives.map((o) => (
+                        <li key={o}>{tr(o)}</li>
+                      ))}
+                    </ul>
+                  </details>
                   <h4><Dual a="LOOT" p="Links" /></h4>
                   <ul className="loot">
                     {q.loot.map((l) => (
@@ -336,6 +354,7 @@ export default function Portfolio() {
             return (
               <div key={g} className="trophy-group">
                 <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count">{list.length}</span></h3>
+                <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
                 <ol className="trophies">
                   {list.map((t, i) => (
                     <li key={t.title} className={`box trophy ramp ${t.tier}`} style={ramp(i, list.length)}>
@@ -401,6 +420,7 @@ export default function Portfolio() {
               ))}
             </ul>
           </div>
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
           <div className="branches">
             {skillTree.map((b, i) => (
               <div key={b.branch} className="box branch ramp" style={ramp(i, skillTree.length)}>
@@ -417,6 +437,7 @@ export default function Portfolio() {
 
         <section id="party" className="stage">
           <StageTag code="1-7" label="PARTY & GUILDS" pro="Leadership & community" />
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
           <ul className="party">
             {party.map((p, i) => (
               <li key={p.role + p.where} className="box member ramp" style={ramp(i, party.length)}>
