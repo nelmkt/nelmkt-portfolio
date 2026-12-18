@@ -2,12 +2,20 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// small nods to games I love. no spoilers, no assets, just vibes.
+// small nods to games and internet culture I love. no spoilers, no assets, just vibes.
 const WORDS: Record<string, [string, string]> = {
   determination: ["* Reading this portfolio fills you with", "DETERMINATION."],
   praisethesun: ["\\[T]/", "PRAISE THE SUN"],
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
   miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
+  cake: ["The research is real, the awards are real.", "THE CAKE, HOWEVER, IS A LIE"],
+  sus: ["Nelly was not the impostor.", "0 IMPOSTORS REMAIN"],
+  listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
+  doge: ["such research · very award · much satellite", "WOW"],
+  creeper: ["sssssss…", "JUST KIDDING. NOTHING EXPLODED."],
+  gg: ["", "GG WP - THANKS FOR STOPPING BY"],
+  hesoyam: ["+HEALTH +ARMOR +$250K", "CHEAT ACTIVATED (NOT REALLY)"],
+  stonks: ["Awards: 📈  Sleep: 📉", "STONKS"],
 };
 
 export default function EasterEggs() {
@@ -34,14 +42,25 @@ export default function EasterEggs() {
     // danganronpa: click the award count five times
     let clicks = 0;
     let reset: ReturnType<typeof setTimeout> | undefined;
+    // tap targets (these work on phones too)
+    const TAPS: [string, number, [string, string]][] = [
+      [".award-count", 5, ["Evidence presented. Contradiction found? None.", "NO, THAT'S RIGHT!"]], // danganronpa
+      [".player-portrait", 7, ["A wild RESEARCHER appeared!", "NELLY USED MACHINE LEARNING. IT'S SUPER EFFECTIVE!"]], // pokemon
+      [".highlight-icon", 3, ["Achievement get!", "YOU FOUND THE GOLDEN STAR ★"]], // mario-ish star
+    ];
+    let lastTarget = "";
     const onClick = (e: MouseEvent) => {
-      if (!(e.target as HTMLElement)?.closest?.(".award-count")) return;
+      const el = e.target as HTMLElement;
+      const hit = TAPS.find(([sel]) => el?.closest?.(sel));
+      if (!hit) return;
+      if (hit[0] !== lastTarget) clicks = 0;
+      lastTarget = hit[0];
       clicks += 1;
       clearTimeout(reset);
       reset = setTimeout(() => (clicks = 0), 1500);
-      if (clicks >= 5) {
+      if (clicks >= hit[1]) {
         clicks = 0;
-        show(["Evidence presented. Contradiction found? None.", "NO, THAT'S RIGHT!"]);
+        show(hit[2]);
       }
     };
 
