@@ -5662,3 +5662,26 @@ html[data-mode="pro"] .hl-chip {
   border-radius: 999px !important;
   padding-inline: 12px !important;
 }
+
+/* pro: peach leaning pink */
+html[data-mode="pro"] {
+  --pro-accent: #e2667f !important;
+  --pro-accent-soft: color-mix(in srgb, #e2667f 8%, var(--surface)) !important;
+}
+html[data-mode="pro"][data-theme="dark"] {
+  --pro-accent: #ffa3b5 !important;
+  --pro-accent-soft: color-mix(in srgb, #ffa3b5 10%, var(--surface)) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) body {
+  background-image: radial-gradient(1000px 460px at 12% -10%, color-mix(in srgb, #f48fa8 11%, transparent), transparent 70%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, #ffc4d0 20%, transparent), transparent 70%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .highlight {
+  background: linear-gradient(180deg, #fff 0%, #fff4f6 100%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .chips li,
+html[data-mode="pro"]:not([data-theme="dark"]) .hl-chip {
+  background: #fff1f4 !important;
+  border-color: #fbd0db !important;
+  color: #b6465f !important;
+}
