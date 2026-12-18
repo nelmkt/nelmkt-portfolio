@@ -3,7 +3,7 @@ export const profile = {
   name: "Nelly Almaktoum",
   nameAr: "نيللي المكتوم",
   handle: "nelmkt",
-  headline: "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Patent Holder - American Diploma - Mawhiba Alumna",
+  headline: "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Inventor - American Diploma - Mawhiba Alumna",
   tagline:
     "Undergraduate researcher and developer working across software, hardware, data and AI/ML.",
   about: [
@@ -102,8 +102,8 @@ export const quests: Quest[] = [
     id: "aykah",
     title: "Aykah",
     titleAr: "آيكة",
-    status: "QUEST COMPLETE - OCT 2024–MAR 2025 - PATENTED - MULTI-AWARD",
-    statusPro: "Oct 2024–Mar 2025 - Patented - Multiple awards",
+    status: "QUEST COMPLETE - OCT 2024–MAR 2025 - PATENT IN PROGRESS - MULTI-AWARD",
+    statusPro: "Oct 2024–Mar 2025 - Patent in progress - Multiple awards",
     url: "https://github.com/nelmkt/Smart-Bin-Aykah",
     image: "/projects/aykah.webp",
     imageSize: [792, 800],
@@ -115,7 +115,7 @@ export const quests: Quest[] = [
       "Raspberry Pi with ultrasonic fill sensing, LCD interface, LED status indicators and air filtration",
       "Community survey of 222 participants on waste disposal behaviour and acceptance of smart waste technology",
       "Young Researchers Award (Modern Technologies) at UNCCD COP16",
-      "Patented: the Aykah smart waste management system is protected by a patent",
+      "Patent in progress for the Aykah smart waste management system",
     ],
     loot: [
       {
@@ -264,6 +264,14 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     tier: "gold",
   },
   {
+    year: "DEC 2024",
+    title: "National Recognition - MEWA",
+    group: "honour",
+    detail: "National recognition for the Aykah smart bin",
+    by: "Ministry of Environment, Water and Agriculture (MEWA)",
+    tier: "gold",
+  },
+  {
     year: "FEB 2022",
     title: "National Mathematics Olympiad - Final Stage",
     group: "honour",
@@ -273,20 +281,12 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     tier: "gold",
   },
   {
-    year: "PATENT",
-    title: "Patent - Aykah Smart Bin",
+    year: "IN PROGRESS",
+    title: "Patent in Progress - Aykah Smart Bin",
     group: "honour",
-    detail: "Patent for Aykah, the solar-powered IoT smart waste management system",
+    detail: "Patent application in progress for Aykah, the solar-powered IoT smart waste management system",
     by: "Inventor: Nelly Almaktoum",
     tier: "patent",
-  },
-  {
-    year: "NATIONAL",
-    title: "National Recognition - MEWA",
-    group: "honour",
-    detail: "National recognition for the Aykah smart bin",
-    by: "Ministry of Environment, Water and Agriculture (MEWA)",
-    tier: "gold",
   },
 ];
 

@@ -200,7 +200,7 @@ export default function Portfolio() {
                       [trophies.length, "in total"],
                       [trophies.filter((t) => t.group === "award").length, "awards"],
                       [trophies.filter((t) => t.group === "honour").length, "honours"],
-                      [1, "patent"],
+                      [1, "patent in progress"],
                     ].map(([n, w]) => (
                       <li key={w}><b>{n}</b> {tr(String(w))}</li>
                     ))}
@@ -413,7 +413,7 @@ export default function Portfolio() {
                       <i key={i} className={i < l.level ? "on" : ""} />
                     ))}
                   </span>
-                  <span className="lang-tier">{tr(l.tier === "MAIN" ? "MAIN" : "WORKING")}</span>
+                  <span className="lang-tier">{l.tier === "MAIN" ? <Dual a="MAIN" p="Proficient" /> : <Dual a="WORKING" p="Working knowledge" />}</span>
                 </li>
               ))}
             </ul>

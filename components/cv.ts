@@ -31,7 +31,7 @@ export const cv = {
   ] as { label: string; url?: string }[],
 
   profile:
-    "Computer Science student at King Abdulaziz University on the Waed Distinctive Excellence track, preparing for Ph.D. study and an academic research career in machine learning and AI. My work applies reproducible, interpretable ML to environmental and infrastructure problems: modeling urban heat in Wahaj, sensor-based leak detection in Maeen, and IoT prototyping in the patented Aykah smart bin. I was the youngest of seven UNCCD Young Researchers Award winners at COP16, selected from 209 researchers across 36 countries.",
+    "Computer Science student at King Abdulaziz University on the Waed Distinctive Excellence track, preparing for Ph.D. study and an academic research career in machine learning and AI. My work applies reproducible, interpretable ML to environmental and infrastructure problems: modeling urban heat in Wahaj, sensor-based leak detection in Maeen, and IoT prototyping in the Aykah smart bin (patent in progress). I was the youngest of seven UNCCD Young Researchers Award winners at COP16, selected from 209 researchers across 36 countries.",
 
   researchInterests: [
     { lead: "Research interests", text: "Neural networks and deep learning; representation learning; trustworthy and explainable AI; model evaluation and generalization; high-performance computing (HPC); AI for environmental sustainability and resilient infrastructure." },
@@ -84,19 +84,19 @@ export const cv = {
     },
     {
       title: "Aykah (آيكة): Solar-Powered IoT Smart Bin",
-      role: "Inventor and project lead - patented",
+      role: "Inventor and project lead - patent in progress",
       date: "Oct 2024 – Mar 2025",
       link: { label: "github.com/nelmkt/Smart-Bin-Aykah", url: "https://github.com/nelmkt/Smart-Bin-Aykah" },
       bullets: [
         "Designed, built and prototyped a low-cost smart bin end to end: Raspberry Pi, ultrasonic fill sensing, LCD interface, LED status indicators, air filtration and solar power.",
         "Grounded in a community survey of 222 participants on waste habits and acceptance of smart waste technology, and developed into a business concept with its own identity.",
-        "Won the UNCCD Young Researchers Award at COP16, protected by a patent, and featured in the Saudi Gazette.",
+        "Won the UNCCD Young Researchers Award at COP16 and was featured in the Saudi Gazette; patent application in progress.",
       ],
     },
   ] as CvEntry[],
 
   publications: [
-    { lead: "Patent", text: "Aykah smart waste management system (inventor)." },
+    { lead: "Patent (in progress)", text: "Aykah smart waste management system (inventor)." },
     { lead: "Research paper", text: "2nd Conference on Sustainability and Quality of Life, King Abdulaziz University.", date: "2026" },
     {
       lead: "Software release",
@@ -108,12 +108,11 @@ export const cv = {
 
   awards: [
     {
-      title: "UNCCD Young Researchers Award, COP16",
-      role: "Award winner, Modern Technologies category (United Nations Convention to Combat Desertification)",
-      date: "Dec 2024",
+      title: "25th Annual Graduation Research Seminar & Exhibition",
+      role: "Exhibitor, Dar Al Fikr International Schools",
+      date: "2025",
       bullets: [
-        "Youngest of the seven winners among 209 researchers and professors from 36 countries, received at age 16.",
-        "Also recognized nationally by the Ministry of Environment, Water and Agriculture (MEWA) and the National Center for Meteorology (NCM).",
+        "Showcased a renewable green-energy prototype and organized research booths, leading visitor engagement and presenting to guests and industry professionals.",
       ],
     },
     {
@@ -125,17 +124,17 @@ export const cv = {
       ],
     },
     {
-      title: "25th Annual Graduation Research Seminar & Exhibition",
-      role: "Exhibitor, Dar Al Fikr International Schools",
-      date: "2025",
+      title: "UNCCD Young Researchers Award, COP16",
+      role: "Award winner, Modern Technologies category (United Nations Convention to Combat Desertification)",
+      date: "Dec 2024",
       bullets: [
-        "Showcased a renewable green-energy prototype and organized research booths, leading visitor engagement and presenting to guests and industry professionals.",
+        "Youngest of the seven winners among 209 researchers and professors from 36 countries, received at age 16.",
+        "Also recognized nationally by the Ministry of Environment, Water and Agriculture (MEWA) and the National Center for Meteorology (NCM).",
       ],
     },
   ] as CvEntry[],
 
   moreAwards: [
-    { lead: "Youngest UN-Certified Saudi Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)", date: "Jun 2025" },
     { lead: "International Special Award (Thailand), SIIF 2026", text: "National Research Council of Thailand, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Taiwan), SIIF 2026", text: "for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Hong Kong), SIIF 2026", text: "for Wahaj, representing Saudi Arabia; youngest inventor in the KAU delegation", date: "Dec 2026" },
@@ -143,10 +142,11 @@ export const cv = {
     { lead: "Special Medal for Breakthrough Invention, SIIF 2026", text: "Taiwan, for Wahaj", date: "Dec 2026" },
     { lead: "Bronze Medal, International Invention, Innovation & Entrepreneurship Idea Competition 2026 (i3EC’26)", text: "representing King Abdulaziz University with Aykah; recognized by the Malaysia Innovation, Invention & Creativity Association (MIICA)", date: "Nov 2026" },
     { lead: "Poster Finalist, Saudi HPC/AI Conference 2026", text: "KAUST, student poster session: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "Nov 2026" },
-    { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
     { lead: "Certificate of Appreciation", text: "KAU, for distinguished participation in local and international competitions", date: "Sep 2026" },
-    { lead: "Hackathon winner", text: "multiple local hackathons" },
+    { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
+    { lead: "Youngest UN-Certified Saudi Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)", date: "Jun 2025" },
     { lead: "National Mathematics Olympiad", text: "final stage, representing the Western Region; National Science and Mathematics Olympiad (NSMO), Mawhiba", date: "Feb 2022" },
+    { lead: "Hackathon winner", text: "multiple local hackathons" },
   ] as CvLine[],
 
   leadership: [
@@ -215,7 +215,7 @@ export const cvAr: typeof cv = {
   ],
 
   profile:
-    "طالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في تعلّم الآلة والذكاء الاصطناعي. أطبّق نماذج قابلة للتكرار والتفسير على تحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، والنموذج الأولي لحاوية آيكة الذكية الحاصلة على براءة اختراع. كنتُ الأصغر بين الفائزين السبعة بجائزة الباحثين الشباب من UNCCD في COP16، من بين 209 باحثين من 36 دولة.",
+    "طالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في تعلّم الآلة والذكاء الاصطناعي. أطبّق نماذج قابلة للتكرار والتفسير على تحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، والنموذج الأولي لحاوية آيكة الذكية (براءة الاختراع قيد الإجراء). كنتُ الأصغر بين الفائزين السبعة بجائزة الباحثين الشباب من UNCCD في COP16، من بين 209 باحثين من 36 دولة.",
 
   researchInterests: [
     { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ الحوسبة عالية الأداء (HPC)؛ توظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية." },
@@ -268,19 +268,19 @@ export const cvAr: typeof cv = {
     },
     {
       title: "آيكة: حاوية نفايات ذكية بالطاقة الشمسية وإنترنت الأشياء",
-      role: "المخترعة وقائدة المشروع - براءة اختراع",
+      role: "المخترعة وقائدة المشروع - براءة اختراع قيد الإجراء",
       date: "أكتوبر 2024 – مارس 2025",
       link: { label: "github.com/nelmkt/Smart-Bin-Aykah", url: "https://github.com/nelmkt/Smart-Bin-Aykah" },
       bullets: [
         "صممتُ حاوية ذكية منخفضة التكلفة وبنيتُها حتى النموذج الأولي: Raspberry Pi وحساس بالموجات فوق الصوتية لقياس الامتلاء وشاشة LCD ومؤشرات LED وتنقية للهواء وطاقة شمسية.",
         "مبنية على استبيان مجتمعي شارك فيه 222 شخصًا حول عادات التخلص من النفايات وتقبّل الحلول الذكية، وطُوّرت إلى فكرة مشروع تجاري بهوية مستقلة.",
-        "فازت بجائزة الباحثين الشباب في COP16، وحصلت على براءة اختراع، ونشرت عنها صحيفة Saudi Gazette.",
+        "فازت بجائزة الباحثين الشباب في COP16، ونشرت عنها صحيفة Saudi Gazette، وطلب براءة الاختراع قيد الإجراء.",
       ],
     },
   ],
 
   publications: [
-    { lead: "براءة اختراع", text: "نظام آيكة الذكي لإدارة النفايات (المخترعة)." },
+    { lead: "براءة اختراع (قيد الإجراء)", text: "نظام آيكة الذكي لإدارة النفايات (المخترعة)." },
     { lead: "ورقة بحثية", text: "المؤتمر الثاني للاستدامة وجودة الحياة، جامعة الملك عبدالعزيز.", date: "2026" },
     {
       lead: "إصدار برمجي",
@@ -292,12 +292,11 @@ export const cvAr: typeof cv = {
 
   awards: [
     {
-      title: "جائزة الباحثين الشباب، COP16",
-      role: "فائزة في فئة التقنيات الحديثة (اتفاقية الأمم المتحدة لمكافحة التصحر)",
-      date: "ديسمبر 2024",
+      title: "الملتقى والمعرض السنوي الخامس والعشرون لأبحاث التخرج",
+      role: "عارضة، مدارس دار الفكر العالمية",
+      date: "2025",
       bullets: [
-        "الأصغر بين الفائزين السبعة من بين 209 باحثين وأساتذة من 36 دولة، ونلتُها في السادسة عشرة.",
-        "وتكريم وطني من وزارة البيئة والمياه والزراعة والمركز الوطني للأرصاد.",
+        "عرضتُ نموذجًا أوليًا للطاقة الخضراء المتجددة ونظّمتُ أركان البحث، وقدتُ التفاعل مع الزوار وقدّمتُ للضيوف والمختصين.",
       ],
     },
     {
@@ -309,17 +308,17 @@ export const cvAr: typeof cv = {
       ],
     },
     {
-      title: "الملتقى والمعرض السنوي الخامس والعشرون لأبحاث التخرج",
-      role: "عارضة، مدارس دار الفكر العالمية",
-      date: "2025",
+      title: "جائزة الباحثين الشباب، COP16",
+      role: "فائزة في فئة التقنيات الحديثة (اتفاقية الأمم المتحدة لمكافحة التصحر)",
+      date: "ديسمبر 2024",
       bullets: [
-        "عرضتُ نموذجًا أوليًا للطاقة الخضراء المتجددة ونظّمتُ أركان البحث، وقدتُ التفاعل مع الزوار وقدّمتُ للضيوف والمختصين.",
+        "الأصغر بين الفائزين السبعة من بين 209 باحثين وأساتذة من 36 دولة، ونلتُها في السادسة عشرة.",
+        "وتكريم وطني من وزارة البيئة والمياه والزراعة والمركز الوطني للأرصاد.",
       ],
     },
   ],
 
   moreAwards: [
-    { lead: "أصغر باحثة سعودية معتمدة من الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)", date: "يونيو 2025" },
     { lead: "جائزة دولية خاصة (تايلند)، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (تايوان)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (هونغ كونغ)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية، وأصغر مخترعة في وفد الجامعة", date: "ديسمبر 2026" },
@@ -327,10 +326,11 @@ export const cvAr: typeof cv = {
     { lead: "الميدالية الخاصة للاختراع الثوري، SIIF 2026", text: "تايوان، عن وهّاج", date: "ديسمبر 2026" },
     { lead: "الميدالية البرونزية، i3EC’26 (ماليزيا)", text: "ممثلةً جامعة الملك عبدالعزيز بآيكة، مع تكريم من MIICA", date: "نوفمبر 2026" },
     { lead: "متأهلة للنهائيات في جلسة الملصقات، مؤتمر الحوسبة عالية الأداء والذكاء الاصطناعي السعودي 2026", text: "كاوست: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "نوفمبر 2026" },
-    { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
     { lead: "شهادة شكر وتقدير", text: "جامعة الملك عبدالعزيز، للمشاركة المتميزة في المسابقات المحلية والدولية", date: "سبتمبر 2026" },
-    { lead: "الفوز في هاكاثونات", text: "عدة هاكاثونات محلية" },
+    { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
+    { lead: "أصغر باحثة سعودية معتمدة من الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)", date: "يونيو 2025" },
     { lead: "أولمبياد الرياضيات الوطني", text: "المرحلة النهائية، ممثلةً للمنطقة الغربية؛ الأولمبياد الوطني للعلوم والرياضيات (NSMO) مع موهبة", date: "فبراير 2022" },
+    { lead: "الفوز في هاكاثونات", text: "عدة هاكاثونات محلية" },
   ],
 
   leadership: [

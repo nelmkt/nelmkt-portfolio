@@ -74,7 +74,7 @@ const person = {
     "Poster Finalist, Saudi HPC/AI Conference 2026 (KAUST)",
     "IEEE Ideation Competition, 3rd Place (2025)",
     "Academic Excellence Award 2025–2026, King Abdulaziz University",
-    "Patent holder, Aykah smart bin",
+    "Inventor, Aykah smart bin (patent in progress)",
   ],
   sameAs,
 };
