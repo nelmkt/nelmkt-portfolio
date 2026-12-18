@@ -5340,3 +5340,53 @@ html[data-mode="pro"] .footer .egg[data-hint]::after {
     margin-bottom: 20px;
   }
 }
+
+/* ---------- pro: quieter, document-like styling (arcade keeps the game look) ---------- */
+html[data-mode="pro"] .lang-list .gem,
+html[data-mode="pro"] .lang-list .lang-meter {
+  display: none !important;
+}
+html[data-mode="pro"] .lang-list li {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  padding: 9px 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+html[data-mode="pro"] .lang-list .lang-tier {
+  display: inline !important;
+  font-size: 12.5px;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.7;
+}
+html[data-mode="pro"] main ol.trophies {
+  gap: 10px !important;
+}
+html[data-mode="pro"] main ol.trophies > li.trophy,
+html[data-mode="pro"] main ol.trophies > li.trophy.legendary,
+html[data-mode="pro"] main ol.trophies > li.trophy.patent {
+  border: 1px solid var(--line) !important;
+  border-left: 3px solid var(--accent) !important;
+  background: var(--surface) !important;
+  box-shadow: none !important;
+  padding: 16px 20px !important;
+}
+html[data-mode="pro"] main ol.trophies > li.trophy .trophy-icon {
+  display: none !important;
+}
+@media (max-width: 600px) {
+  html[data-mode="pro"] .lang-list {
+    grid-template-columns: 1fr !important;
+  }
+  html[data-mode="pro"] .lang-list li {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    padding: 7px 0 !important;
+  }
+  html[data-mode="pro"] .lang-list .lang-name {
+    overflow: visible;
+    white-space: normal;
+  }
+  html[data-mode="pro"] .lang-list .lang-tier {
+    grid-column: auto;
+    font-size: 12px;
+  }
+}
