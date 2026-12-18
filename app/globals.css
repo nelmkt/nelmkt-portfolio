@@ -5326,3 +5326,17 @@ html:not([data-mode="pro"]) .footer .egg {
 html[data-mode="pro"] .footer .egg[data-hint]::after {
   margin-top: 5px;
 }
+
+/* phones: less empty space above each stage heading */
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .stage {
+    padding-top: 36px;
+  }
+  html:not([data-mode="pro"]) main > .stage:first-child,
+  html:not([data-mode="pro"]) #player {
+    padding-top: 22px;
+  }
+  html:not([data-mode="pro"]) .stage-tag {
+    margin-bottom: 20px;
+  }
+}

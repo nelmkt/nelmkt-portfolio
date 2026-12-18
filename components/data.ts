@@ -129,24 +129,6 @@ export const quests: Quest[] = [
 
 export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string; group: "award" | "honour" }[] = [
   {
-    year: "JUN 2025",
-    title: "Youngest UN-Certified Saudi Researcher",
-    group: "honour",
-    detail: "Title for excellence in research in the technology sector",
-    by: "UN Open Source Week, UN Headquarters (New York)",
-    tier: "legendary",
-  },
-  {
-    year: "DEC 2024",
-    title: "Young Researchers Award - Modern Technologies",
-    group: "award",
-    proof: "/proof/unccd-cop16-young-researchers.jpg",
-    detail:
-      "Selected by an international panel and received at 16 for Aykah (youngest of 209 researchers and professors from 36 countries)",
-    by: "United Nations Convention to Combat Desertification (UNCCD COP16)",
-    tier: "legendary",
-  },
-  {
     year: "DEC 2026",
     title: "International Special Award (Thailand) - SIIF’26",
     group: "award",
@@ -190,14 +172,6 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     by: "Taiwan - Seoul International Invention Fair 2026",
     tier: "gold",
     proof: "https://x.com/nelmkt/status/2130191466756493548",
-  },
-  {
-    year: "PATENT",
-    title: "Patent - Aykah Smart Bin",
-    group: "honour",
-    detail: "Patent for Aykah, the solar-powered IoT smart waste management system",
-    by: "Inventor: Nelly Almaktoum",
-    tier: "patent",
   },
   {
     year: "NOV 2026",
@@ -253,6 +227,14 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     tier: "gold",
   },
   {
+    year: "JUN 2025",
+    title: "Youngest UN-Certified Saudi Researcher",
+    group: "honour",
+    detail: "Title for excellence in research in the technology sector",
+    by: "UN Open Source Week, UN Headquarters (New York)",
+    tier: "legendary",
+  },
+  {
     year: "JAN 2025",
     title: "IEEE Ideation Competition - 3rd Place",
     group: "award",
@@ -261,6 +243,16 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
       "3rd place for best technological innovation in the Ideathon at the 22nd International Learning and Technology Conference (Effat University), as presenter and team lead of five",
     by: "IEEE",
     tier: "silver",
+  },
+  {
+    year: "DEC 2024",
+    title: "Young Researchers Award - Modern Technologies",
+    group: "award",
+    proof: "/proof/unccd-cop16-young-researchers.jpg",
+    detail:
+      "Selected by an international panel and received at 16 for Aykah (youngest of 209 researchers and professors from 36 countries)",
+    by: "United Nations Convention to Combat Desertification (UNCCD COP16)",
+    tier: "legendary",
   },
   {
     year: "NATIONAL",
@@ -272,20 +264,28 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     tier: "gold",
   },
   {
-    year: "NATIONAL",
-    title: "National Recognition - MEWA",
-    group: "honour",
-    detail: "National recognition for the Aykah smart bin",
-    by: "Ministry of Environment, Water and Agriculture (MEWA)",
-    tier: "gold",
-  },
-  {
     year: "FEB 2022",
     title: "National Mathematics Olympiad - Final Stage",
     group: "honour",
     proof: "/proof/math-olympiad-2022.jpg",
     detail: "Representing the Western Region in the competition’s fourth edition; also part of the National Science and Mathematics Olympiad (NSMO) with Mawhiba",
     by: "Ministry of Education, Saudi Arabia",
+    tier: "gold",
+  },
+  {
+    year: "PATENT",
+    title: "Patent - Aykah Smart Bin",
+    group: "honour",
+    detail: "Patent for Aykah, the solar-powered IoT smart waste management system",
+    by: "Inventor: Nelly Almaktoum",
+    tier: "patent",
+  },
+  {
+    year: "NATIONAL",
+    title: "National Recognition - MEWA",
+    group: "honour",
+    detail: "National recognition for the Aykah smart bin",
+    by: "Ministry of Environment, Water and Agriculture (MEWA)",
     tier: "gold",
   },
 ];
