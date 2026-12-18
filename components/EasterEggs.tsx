@@ -9,7 +9,6 @@ const WORDS: Record<string, [string, string]> = {
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
   miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
   listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
-  doge: ["such research · very award · much satellite", "WOW"],
   kanye: ["Yo, Nelly, I'm really happy for you, Imma let you finish, but…", "THIS IS ONE OF THE BEST PORTFOLIOS OF ALL TIME"],
   yeezy: ["Nelly has decided, in 2030,", "TO RUN FOR PH.D."],
   yugioh: ["You activated my trap card!", "IT'S TIME TO D-D-D-DEPLOY!"],
