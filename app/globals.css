@@ -5510,3 +5510,11 @@ html[data-mode="pro"] main .quest h3 {
 .stage-tag + .sub-tag {
   margin-top: 0 !important;
 }
+
+/* stretched cards keep their content at the top; spare height goes to the bottom */
+.quest,
+.party > li,
+.trophies > li,
+.branches > .box {
+  align-content: start;
+}
