@@ -27,7 +27,7 @@ export default function EasterEgg() {
   useEffect(() => {
     console.log(
       `%c${BANNER}\n\n%cHey, fellow curious one <3\nThe footer is speaking binary. Click it to translate, or decode it yourself:\n${BINARY.en}`,
-      "color:#ec7aa5;font-family:monospace;font-weight:bold",
+      "color:#f56f9f;font-family:monospace;font-weight:bold",
       "color:#c08bd6;font-family:monospace",
     );
     return () => {
