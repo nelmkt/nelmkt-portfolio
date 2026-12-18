@@ -5459,3 +5459,54 @@ html[data-mode="pro"] .lang-list .lang-meter i.on {
 html[data-mode="pro"] .lang-list .lang-tier {
   display: none !important;
 }
+
+/* ---------- pro palette: one brand accent, neutral everything else ---------- */
+html[data-mode="pro"] {
+  --pro-accent: #8c2f5a;
+  --pro-accent-soft: color-mix(in srgb, #8c2f5a 8%, var(--surface));
+}
+html[data-mode="pro"][data-theme="dark"] {
+  --pro-accent: #e48bb0;
+  --pro-accent-soft: color-mix(in srgb, #e48bb0 10%, var(--surface));
+}
+html[data-mode="pro"],
+html[data-mode="pro"] main .stage,
+html[data-mode="pro"] .hud-nav a,
+html[data-mode="pro"][data-theme="dark"] main .stage,
+html[data-mode="pro"][data-theme="dark"] .hud-nav a {
+  --psec: var(--pro-accent) !important;
+  --accent: var(--pro-accent) !important;
+  --sec: var(--pro-accent) !important;
+  --gold: var(--pro-accent) !important;
+  --heart: var(--pro-accent) !important;
+  --accent-2: var(--pro-accent-soft) !important;
+  --pro-rainbow: linear-gradient(90deg, var(--pro-accent), var(--pro-accent)) !important;
+  --thermal: linear-gradient(var(--pro-accent), var(--pro-accent)) !important;
+  --ramp-hi: var(--pro-accent);
+  --ramp-lo: var(--pro-accent);
+}
+html[data-mode="pro"] body {
+  background-image: radial-gradient(900px 420px at 10% -8%, color-mix(in srgb, var(--pro-accent) 7%, transparent), transparent 70%) !important;
+}
+/* cards: neutral frame, accent only as a thin top line */
+html[data-mode="pro"] main .box,
+html[data-mode="pro"] main .quest,
+html[data-mode="pro"] main .party > li,
+html[data-mode="pro"] main .school {
+  border-color: var(--line) !important;
+  border-top-color: var(--pro-accent) !important;
+}
+html[data-mode="pro"] main ol.trophies > li.trophy {
+  border-left-color: var(--pro-accent) !important;
+}
+/* headings stay ink, accent reserved for small labels and links */
+html[data-mode="pro"] main h2,
+html[data-mode="pro"] main .quest h3 {
+  color: var(--ink) !important;
+}
+
+/* no double gap when a group label sits right under the stage heading */
+.stage-tag + * > .sub-tag:first-child,
+.stage-tag + .sub-tag {
+  margin-top: 0 !important;
+}
