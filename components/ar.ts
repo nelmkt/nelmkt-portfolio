@@ -331,6 +331,7 @@ export const AR: Record<string, string> = {
   "Sep 2026": "سبتمبر 2026",
 
   TOP: "للأعلى",
+  "Swipe for more →": "اسحب لرؤية المزيد ←",
   SCORE: "النقاط",
   BEST: "الأفضل",
   "OUCH! A BUG!": "آخ! خطأ برمجي!",
