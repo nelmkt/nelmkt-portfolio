@@ -93,6 +93,8 @@ export const AR: Record<string, string> = {
   "Title for excellence in research in the technology sector, UN Open Source Week, New York": "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، نيويورك",
   "in total": "إجمالًا",
   "awards": "جوائز",
+  "AWARDS": "الجوائز",
+  "Awards": "الجوائز",
   "medals": "ميداليات",
   "honours": "تكريمات",
   "patent": "براءة اختراع",
