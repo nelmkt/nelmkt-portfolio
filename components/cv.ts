@@ -135,7 +135,7 @@ export const cv = {
   ] as CvEntry[],
 
   moreAwards: [
-    { lead: "Youngest Saudi UN Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)" },
+    { lead: "Youngest Saudi UN Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)", date: "Jun 2025" },
     { lead: "International Special Award (Thailand), SIIF 2026", text: "National Research Council of Thailand, for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Taiwan), SIIF 2026", text: "for Wahaj, representing Saudi Arabia", date: "Dec 2026" },
     { lead: "International Special Award (Hong Kong), SIIF 2026", text: "for Wahaj, representing Saudi Arabia; youngest inventor in the KAU delegation", date: "Dec 2026" },
@@ -319,7 +319,7 @@ export const cvAr: typeof cv = {
   ],
 
   moreAwards: [
-    { lead: "أصغر باحثة سعودية في الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)" },
+    { lead: "أصغر باحثة سعودية في الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)", date: "يونيو 2025" },
     { lead: "جائزة دولية خاصة (تايلند)، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (تايوان)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية", date: "ديسمبر 2026" },
     { lead: "جائزة دولية خاصة (هونغ كونغ)، SIIF 2026", text: "عن وهّاج، ممثلةً المملكة العربية السعودية، وأصغر مخترعة في وفد الجامعة", date: "ديسمبر 2026" },

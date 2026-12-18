@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import CheatCode from "./CheatCode";
+import EasterEggs from "./EasterEggs";
 import BrandIcon from "./BrandIcon";
 import ContactIcon from "./ContactIcon";
 import CursorFx from "./CursorFx";
@@ -97,6 +98,7 @@ export default function Portfolio() {
       <CursorFx />
       <StartScreen />
       <CheatCode />
+      <EasterEggs />
       <PageFx />
 
       <header className="hud">
@@ -187,6 +189,7 @@ export default function Portfolio() {
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
                   <ul className="award-count">
                     {[
+                      [trophies.length, "in total"],
                       [trophies.filter((t) => t.group === "award").length, "awards"],
                       [trophies.filter((t) => /medal/i.test(t.title)).length, "medals"],
                       [trophies.filter((t) => t.group === "honour").length, "honours"],
