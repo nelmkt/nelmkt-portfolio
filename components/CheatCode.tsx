@@ -14,6 +14,7 @@ export default function CheatCode() {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
       pos = key === KONAMI[pos] ? pos + 1 : key === KONAMI[0] ? 1 : 0;
       if (pos < KONAMI.length) return;
+      if (document.documentElement.dataset.mode === "pro") { pos = 0; return; }
       pos = 0;
       setOn(true);
       document.body.classList.add("cheat");

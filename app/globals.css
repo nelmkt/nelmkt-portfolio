@@ -4980,45 +4980,11 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
   }
 }
 
-/* fluid binary decode */
-.egg-flow {
-  display: inline-flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  column-gap: 0.5ch;
+.egg-text {
+  transition: opacity 160ms ease;
 }
-.egg-g {
-  display: inline-flex;
-  align-items: baseline;
-}
-.egg-g > span {
-  display: inline-block;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: max-width 380ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease, transform 380ms ease, filter 380ms ease;
-  transition-delay: inherit;
-}
-.egg-bits {
-  max-width: 9ch;
-  opacity: 1;
-}
-.egg-ch {
-  max-width: 0;
+.egg-text.fading {
   opacity: 0;
-  transform: translateY(4px);
-  filter: blur(2px);
-}
-.egg-g.on .egg-bits {
-  max-width: 0;
-  opacity: 0;
-  filter: blur(2px);
-}
-.egg-g.on .egg-ch {
-  max-width: 2ch;
-  opacity: 1;
-  transform: none;
-  filter: none;
 }
 
 /* ---------- phone layout: swipe rows instead of endless stacks ---------- */
@@ -5202,5 +5168,47 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
   .lang-list .lang-meter i {
     width: 9px;
     height: 9px;
+  }
+}
+
+/* footer: quiet single-line binary, no box */
+.footer {
+  padding-block: 28px 24px !important;
+}
+.footer .thanks {
+  margin-bottom: 10px !important;
+}
+.footer .egg,
+html[data-mode="pro"] .footer .egg,
+html:not([data-mode="pro"]) .footer .egg {
+  display: block;
+  margin: 0 auto 12px !important;
+  max-width: 100%;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+.footer .egg:hover,
+.footer .egg:focus-visible,
+.footer .egg.open {
+  opacity: 0.95;
+}
+.footer .egg .egg-text {
+  white-space: nowrap;
+}
+.footer .egg.open .egg-text {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 600px) {
+  .footer .egg .egg-text {
+    white-space: normal;
   }
 }
