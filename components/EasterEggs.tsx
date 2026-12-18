@@ -9,7 +9,8 @@ const WORDS: Record<string, [string, string]> = {
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
   miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
   listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
-  kanye: ["The College Dropout? Not this one.", "THE COLLEGE DROP-IN: PH.D. LOADING…"],
+  kanye: ["The College Dropout? Not this one.", ""],
+  lain: ["Present day. Present time.", "YOU'RE ALREADY CONNECTED TO THE WIRED"],
   yeezy: ["In 2030, Nelly has decided", "TO RUN FOR PRESIDENT… OF THE LAB"],
   yugioh: ["You activated my trap card!", "IT'S TIME TO D-D-D-DEPLOY!"],
   bloodborne: ["A hunter must hunt… for bugs.", "FEAR THE OLD CODE"],
@@ -77,7 +78,7 @@ export default function EasterEggs() {
   return (
     <div className="cheat-toast egg-toast" role="status">
       {msg[0] && <span className="egg-line">{msg[0]}</span>}
-      <b className="egg-line">{msg[1]}</b>
+      {msg[1] && <b className="egg-line">{msg[1]}</b>}
     </div>
   );
 }
