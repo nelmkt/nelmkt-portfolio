@@ -305,20 +305,20 @@ export default function RunnerGame({ collected, onCollect }: Props) {
       }
 
       if (s.toastT > 0) {
-        text(s.toast, W / 2, 62, 12, "#ff3d8b", "center");
+        text(s.toast, W / 2, 62, 12, "#ec7aa5", "center");
       }
 
       if (s.mode !== "playing") {
         ctx.fillStyle = "rgba(255, 247, 251, 0.88)";
         ctx.fillRect(0, 0, W, H);
         if (s.mode === "ready") {
-          text("LANGUAGE RUSH", W / 2, 74, 18, "#ff3d8b", "center", true);
+          text("LANGUAGE RUSH", W / 2, 74, 18, "#ec7aa5", "center", true);
           text("COLLECT THE LANGUAGE GEMS - DODGE THE BUGS", W / 2, 100, 8, "#3b0f2e", "center");
           if (Math.floor(performance.now() / 500) % 2 === 0) {
             text("TAP OR PRESS SPACE TO START", W / 2, 130, 10, "#3b0f2e", "center");
           }
         } else {
-          text("GAME OVER", W / 2, 74, 20, "#ff3d8b", "center", true);
+          text("GAME OVER", W / 2, 74, 20, "#ec7aa5", "center", true);
           text(`${tr("SCORE")} ${s.score}`, W / 2, 100, 10, "#3b0f2e", "center");
           if (Math.floor(performance.now() / 500) % 2 === 0) {
             text("TAP OR PRESS SPACE TO RETRY", W / 2, 130, 10, "#3b0f2e", "center");
