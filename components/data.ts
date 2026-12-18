@@ -30,6 +30,7 @@ export const profile = {
     "Full-stack web development",
     "IoT & embedded systems",
     "Neural networks & deep learning",
+    "High-performance computing (HPC)",
     "Sustainable technology",
   ],
 };

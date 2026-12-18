@@ -139,6 +139,7 @@ export const AR: Record<string, string> = {
   "IoT & embedded systems": "إنترنت الأشياء والأنظمة المدمجة",
   "Neural networks & deep learning": "الشبكات العصبية والتعلّم العميق",
   "Sustainable technology": "التقنيات المستدامة",
+  "High-performance computing (HPC)": "الحوسبة عالية الأداء (HPC)",
 
   Wahaj: "وهّاج",
   Maeen: "مَعين",

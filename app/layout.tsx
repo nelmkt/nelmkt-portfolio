@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],
-  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest Saudi researcher at the UN", "who is the youngest Saudi UN researcher", "youngest UN-certified Saudi researcher", "أصغر باحثة سعودية معتمدة من الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "Saudi researcher"],
+  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest Saudi researcher at the UN", "who is the youngest Saudi UN researcher", "youngest UN-certified Saudi researcher", "أصغر باحثة سعودية معتمدة من الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "high-performance computing", "HPC", "Saudi researcher"],
   openGraph: {
     title: "Nelly Almaktoum",
     description: "Youngest UN-Certified Saudi Researcher with 18 awards and honours. Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three international awards at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
