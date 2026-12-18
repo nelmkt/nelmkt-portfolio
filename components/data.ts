@@ -77,8 +77,8 @@ export const quests: Quest[] = [
     id: "wahaj",
     title: "Wahaj",
     titleAr: "وهّاج",
-    status: "MAIN QUEST - JUN–OCT 2026 - RELEASED",
-    statusPro: "Jun–Oct 2026 - Released",
+    status: "MAIN QUEST - JUN–OCT 2026 - RELEASED - MULTI-AWARD",
+    statusPro: "Jun–Oct 2026 - Released - Multiple awards",
     url: "https://github.com/nelmkt/Wahaj-Framework",
     image: "/projects/wahaj.webp",
     imageSize: [1400, 885],
@@ -91,6 +91,7 @@ export const quests: Quest[] = [
       "Matched-contrast benchmark: −1.18 °C per greened pixel outside the built-up area, stress-tested with emissivity re-retrieval, alternative NDVI thresholds and a thermal-footprint simulation",
       "Counterfactual gates that test whether predicted greening effects hold up, and report where they do not",
       "NEGI index plus a water–energy ledger: each degree of cooling carries ~2.9–5.3 MWh/yr of desalination energy",
+      "Won 5 international awards at the Seoul International Invention Fair 2026, including the gold medal for best international invention",
     ],
     loot: [
       { label: "Zenodo DOI 10.5281/zenodo.23168529", url: "https://doi.org/10.5281/zenodo.23168529" },

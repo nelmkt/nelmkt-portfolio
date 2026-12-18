@@ -5711,3 +5711,132 @@ html[data-mode="pro"] .player-role { color: var(--ink-soft) !important; }
 @media (max-width: 600px) {
   html[data-mode="pro"] .portrait-frame { width: 128px; }
 }
+
+/* pro contact: compact tiles, two per row */
+html[data-mode="pro"] .links {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html[data-mode="pro"] main .link {
+  grid-template-columns: 40px 1fr auto !important;
+  grid-template-rows: auto auto;
+  column-gap: 14px !important;
+  row-gap: 2px !important;
+  padding: 14px 18px !important;
+  border: 1px solid var(--line) !important;
+  border-top-color: var(--line) !important;
+  border-radius: 14px !important;
+}
+html[data-mode="pro"] main .link:hover {
+  border-color: color-mix(in srgb, var(--pro-accent) 55%, var(--line)) !important;
+  transform: translateY(-1px);
+}
+html[data-mode="pro"] .link .brand-icon {
+  grid-column: 1 !important;
+  grid-row: 1 / span 2 !important;
+  width: 40px;
+  height: 40px;
+  display: grid !important;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--pro-accent-soft);
+}
+html[data-mode="pro"] .link-label {
+  grid-column: 2 !important;
+  grid-row: 1;
+  font-size: 12px !important;
+  color: var(--ink-soft) !important;
+  letter-spacing: 0.02em;
+}
+html[data-mode="pro"] .link-value {
+  grid-column: 2 !important;
+  grid-row: 2;
+  font-weight: 600;
+  color: var(--ink) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+html[data-mode="pro"] .link .pixel-icon {
+  grid-column: 3 !important;
+  grid-row: 1 / span 2 !important;
+  color: var(--pro-accent) !important;
+  opacity: 0.7;
+}
+@media (max-width: 600px) {
+  html[data-mode="pro"] .links { grid-template-columns: 1fr !important; }
+}
+
+/* arabic arcade dates: same readable banner digits as english */
+html[lang="ar"]:not([data-mode="pro"]) .school-when,
+html[lang="ar"]:not([data-mode="pro"]) .member-when {
+  font-family: var(--font-banner), monospace !important;
+  font-size: 18px !important;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+/* pro photo: no card in light theme either */
+html[data-mode="pro"] main .box.player-portrait,
+html[data-mode="pro"]:not([data-theme="dark"]) main .box.player-portrait {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+/* pro phones: photo beside handle and role */
+@media (max-width: 600px) {
+  html[data-mode="pro"] main .box.player-portrait {
+    display: grid !important;
+    grid-template-columns: 84px 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    align-items: center;
+    align-content: center;
+    text-align: start;
+    padding: 0 !important;
+    margin-bottom: 8px;
+  }
+  html[data-mode="pro"] .portrait-frame {
+    width: 84px !important;
+    margin: 0 !important;
+    padding: 3px !important;
+    grid-row: 1 / span 2;
+  }
+  html[data-mode="pro"] .player-handle {
+    margin: 0 !important;
+    align-self: end;
+    font-size: 18px !important;
+    line-height: 1.2;
+  }
+  html[data-mode="pro"] .player-role {
+    margin: 2px 0 0 !important;
+    align-self: start;
+    font-size: 13px !important;
+    line-height: 1.4;
+  }
+}
+@media (max-width: 600px) {
+  html[data-mode="pro"] main .box.player-portrait { width: 100% !important; max-width: none !important; justify-self: stretch !important; }
+}
+
+/* pro: arabic headings clear the underline */
+html[data-mode="pro"][lang="ar"] .stage-tag { padding-bottom: 20px !important; }
+
+/* pro: round the last square boxes */
+html[data-mode="pro"] .group-count,
+html[data-mode="pro"] .sub-tag .count {
+  border-radius: 999px !important;
+  min-width: 26px;
+  padding-inline: 8px !important;
+  text-align: center;
+}
+html[data-mode="pro"] .trophy-meta { border-radius: 12px !important; }
+html[data-mode="pro"] .brand-icon { border-radius: 50% !important; }
+html[data-mode="pro"] main .box,
+html[data-mode="pro"] main .quest,
+html[data-mode="pro"] main .party > li,
+html[data-mode="pro"] main .school,
+html[data-mode="pro"] main .trophy,
+html[data-mode="pro"] main details,
+html[data-mode="pro"] main summary,
+html[data-mode="pro"] main canvas { border-radius: 16px !important; }
