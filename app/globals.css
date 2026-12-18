@@ -5518,3 +5518,147 @@ html[data-mode="pro"] main .quest h3 {
 .branches > .box {
   align-content: start;
 }
+
+/* arcade: thinner rainbow strips */
+html:not([data-mode="pro"]) .hud::after,
+html:not([data-mode="pro"]) .footer::before {
+  height: 2px !important;
+}
+/* pro: brighter, cleaner pink */
+html[data-mode="pro"] {
+  --pro-accent: #db2777 !important;
+  --pro-accent-soft: color-mix(in srgb, #db2777 7%, var(--surface)) !important;
+}
+html[data-mode="pro"][data-theme="dark"] {
+  --pro-accent: #f472b6 !important;
+  --pro-accent-soft: color-mix(in srgb, #f472b6 10%, var(--surface)) !important;
+}
+
+/* pro name: ink with a single pink sheen instead of a rainbow */
+html[data-mode="pro"] .player-name {
+  background-image: linear-gradient(90deg, var(--ink) 0 42%, var(--pro-accent) 50%, var(--ink) 58% 100%) !important;
+}
+
+/* ---------- pro light theme refresh ---------- */
+html[data-mode="pro"]:not([data-theme="dark"]) {
+  --bg: #fbf9fb;
+  --surface: #ffffff;
+  --surface-2: #f6f2f5;
+  --ink: #1f2430;
+  --ink-soft: #626a78;
+  --line: #ece6ea;
+  --bar: rgba(255, 255, 255, 0.86);
+}
+html[data-mode="pro"]:not([data-theme="dark"]) body {
+  background-color: var(--bg);
+  background-image: radial-gradient(1000px 460px at 12% -10%, color-mix(in srgb, #db2777 6%, transparent), transparent 70%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, #f9a8d4 10%, transparent), transparent 70%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .hud {
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
+}
+html[data-mode="pro"]:not([data-theme="dark"]) main .box,
+html[data-mode="pro"]:not([data-theme="dark"]) main .quest,
+html[data-mode="pro"]:not([data-theme="dark"]) main .party > li,
+html[data-mode="pro"]:not([data-theme="dark"]) main .school,
+html[data-mode="pro"]:not([data-theme="dark"]) main ol.trophies > li.trophy,
+html[data-mode="pro"]:not([data-theme="dark"]) .link {
+  box-shadow: 0 1px 2px rgba(31, 36, 48, 0.04), 0 6px 20px -8px rgba(31, 36, 48, 0.08) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .highlight {
+  background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, #db2777 4%, #fff) 100%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .chips li,
+html[data-mode="pro"]:not([data-theme="dark"]) .player-tags li {
+  background: #fdf2f8;
+  border-color: #f6d5e6 !important;
+  color: #9d174d;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .footer {
+  background: #f6f2f5;
+}
+
+/* pro: warmer red-pink (rose) */
+html[data-mode="pro"] {
+  --pro-accent: #e11d48 !important;
+  --pro-accent-soft: color-mix(in srgb, #e11d48 7%, var(--surface)) !important;
+}
+html[data-mode="pro"][data-theme="dark"] {
+  --pro-accent: #fb7185 !important;
+  --pro-accent-soft: color-mix(in srgb, #fb7185 10%, var(--surface)) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) body {
+  background-image: radial-gradient(1000px 460px at 12% -10%, color-mix(in srgb, #e11d48 6%, transparent), transparent 70%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, #fda4af 12%, transparent), transparent 70%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .highlight {
+  background: linear-gradient(180deg, #fff 0%, color-mix(in srgb, #e11d48 4%, #fff) 100%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .chips li,
+html[data-mode="pro"]:not([data-theme="dark"]) .player-tags li {
+  background: #fff1f2;
+  border-color: #fecdd3 !important;
+  color: #be123c;
+}
+
+/* pro: rounder shapes */
+html[data-mode="pro"] main .box,
+html[data-mode="pro"] main .quest,
+html[data-mode="pro"] main .party > li,
+html[data-mode="pro"] main .school,
+html[data-mode="pro"] main ol.trophies > li.trophy,
+html[data-mode="pro"] main .highlight,
+html[data-mode="pro"] .link,
+html[data-mode="pro"] .footer .egg {
+  border-radius: 16px !important;
+}
+html[data-mode="pro"] main .quest {
+  overflow: hidden;
+}
+html[data-mode="pro"] .quest-media,
+html[data-mode="pro"] .quest-media img,
+html[data-mode="pro"] .portrait-frame,
+html[data-mode="pro"] .portrait-img,
+html[data-mode="pro"] .cv-preview,
+html[data-mode="pro"] .cv-thumb {
+  border-radius: 12px !important;
+}
+html[data-mode="pro"] .chips li,
+html[data-mode="pro"] .player-tags li,
+html[data-mode="pro"] .hero-tags li,
+html[data-mode="pro"] .quest-status,
+html[data-mode="pro"] .trophy-date,
+html[data-mode="pro"] .trophy-year,
+html[data-mode="pro"] .sub-tag .count,
+html[data-mode="pro"] main .btn,
+html[data-mode="pro"] .highlight-icon {
+  border-radius: 999px !important;
+}
+
+/* pro: peach pink */
+html[data-mode="pro"] {
+  --pro-accent: #e8706f !important;
+  --pro-accent-soft: color-mix(in srgb, #e8706f 8%, var(--surface)) !important;
+}
+html[data-mode="pro"][data-theme="dark"] {
+  --pro-accent: #ffa69e !important;
+  --pro-accent-soft: color-mix(in srgb, #ffa69e 10%, var(--surface)) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) body {
+  background-image: radial-gradient(1000px 460px at 12% -10%, color-mix(in srgb, #f4978e 10%, transparent), transparent 70%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, #ffcdb2 18%, transparent), transparent 70%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .highlight {
+  background: linear-gradient(180deg, #fff 0%, #fff6f3 100%) !important;
+}
+html[data-mode="pro"]:not([data-theme="dark"]) .chips li,
+html[data-mode="pro"]:not([data-theme="dark"]) .hl-chip {
+  background: #fff3ef !important;
+  border-color: #fbd3c9 !important;
+  color: #b8514c !important;
+}
+html[data-mode="pro"] .hl-chip {
+  border-radius: 999px !important;
+  padding-inline: 12px !important;
+}
