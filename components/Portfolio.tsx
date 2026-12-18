@@ -191,7 +191,6 @@ export default function Portfolio() {
                     {[
                       [trophies.length, "in total"],
                       [trophies.filter((t) => t.group === "award").length, "awards"],
-                      [trophies.filter((t) => /medal/i.test(t.title)).length, "medals"],
                       [trophies.filter((t) => t.group === "honour").length, "honours"],
                       [1, "patent"],
                     ].map(([n, w]) => (
@@ -330,7 +329,7 @@ export default function Portfolio() {
         <section id="trophies" className="stage">
           <StageTag code="1-4" label="TROPHY ROOM" pro="Recognition" />
           {([
-            ["award", "AWARDS & MEDALS", "Awards & medals"],
+            ["award", "AWARDS", "Awards"],
             ["honour", "HONOURS", "Honours & recognition"],
           ] as const).map(([g, a, p]) => {
             const list = trophies.filter((t) => t.group === g);
