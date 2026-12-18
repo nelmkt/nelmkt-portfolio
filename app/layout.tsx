@@ -43,7 +43,7 @@ const arabicHeading = localFont({
 export const metadata: Metadata = {
   title: "Nelly Almaktoum | نيللي المكتوم",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. She has won 9 national and international awards, 3 of them medals, including the UNCCD COP16 Young Researchers Award at 16, three international special awards and two medals at SIIF 2026 (among them the NRCT Gold Medal for Best International Invention), i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
+    "Nelly Almaktoum (نيللي المكتوم) is the youngest Saudi UN researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York in June 2025, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. She has 18 awards, medals and honours in total: 9 national and international awards, 3 of them medals, including the UNCCD COP16 Young Researchers Award at 16, three international special awards and two medals at SIIF 2026 (among them the NRCT Gold Medal for Best International Invention), i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],

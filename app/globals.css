@@ -4879,6 +4879,10 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
   font-size: 14px;
   color: var(--ink-soft);
 }
+.award-count li:first-child {
+  padding-inline-end: 14px;
+  border-inline-end: 1px solid currentColor;
+}
 .award-count b {
   font-size: 20px;
   color: var(--ink);

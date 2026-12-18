@@ -128,7 +128,7 @@ export const quests: Quest[] = [
 
 export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string; group: "award" | "honour" }[] = [
   {
-    year: "UN TITLE",
+    year: "JUN 2025",
     title: "Youngest Saudi UN Researcher",
     group: "honour",
     detail: "Title for excellence in research in the technology sector",
