@@ -24,6 +24,7 @@ export default function EasterEggs() {
 
   useEffect(() => {
     const show = (m: [string, string]) => {
+      if (document.documentElement.dataset.mode === "pro") return; // references live in arcade mode only
       setMsg(m);
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setMsg(null), 4200);

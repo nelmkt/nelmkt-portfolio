@@ -42,33 +42,25 @@ export default function EasterEgg() {
     setText(BINARY[lang]);
   }, [lang]);
 
-  // fluid decode: every 8-bit group melts into its letter in a staggered wave
-  const [anim, setAnim] = useState<null | { open: boolean; go: boolean }>(null);
-  const STAGGER = 55;
-  const MELT = 380;
+  // simple, quick fade between the binary and the message
+  const [fading, setFading] = useState(false);
 
   function toggle() {
-    if (timer.current) clearInterval(timer.current);
+    if (timer.current) clearTimeout(timer.current as unknown as ReturnType<typeof setTimeout>);
     const next = !decoded;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setDecoded(next);
       setText(next ? secret : binary);
       return;
     }
-    setAnim({ open: next, go: false });
-    requestAnimationFrame(() => requestAnimationFrame(() => setAnim({ open: next, go: true })));
-    const total = Array.from(secret).length * STAGGER + MELT + 40;
+    setFading(true);
     timer.current = setTimeout(() => {
       setDecoded(next);
       setText(next ? secret : binary);
-      setAnim(null);
+      setFading(false);
       timer.current = null;
-    }, total) as unknown as ReturnType<typeof setInterval>;
+    }, 160) as unknown as ReturnType<typeof setInterval>;
   }
-
-  const groups = Array.from(secret);
-  const showLetters = anim ? (anim.go ? anim.open : !anim.open) : decoded;
 
   return (
     <button
@@ -82,24 +74,9 @@ export default function EasterEgg() {
           : t("Binary-encoded secret message. Click to decode.")
       }
     >
-      {anim ? (
-        <span className="egg-text egg-flow" dir="ltr" aria-hidden="true">
-          {groups.map((ch, i) => (
-            <span
-              key={i}
-              className={`egg-g${showLetters ? " on" : ""}`}
-              style={{ transitionDelay: `${(anim.open ? i : groups.length - 1 - i) * STAGGER}ms` }}
-            >
-              <span className="egg-bits">{toBinary(ch)}</span>
-              <span className="egg-ch">{ch === " " ? "\u00a0" : ch}</span>
-            </span>
-          ))}
-        </span>
-      ) : (
-        <span className="egg-text" dir={decoded && lang === "ar" ? "rtl" : "ltr"}>
-          {text}
-        </span>
-      )}
+      <span className={`egg-text${fading ? " fading" : ""}`} dir={decoded && lang === "ar" ? "rtl" : "ltr"}>
+        {text}
+      </span>
     </button>
   );
 }
