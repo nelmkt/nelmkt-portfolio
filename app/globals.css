@@ -5390,3 +5390,34 @@ html[data-mode="pro"] main ol.trophies > li.trophy .trophy-icon {
     font-size: 12px;
   }
 }
+
+/* even spacing: footer gap under the binary, and smaller stage gaps on narrower screens */
+.footer .egg,
+html[data-mode="pro"] .footer .egg,
+html:not([data-mode="pro"]) .footer .egg {
+  margin-bottom: 16px !important;
+}
+.footer > p:last-child {
+  margin-top: 0 !important;
+}
+@media (max-width: 900px) {
+  .footer > p:last-child {
+    padding-inline: 72px;
+  }
+  html[data-mode="pro"] .stage {
+    padding-top: 40px !important;
+  }
+  html[data-mode="pro"] main > .stage:first-child,
+  html[data-mode="pro"] #player {
+    padding-top: 24px !important;
+  }
+  html[data-mode="pro"] .stage-tag {
+    margin-bottom: 18px !important;
+  }
+}
+.footer .egg[data-hint]::after,
+html[data-mode="pro"] .footer .egg[data-hint]::after {
+  margin-top: 1px !important;
+  font-size: 10px !important;
+  line-height: 1.3;
+}
