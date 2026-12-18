@@ -53,7 +53,6 @@ export const cv = {
       date: "2022 – 2025",
       bullets: [
         "Mawhiba alumna: advanced STEM coursework through the King Abdulaziz & His Companions Foundation for Giftedness & Creativity (2022–2025).",
-        "Graduation project: Aykah, taken from Sustainable Development Goal research to a working prototype and a business concept.",
       ],
     },
   ] as CvEntry[],
@@ -237,7 +236,6 @@ export const cvAr: typeof cv = {
       date: "2022 – 2025",
       bullets: [
         "خريجة موهبة: برامج إثرائية متقدمة في العلوم والتقنية عبر مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع (2022 – 2025).",
-        "مشروع التخرج: آيكة، من بحث في أهداف التنمية المستدامة إلى نموذج أولي يعمل وفكرة مشروع تجاري.",
       ],
     },
   ],

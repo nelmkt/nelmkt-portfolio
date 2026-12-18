@@ -114,7 +114,6 @@ export const quests: Quest[] = [
     summary:
       "A cost-effective, solar-powered IoT smart bin, taken from scientific research on a Sustainable Development Goal problem through to a working prototype and a business concept.",
     objectives: [
-      "Built as my graduation project at Dar Al Fikr Schools: SDG research, a functional prototype and a business concept with its own identity",
       "Raspberry Pi with ultrasonic fill sensing, LCD interface, LED status indicators and air filtration",
       "Community survey of 222 participants on waste disposal behaviour and acceptance of smart waste technology",
       "Young Researchers Award (Modern Technologies) at UNCCD COP16",

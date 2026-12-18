@@ -181,7 +181,6 @@ export const AR: Record<string, string> = {
   "Zenodo DOI 10.5281/zenodo.23168529": "DOI على Zenodo: 10.5281/zenodo.23168529",
   "Latest release": "أحدث إصدار",
   "A cost-effective, solar-powered IoT smart bin, taken from scientific research on a Sustainable Development Goal problem through to a working prototype and a business concept.": "حاوية نفايات ذكية منخفضة التكلفة تعمل بالطاقة الشمسية وإنترنت الأشياء، بدأت ببحث علمي حول أحد أهداف التنمية المستدامة وانتهت بنموذج أولي يعمل وفكرة مشروع تجاري.",
-  "Built as my graduation project at Dar Al Fikr Schools: SDG research, a functional prototype and a business concept with its own identity": "مشروع تخرجي في مدارس دار الفكر: بحث في أهداف التنمية المستدامة، ونموذج أولي يعمل، وفكرة تجارية بهوية مستقلة",
   "Raspberry Pi with ultrasonic fill sensing, LCD interface, LED status indicators and air filtration": "Raspberry Pi مع حساس بالموجات فوق الصوتية لقياس الامتلاء، وشاشة LCD، ومؤشرات LED، ونظام لتنقية الهواء",
   "Community survey of 222 participants on waste disposal behaviour and acceptance of smart waste technology": "استبيان مجتمعي شارك فيه 222 شخصًا حول عادات التخلص من النفايات ومدى تقبّل الحلول الذكية",
   "Young Researchers Award (Modern Technologies) at UNCCD COP16": "جائزة الباحثين الشباب (التقنيات الحديثة) في مؤتمر الأمم المتحدة UNCCD COP16",
