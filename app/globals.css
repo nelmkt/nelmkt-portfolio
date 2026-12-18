@@ -4896,3 +4896,86 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
   border-radius: 999px;
   font-size: 0.85em;
 }
+
+/* arcade on phones: smaller icons and text so one box never fills the whole screen */
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .quest-media {
+    height: 110px;
+    overflow: hidden;
+  }
+  html:not([data-mode="pro"]) .quest-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  html:not([data-mode="pro"]) .quest-body {
+    padding: 14px 14px 16px;
+  }
+  html:not([data-mode="pro"]) .quest h3 {
+    font-size: 17px;
+  }
+  html:not([data-mode="pro"]) .quest-body > p,
+  html:not([data-mode="pro"]) .objectives li,
+  html:not([data-mode="pro"]) .dialog p,
+  html:not([data-mode="pro"]) .trophy p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  html:not([data-mode="pro"]) .objectives li {
+    margin-bottom: 6px;
+    padding-inline-start: 18px;
+  }
+  html:not([data-mode="pro"]) .objectives li::before {
+    transform: scale(0.75);
+  }
+  html:not([data-mode="pro"]) .trophy {
+    padding: 12px;
+    gap: 10px;
+  }
+  html:not([data-mode="pro"]) .trophy-icon,
+  html:not([data-mode="pro"]) .ramp .trophy-icon {
+    width: 28px;
+    height: 28px;
+  }
+  html:not([data-mode="pro"]) .trophy-icon svg,
+  html:not([data-mode="pro"]) .loot .pixel-icon,
+  html:not([data-mode="pro"]) .highlight-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+  html:not([data-mode="pro"]) .highlight-icon {
+    width: 34px;
+    height: 34px;
+  }
+  html:not([data-mode="pro"]) .chips li,
+  html:not([data-mode="pro"]) .loot a {
+    font-size: 12px;
+  }
+}
+
+/* easter eggs */
+.egg-toast {
+  max-width: min(92vw, 420px);
+}
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .chips {
+    gap: 6px;
+  }
+  html:not([data-mode="pro"]) .chips li {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  html:not([data-mode="pro"]) main .box:not(.quest) {
+    padding: 14px;
+  }
+}
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .lang-list li {
+    padding-block: 5px;
+    font-size: 13px;
+  }
+  html:not([data-mode="pro"]) .lang-list .gem {
+    transform: scale(0.75);
+  }
+}

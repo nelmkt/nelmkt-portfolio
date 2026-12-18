@@ -15,7 +15,7 @@ export const profile = {
     "I'm a computer science student at King Abdulaziz University who loves solving problems with code and hardware, from machine learning models and full-stack web apps to Aykah, a solar-powered smart waste bin I designed, built and prototyped end to end.",
     "My research connects computing with real-world systems: reproducible ML pipelines, satellite data and IoT, from measuring what urban greening really does in Wahaj to catching pipeline leaks in real time with Maeen. I'm aiming for a Ph.D. and a career in academia. You'll find my work under Research & projects below.",
   ],
-  highlight: "Youngest Saudi UN Researcher",
+  highlight: "Youngest UN-Certified Saudi Researcher",
   highlightDetail: "Title for excellence in research in the technology sector, UN Open Source Week, New York",
   stats: [
     { label: "CLASS", pro: "Role", value: "ML Researcher - Inventor - Developer" },
@@ -129,7 +129,7 @@ export const quests: Quest[] = [
 export const trophies: { year: string; title: string; medal?: string; detail: string; by: string; tier: string; proof?: string; group: "award" | "honour" }[] = [
   {
     year: "JUN 2025",
-    title: "Youngest Saudi UN Researcher",
+    title: "Youngest UN-Certified Saudi Researcher",
     group: "honour",
     detail: "Title for excellence in research in the technology sector",
     by: "UN Open Source Week, UN Headquarters (New York)",
