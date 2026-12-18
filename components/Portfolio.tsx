@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import CheatCode from "./CheatCode";
 import EasterEggs from "./EasterEggs";
 import BrandIcon from "./BrandIcon";
 import ContactIcon from "./ContactIcon";
@@ -107,7 +106,6 @@ export default function Portfolio() {
     <LangContext.Provider value={lang}>
       <CursorFx />
       <StartScreen />
-      <CheatCode />
       <EasterEggs />
       <PageFx />
 
