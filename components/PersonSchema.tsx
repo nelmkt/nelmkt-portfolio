@@ -60,7 +60,7 @@ const person = {
     credentialCategory: "High school diploma",
     recognizedBy: { "@type": "HighSchool", name: "Dar Al Fikr International Schools" },
   },
-  knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "Green technology"],
+  knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "High-performance computing", "Green technology"],
   award: [
     "Youngest UN-Certified Saudi Researcher, title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York), June 2025",
     "Young Researchers Award, Modern Technologies, UNCCD COP16 (2024)",

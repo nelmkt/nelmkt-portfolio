@@ -34,7 +34,7 @@ export const cv = {
     "Computer Science student at King Abdulaziz University on the Waed Distinctive Excellence track, preparing for Ph.D. study and an academic research career in machine learning and AI. My work applies reproducible, interpretable ML to environmental and infrastructure problems: modeling urban heat in Wahaj, sensor-based leak detection in Maeen, and IoT prototyping in the patented Aykah smart bin. I was the youngest of seven UNCCD Young Researchers Award winners at COP16, selected from 209 researchers across 36 countries.",
 
   researchInterests: [
-    { lead: "Research interests", text: "Neural networks and deep learning; representation learning; trustworthy and explainable AI; model evaluation and generalization; AI for environmental sustainability and resilient infrastructure." },
+    { lead: "Research interests", text: "Neural networks and deep learning; representation learning; trustworthy and explainable AI; model evaluation and generalization; high-performance computing (HPC); AI for environmental sustainability and resilient infrastructure." },
   ] as CvLine[],
 
   education: [
@@ -218,7 +218,7 @@ export const cvAr: typeof cv = {
     "طالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في تعلّم الآلة والذكاء الاصطناعي. أطبّق نماذج قابلة للتكرار والتفسير على تحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، والنموذج الأولي لحاوية آيكة الذكية الحاصلة على براءة اختراع. كنتُ الأصغر بين الفائزين السبعة بجائزة الباحثين الشباب من UNCCD في COP16، من بين 209 باحثين من 36 دولة.",
 
   researchInterests: [
-    { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ توظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية." },
+    { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ الحوسبة عالية الأداء (HPC)؛ توظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية." },
   ],
 
   education: [
