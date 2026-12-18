@@ -5294,3 +5294,35 @@ html:not([data-mode="pro"]) .footer .egg:not(.open)[data-hint]:hover::after {
     opacity: 0.3;
   }
 }
+
+/* footer spacing: hint floats under the binary without taking space; binary wraps instead of running off-screen */
+.footer .egg,
+html[data-mode="pro"] .footer .egg,
+html:not([data-mode="pro"]) .footer .egg {
+  max-width: min(640px, 92vw);
+  margin: 0 auto 14px !important;
+}
+.footer .egg .egg-text {
+  white-space: normal !important;
+  text-wrap: balance;
+}
+.footer .egg[data-hint]::after,
+html[data-mode="pro"] .footer .egg[data-hint]::after {
+  position: absolute !important;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%) !important;
+  margin-top: 2px;
+}
+.footer .thanks {
+  margin-bottom: 16px !important;
+}
+.footer .egg,
+html[data-mode="pro"] .footer .egg,
+html:not([data-mode="pro"]) .footer .egg {
+  margin-bottom: 28px !important;
+}
+.footer .egg[data-hint]::after,
+html[data-mode="pro"] .footer .egg[data-hint]::after {
+  margin-top: 5px;
+}
