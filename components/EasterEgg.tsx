@@ -51,19 +51,21 @@ export default function EasterEgg() {
       setText(target);
       return;
     }
+    // decode one byte at a time: each 8-bit group turns into its letter, left to right
+    const chars = Array.from(secret);
+    const bytes = chars.map(toBinary); // one group per letter (Arabic letters are 2 bytes)
+    const steps = chars.length;
     let i = 0;
     timer.current = setInterval(() => {
       i++;
-      const settled = target.slice(0, i);
-      const noise = Array.from({ length: Math.max(0, Math.min(target.length - i, 24)) }, () =>
-        Math.random() < 0.5 ? "0" : "1",
-      ).join("");
-      setText(settled + noise);
-      if (i >= target.length && timer.current) {
+      const n = decoded ? chars.length - i : i;
+      setText(n >= chars.length ? secret : chars.slice(0, n).join("") + (n > 0 ? " " : "") + bytes.slice(n).join(" "));
+      if (i >= steps && timer.current) {
         clearInterval(timer.current);
         timer.current = null;
+        setText(target);
       }
-    }, 28);
+    }, 90);
   }
 
   return (

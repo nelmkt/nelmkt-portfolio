@@ -4,7 +4,7 @@ import "./card.css";
 
 export const metadata: Metadata = {
   title: "Nelly Almaktoum - Contact",
-  description: "Save Nelly Almaktoum's contact details: the youngest Saudi UN researcher, ML researcher and inventor at King Abdulaziz University.",
+  description: "Save Nelly Almaktoum's contact details: the youngest UN-certified Saudi researcher, ML researcher and inventor at King Abdulaziz University.",
   alternates: { canonical: "/card/" },
 };
 

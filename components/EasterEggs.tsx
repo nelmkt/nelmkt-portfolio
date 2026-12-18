@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const WORDS: Record<string, [string, string]> = {
   determination: ["* Reading this portfolio fills you with", "DETERMINATION."],
   praisethesun: ["\\[T]/", "PRAISE THE SUN"],
+  deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
+  miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
 };
 
 export default function EasterEggs() {

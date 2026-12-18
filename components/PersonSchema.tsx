@@ -11,7 +11,7 @@ const person = {
   url: "https://nelmkt.com/",
   image: "https://nelmkt.com/portrait.jpg",
   jobTitle: "ML Researcher & Inventor",
-  disambiguatingDescription: "Youngest Saudi UN researcher",
+  disambiguatingDescription: "Youngest UN-certified Saudi researcher",
   subjectOf: [
     {
       "@type": "NewsArticle",
@@ -27,13 +27,26 @@ const person = {
     },
     {
       "@type": "SocialMediaPosting",
+      headline: "Behind the recognitions are the grit and passion that made them real",
+      author: { "@id": "https://nelmkt.com/#person" },
+      url: "https://x.com/nelmkt/status/2130749625070244110",
+    },
+    {
+      "@type": "SocialMediaPosting",
+      headline: "Qualified for the King Abdulaziz University Ambassadors initiative",
+      inLanguage: "ar",
+      author: { "@id": "https://nelmkt.com/#person" },
+      url: "https://x.com/nelmkt/status/2116921414242467960",
+    },
+    {
+      "@type": "SocialMediaPosting",
       headline: "National Center for Meteorology recognises Aykah among the Young Researchers at UNCCD COP16",
       publisher: { "@type": "Organization", name: "National Center for Meteorology" },
       url: "https://x.com/NCMKSA/status/1867220237566849266",
     },
   ],
   description:
-    "Youngest Saudi UN researcher (أصغر باحثة سعودية في الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 9 national and international awards, among them the UNCCD COP16 Young Researchers Award at 16 and of three international special awards at the Seoul International Invention Fair 2026.",
+    "Youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 9 national and international awards, among them the UNCCD COP16 Young Researchers Award at 16 and of three international special awards at the Seoul International Invention Fair 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
@@ -49,7 +62,7 @@ const person = {
   },
   knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "Green technology"],
   award: [
-    "Youngest Saudi UN Researcher, title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York), June 2025",
+    "Youngest UN-Certified Saudi Researcher, title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York), June 2025",
     "Young Researchers Award, Modern Technologies, UNCCD COP16 (2024)",
     "International Special Award (Thailand), Seoul International Invention Fair 2026 (NRCT)",
     "International Special Award (Taiwan), Seoul International Invention Fair 2026",
@@ -83,7 +96,7 @@ const page = {
   "@id": "https://nelmkt.com/#profile",
   url: "https://nelmkt.com/",
   name: "Nelly Almaktoum - نيللي المكتوم",
-  description: "Portfolio of Nelly Almaktoum, the youngest Saudi UN researcher.",
+  description: "Portfolio of Nelly Almaktoum, the youngest UN-certified Saudi researcher.",
   mainEntity: { "@id": "https://nelmkt.com/#person" },
   isPartOf: { "@id": "https://nelmkt.com/#website" },
 };
