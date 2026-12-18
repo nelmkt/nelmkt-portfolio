@@ -1,19 +1,19 @@
 :root {
   --bg: #050305;
-  --bg-grid: rgba(236, 122, 165, 0.06);
+  --bg-grid: rgba(251, 124, 174, 0.07);
   --surface: #140d13;
   --surface-2: #2a1424;
   --ink: #f2e3eb;
   --ink-soft: #c494ae;
-  --line: #b0587f;
-  --accent: #f58fb5;
+  --line: #c95a8c;
+  --accent: #fb7cae;
   --accent-2: #5e1c42;
   --on-accent: #ffffff;
   --shadow: #3d0a25;
   --gold: #f5b82e;
   --bar: #0b070a;
-  --heart: #f0708f;
-  --thermal: linear-gradient(90deg, #f0679a, #ff6a00, #ffd000, #00d25b, #0091ff, #8a2be2);
+  --heart: #f5668a;
+  --thermal: linear-gradient(90deg, #f75f97, #ff6a00, #ffd000, #00d25b, #0091ff, #8a2be2);
   --pixel: var(--font-pixel), "Courier New", monospace;
   --body: var(--font-body), system-ui, sans-serif;
   color-scheme: dark;
@@ -153,7 +153,7 @@ img {
   line-height: 1.15;
   margin: 0;
   color: #fff;
-  text-shadow: 3px 3px 0 #ec7aa5, 6px 6px 0 #a66bff, 9px 9px 0 #1a0612;
+  text-shadow: 3px 3px 0 #f56f9f, 6px 6px 0 #a66bff, 9px 9px 0 #1a0612;
   animation: title-float 2.4s steps(4) infinite;
 }
 .start-ar {
@@ -1276,7 +1276,7 @@ body.cheat .hud {
 }
 
 .ramp {
-  --ramp: color-mix(in srgb, var(--ramp-hi, #ffc2dc) calc(var(--t, 0) * 100%), var(--ramp-lo, #9c4870));
+  --ramp: color-mix(in srgb, var(--ramp-hi, #ffc2dc) calc(var(--t, 0) * 100%), var(--ramp-lo, #a8406f));
   border-color: var(--ramp);
   box-shadow: 4px 4px 0 color-mix(in srgb, var(--ramp) 45%, #000);
 }
@@ -1311,7 +1311,7 @@ body.cheat .hud {
   width: min(300px, 56vw);
   aspect-ratio: 1;
   transform: translate(-50%, -62%);
-  background: linear-gradient(#ffd000 0%, #ff6a00 45%, #f0679a 100%);
+  background: linear-gradient(#ffd000 0%, #ff6a00 45%, #f75f97 100%);
   border-radius: 50% !important;
   -webkit-mask: linear-gradient(#000 0 34%, transparent 34% 36%, #000 36% 42%, transparent 42% 45%, #000 45% 50%,
     transparent 50% 54%, #000 54% 57%, transparent 57% 62%, #000 62%);
@@ -1327,7 +1327,7 @@ body.cheat .hud {
   top: 62%;
   bottom: -10%;
   z-index: 1;
-  background-image: linear-gradient(#ec7aa5 2px, transparent 2px), linear-gradient(90deg, #ec7aa5 2px, transparent 2px);
+  background-image: linear-gradient(#f56f9f 2px, transparent 2px), linear-gradient(90deg, #f56f9f 2px, transparent 2px);
   background-size: 64px 64px;
   transform: perspective(260px) rotateX(62deg);
   transform-origin: top;
@@ -1362,7 +1362,7 @@ body.cheat .hud {
 .start-arcade b {
   display: block;
   font-weight: 400;
-  color: #ec7aa5;
+  color: #f56f9f;
 }
 .start-arcade span:nth-child(2) b {
   color: #ffd000;
@@ -1675,7 +1675,7 @@ body {
 
 #player,
 .hud-nav a[href="#player"] {
-  --sec: #f58fb5;
+  --sec: #fb7cae;
 }
 #bonus,
 .hud-nav a[href="#bonus"] {
@@ -2964,7 +2964,7 @@ html[data-mode="pro"] .player-handle {
   right: 0;
   top: 62%;
   height: 2px;
-  background: #f58fb5;
+  background: #fb7cae;
   box-shadow: 0 0 14px 2px rgba(255, 61, 139, 0.65);
 }
 .start-sun {
@@ -3609,7 +3609,7 @@ html.has-cursor-fx * {
   cursor: none !important;
 }
 .cfx {
-  --cfx-default: #f58fb5;
+  --cfx-default: #fb7cae;
   --cfx-stroke: #ffffff;
   position: fixed;
   inset: 0;
@@ -3694,7 +3694,7 @@ html[data-mode="pro"] .cfx-ring span {
 .start-menu button.sel {
   color: #fff;
   background: rgba(255, 95, 162, 0.16);
-  border: 2px dashed #f58fb5;
+  border: 2px dashed #fb7cae;
   box-shadow: 0 0 18px rgba(255, 61, 139, 0.35);
 }
 @media (max-width: 520px) {
@@ -4518,7 +4518,7 @@ html[data-mode="pro"] .thanks-pro {
   gap: 14px;
 }
 .start-menu .start-choice {
-  --edge: #f58fb5;
+  --edge: #fb7cae;
   --fill-top: #2c0a22;
   --fill-bot: #1a0513;
   --ink: #f5a3c6;
@@ -4575,9 +4575,9 @@ html[data-mode="pro"] .thanks-pro {
 .start-menu .choice-arcade.sel {
   --edge: #ffb3d4;
   --fill-top: #f5a3c6;
-  --fill-bot: #f58fb5;
+  --fill-bot: #fb7cae;
   --ink: #2a0a20;
-  --choice-bg: #f58fb5;
+  --choice-bg: #fb7cae;
   --base: #a8205f;
 }
 .start-menu .choice-pro.sel {
@@ -4670,7 +4670,7 @@ html[data-mode="pro"] .thanks-pro {
 }
 html:not([data-mode="pro"]) .mode-switch .ms-arcade {
   color: #1a0612;
-  background: #f58fb5;
+  background: #fb7cae;
 }
 html[data-mode="pro"] .mode-switch {
   padding: 3px;
@@ -5684,4 +5684,30 @@ html[data-mode="pro"]:not([data-theme="dark"]) .hl-chip {
   background: #fff1f4 !important;
   border-color: #fbd0db !important;
   color: #b6465f !important;
+}
+
+/* pro: clean round photo instead of a card */
+html[data-mode="pro"] .player-portrait {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-align: center;
+}
+html[data-mode="pro"] .player-portrait::before,
+html[data-mode="pro"] .player-portrait::after { display: none !important; }
+html[data-mode="pro"] .portrait-frame {
+  width: 168px;
+  margin: 0 auto;
+  padding: 4px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: var(--surface) !important;
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--pro-accent) 45%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--pro-accent) 50%, transparent) !important;
+}
+html[data-mode="pro"] .portrait-photo { border-radius: 50% !important; }
+html[data-mode="pro"] .player-handle { margin-top: 14px !important; font-weight: 600; color: var(--ink) !important; }
+html[data-mode="pro"] .player-role { color: var(--ink-soft) !important; }
+@media (max-width: 600px) {
+  html[data-mode="pro"] .portrait-frame { width: 128px; }
 }
