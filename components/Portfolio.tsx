@@ -200,7 +200,7 @@ export default function Portfolio() {
                       [trophies.length, "in total"],
                       [trophies.filter((t) => t.group === "award").length, "awards"],
                       [trophies.filter((t) => t.group === "honour").length, "honours"],
-                      [1, "patent in progress"],
+                      [1, "patent"],
                     ].map(([n, w]) => (
                       <li key={w}><b>{n}</b> {tr(String(w))}</li>
                     ))}
