@@ -4956,7 +4956,13 @@ html:not([data-mode="pro"]) .player-headline .hl-chip { border-radius: 0; border
 
 /* easter eggs */
 .egg-toast {
-  max-width: min(92vw, 420px);
+  width: max-content;
+  max-width: min(92vw, 440px);
+  white-space: normal !important;
+  text-wrap: balance;
+}
+.egg-toast .egg-line {
+  display: block;
 }
 @media (max-width: 600px) {
   html:not([data-mode="pro"]) .chips {
@@ -5211,4 +5217,57 @@ html:not([data-mode="pro"]) .footer .egg {
   .footer .egg .egg-text {
     white-space: normal;
   }
+}
+
+/* footer hint: a small caption under the binary instead of a hover tooltip, so phones see it too */
+.footer .egg[data-hint]::after,
+html[data-mode="pro"] .footer .egg[data-hint]::after {
+  position: static;
+  display: block;
+  transform: none;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+html[data-mode="pro"] .footer .egg[data-hint]::after {
+  font-weight: 500;
+  font-size: 11px;
+}
+html:not([data-mode="pro"]) .footer .egg:not(.open)[data-hint]::after {
+  animation: hint-blink 1.6s steps(1) infinite;
+}
+@keyframes hint-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer .egg[data-hint]::after {
+    animation: none !important;
+  }
+}
+.footer .egg,
+html[data-mode="pro"] .footer .egg,
+html:not([data-mode="pro"]) .footer .egg {
+  opacity: 1;
+}
+.footer .egg .egg-text {
+  opacity: 0.45;
+  transition: opacity 0.2s ease;
+}
+.footer .egg:hover .egg-text,
+.footer .egg:focus-visible .egg-text,
+.footer .egg.open .egg-text {
+  opacity: 0.95;
+}
+.footer .egg .egg-text.fading {
+  opacity: 0;
 }
