@@ -8,14 +8,8 @@ const WORDS: Record<string, [string, string]> = {
   praisethesun: ["\\[T]/", "PRAISE THE SUN"],
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
   miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
-  cake: ["The research is real, the awards are real.", "THE CAKE, HOWEVER, IS A LIE"],
-  sus: ["Nelly was not the impostor.", "0 IMPOSTORS REMAIN"],
   listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
   doge: ["such research · very award · much satellite", "WOW"],
-  creeper: ["sssssss…", "JUST KIDDING. NOTHING EXPLODED."],
-  gg: ["", "GG WP - THANKS FOR STOPPING BY"],
-  hesoyam: ["+HEALTH +ARMOR +$250K", "CHEAT ACTIVATED (NOT REALLY)"],
-  stonks: ["Awards: 📈  Sleep: 📉", "STONKS"],
 };
 
 export default function EasterEggs() {
@@ -46,7 +40,6 @@ export default function EasterEggs() {
     const TAPS: [string, number, [string, string]][] = [
       [".award-count", 5, ["Evidence presented. Contradiction found? None.", "NO, THAT'S RIGHT!"]], // danganronpa
       [".player-portrait", 7, ["A wild RESEARCHER appeared!", "NELLY USED MACHINE LEARNING. IT'S SUPER EFFECTIVE!"]], // pokemon
-      [".highlight-icon", 3, ["Achievement get!", "YOU FOUND THE GOLDEN STAR ★"]], // mario-ish star
     ];
     let lastTarget = "";
     const onClick = (e: MouseEvent) => {
