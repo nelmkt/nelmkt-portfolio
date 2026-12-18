@@ -5271,3 +5271,26 @@ html:not([data-mode="pro"]) .footer .egg {
 .footer .egg .egg-text.fading {
   opacity: 0;
 }
+
+/* decode hint stays hidden until the cursor finds it; on touch screens it is only a faint whisper */
+.footer .egg[data-hint]::after,
+html[data-mode="pro"] .footer .egg[data-hint]::after,
+html:not([data-mode="pro"]) .footer .egg:not(.open)[data-hint]::after {
+  opacity: 0;
+  animation: none;
+  transition: opacity 0.2s ease;
+}
+.footer .egg[data-hint]:hover::after,
+.footer .egg[data-hint]:focus-visible::after,
+html[data-mode="pro"] .footer .egg[data-hint]:hover::after,
+html[data-mode="pro"] .footer .egg[data-hint]:focus-visible::after,
+html:not([data-mode="pro"]) .footer .egg:not(.open)[data-hint]:hover::after {
+  opacity: 0.85;
+}
+@media (hover: none) {
+  .footer .egg[data-hint]::after,
+  html[data-mode="pro"] .footer .egg[data-hint]::after,
+  html:not([data-mode="pro"]) .footer .egg:not(.open)[data-hint]::after {
+    opacity: 0.3;
+  }
+}
