@@ -102,8 +102,8 @@ export const quests: Quest[] = [
     id: "aykah",
     title: "Aykah",
     titleAr: "آيكة",
-    status: "QUEST COMPLETE - OCT 2024–MAR 2025 - PATENT IN PROGRESS - MULTI-AWARD",
-    statusPro: "Oct 2024–Mar 2025 - Patent in progress - Multiple awards",
+    status: "QUEST COMPLETE - OCT 2024–MAR 2025 - PATENT SA49506833 - MULTI-AWARD",
+    statusPro: "Oct 2024–Mar 2025 - Patent No. SA49506833 - Multiple awards",
     url: "https://github.com/nelmkt/Smart-Bin-Aykah",
     image: "/projects/aykah.webp",
     imageSize: [792, 800],
@@ -115,7 +115,7 @@ export const quests: Quest[] = [
       "Raspberry Pi with ultrasonic fill sensing, LCD interface, LED status indicators and air filtration",
       "Community survey of 222 participants on waste disposal behaviour and acceptance of smart waste technology",
       "Young Researchers Award (Modern Technologies) at UNCCD COP16",
-      "Patent in progress for the Aykah smart waste management system",
+      "Patent No. SA49506833 for the Aykah smart waste management system",
     ],
     loot: [
       {
@@ -281,10 +281,10 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
     tier: "gold",
   },
   {
-    year: "IN PROGRESS",
-    title: "Patent in Progress - Aykah Smart Bin",
+    year: "PATENT",
+    title: "Patent No. SA49506833 - Aykah Smart Bin",
     group: "honour",
-    detail: "Patent application in progress for Aykah, the solar-powered IoT smart waste management system",
+    detail: "Patent No. SA49506833 for Aykah, the solar-powered IoT smart waste management system",
     by: "Inventor: Nelly Almaktoum",
     tier: "patent",
   },
