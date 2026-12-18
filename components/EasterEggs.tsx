@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 // small nods to games and internet culture I love. no spoilers, no assets, just vibes.
 const WORDS: Record<string, [string, string]> = {
   determination: ["* Reading this portfolio fills you with", "DETERMINATION."],
-  praisethesun: ["\\[T]/", "PRAISE THE SUN"],
+  praisethesun: ["\\[T]/", "PRAISE THE SUN!"],
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
   miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
   listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
@@ -77,7 +77,7 @@ export default function EasterEggs() {
   if (!msg) return null;
   return (
     <div className="cheat-toast egg-toast" role="status">
-      {msg[0] && <span className="egg-line">{msg[0]}</span>}
+      {msg[0] && <span className={`egg-line${msg[0] === "\\[T]/" ? " egg-pose" : ""}`}>{msg[0]}</span>}
       {msg[1] && <b className="egg-line">{msg[1]}</b>}
     </div>
   );
