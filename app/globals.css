@@ -5977,3 +5977,313 @@ html[data-mode="pro"][lang="ar"] main .link .link-label {
   letter-spacing: 0 !important;
   font-size: 13px !important;
 }
+
+/* arcade phones: tighter quest cards; the picture takes up spare height */
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .quests,
+  html:not([data-mode="pro"]) .trophies,
+  html:not([data-mode="pro"]) .party,
+  html:not([data-mode="pro"]) .branches {
+    gap: 14px !important;
+  }
+  html:not([data-mode="pro"]) .quest {
+    display: flex !important;
+    flex-direction: column;
+  }
+  html:not([data-mode="pro"]) .quest .quest-media {
+    flex: 1 0 110px;
+    height: auto;
+    max-height: 200px;
+    position: relative;
+  }
+  html:not([data-mode="pro"]) .quest .quest-media img {
+    position: absolute;
+    inset: 0;
+  }
+  html:not([data-mode="pro"]) .quest .quest-body {
+    flex: 0 0 auto;
+  }
+  html:not([data-mode="pro"]) .quest .quest-body h4 {
+    margin: 0 0 8px;
+  }
+  html:not([data-mode="pro"]) .quest .quest-details {
+    margin: 14px 0;
+  }
+  html:not([data-mode="pro"]) .quest .quest-details:not([open]) > summary h4 {
+    margin: 0;
+  }
+  html:not([data-mode="pro"]) .quest .chips {
+    margin-top: 12px;
+  }
+  /* an opened card should not stretch its neighbours */
+  .quests:has(.quest-details[open]) > * {
+    align-self: flex-start !important;
+  }
+}
+@media (max-width: 600px) {
+  html:not([data-mode="pro"]) .quest .quest-media {
+    align-self: stretch;
+  }
+  /* keep the name tag clear of the first line */
+  html:not([data-mode="pro"]) main .box.dialog {
+    padding-top: 30px;
+  }
+  /* skills: short cards stack in pairs next to the long ones */
+  .branches {
+    display: grid !important;
+    grid-template-columns: none !important;
+    grid-template-rows: 1fr 1fr;
+    grid-auto-flow: column;
+    grid-auto-columns: 80%;
+  }
+  .branches > .box:nth-child(5),
+  .branches > .box:nth-child(8) {
+    grid-row: 1 / span 2;
+  }
+}
+
+/* phones: trophy text uses the whole card, date and proof sit on one bottom line */
+@media (max-width: 600px) {
+  .trophies > .trophy {
+    display: grid !important;
+    grid-template-columns: 28px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto 1fr !important;
+    align-items: start !important;
+    gap: 8px 10px !important;
+    padding: 14px !important;
+  }
+  .trophies > .trophy .trophy-icon {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+  .trophies > .trophy .trophy-body {
+    display: contents !important;
+  }
+  .trophies > .trophy .trophy-body > h3 {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0 !important;
+  }
+  .trophies > .trophy .trophy-body > p {
+    grid-column: 1 / -1;
+    margin: 0 !important;
+  }
+  .trophies > .trophy .trophy-meta {
+    grid-column: 1 / -1 !important;
+    grid-row: 4 !important;
+    align-self: end;
+    display: grid !important;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 8px !important;
+    width: 100%;
+    max-width: none !important;
+    margin: 4px 0 0 !important;
+    padding: 10px 0 0 !important;
+    border: 0 !important;
+    border-top: 1px solid color-mix(in srgb, var(--accent) 28%, transparent) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    text-align: start !important;
+  }
+  .trophies > .trophy .trophy-by {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: start !important;
+  }
+  .trophies > .trophy .trophy-date {
+    grid-row: 2;
+    justify-self: start;
+  }
+  .trophies > .trophy .trophy-proof {
+    grid-row: 2;
+    justify-self: end;
+  }
+  .trophy-group .sub-tag {
+    margin-bottom: 6px !important;
+  }
+  .trophy-group + .trophy-group .sub-tag {
+    margin-top: 24px !important;
+  }
+  /* guild cards: same width as the other rows, date pinned to the bottom */
+  .party > .member {
+    flex-basis: 84% !important;
+  }
+  .party > .member > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+  }
+  .party > .member .member-when {
+    margin-top: auto !important;
+    padding-top: 8px;
+  }
+  html:not([data-mode="pro"]) .party > .member p:not(.member-when) {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* count pill sits level with its heading */
+.trophy-group .sub-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trophy-group .sub-tag .group-count {
+  margin-inline-start: 0;
+}
+@media (max-width: 600px) {
+  .trophies > .trophy {
+    flex-basis: 88% !important;
+  }
+  html:not([data-mode="pro"]) .trophy .trophy-proof {
+    font-family: var(--body) !important;
+    font-size: 12.5px !important;
+    font-weight: 600;
+  }
+  /* academy: smaller on phones */
+  html:not([data-mode="pro"]) .academy {
+    gap: 14px;
+  }
+  html:not([data-mode="pro"]) main .box.school {
+    padding: 12px 14px;
+  }
+  html:not([data-mode="pro"]) .school .school-when {
+    font-size: 14px !important;
+    margin: 0 0 4px;
+  }
+  html:not([data-mode="pro"]) .school h3 {
+    font-size: 17px !important;
+    line-height: 1.3;
+  }
+  html:not([data-mode="pro"]) .school .school-degree {
+    font-size: 13.5px;
+    line-height: 1.45;
+    margin: 2px 0 4px;
+  }
+  html:not([data-mode="pro"]) .school .school-note {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+}
+
+/* phones: cv card, footer and pro recognition tidy-up */
+@media (max-width: 600px) {
+  .cv-card {
+    gap: 12px !important;
+  }
+  .cv-card .cv-card-body {
+    padding: 0 !important;
+  }
+  .cv-card .cv-card-body h3 {
+    font-size: 17px !important;
+    line-height: 1.3;
+    margin: 0 0 4px !important;
+  }
+  .cv-card .cv-card-body p {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+  }
+  .cv-card .cv-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px !important;
+    margin-top: 12px !important;
+  }
+  .cv-card .cv-btn {
+    justify-content: center;
+    padding: 9px 8px !important;
+    white-space: nowrap;
+  }
+  .footer {
+    margin-top: 28px !important;
+  }
+  .footer .thanks {
+    margin: 0 0 8px !important;
+  }
+  .footer .egg {
+    margin-bottom: 12px !important;
+  }
+  .footer .egg[data-hint] {
+    margin-bottom: 34px !important;
+  }
+  .footer > p:last-child {
+    font-size: 12px !important;
+    line-height: 1.6 !important;
+    text-wrap: balance;
+  }
+  html[data-mode="pro"] .trophies > .trophy .trophy-body > h3 {
+    grid-column: 1 / -1;
+  }
+  html[data-mode="pro"] .trophies > .trophy .trophy-date,
+  html[data-mode="pro"] .trophies > .trophy .trophy-proof {
+    font-size: 8.5px !important;
+  }
+  html[data-mode="pro"] .quests {
+    gap: 14px !important;
+  }
+}
+
+/* pro phones: photo with the name right beside it, everything else full width below */
+@media (max-width: 600px) {
+  html[data-mode="pro"] main #player .player-grid {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto;
+    column-gap: 16px !important;
+    row-gap: 0 !important;
+    align-items: start;
+  }
+  html[data-mode="pro"] main #player .player-portrait,
+  html[data-mode="pro"] main #player .player-info {
+    display: contents !important;
+  }
+  html[data-mode="pro"] main #player .player-portrait .portrait-frame {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    width: 92px !important;
+    height: 92px !important;
+    margin: 0 !important;
+  }
+  html[data-mode="pro"] main #player .player-portrait .player-handle {
+    display: none !important;
+  }
+  html[data-mode="pro"] main #player .player-info > .player-name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    margin: 0 !important;
+    font-size: clamp(14.5px, 4.7vw, 19px) !important;
+    line-height: 1.75 !important;
+  }
+  html[data-mode="pro"] main #player .player-info .player-ar {
+    margin-top: 0 !important;
+  }
+  html[data-mode="pro"] main #player .player-info .player-ar .ar-plain {
+    font-size: 0.95em !important;
+  }
+  html[data-mode="pro"][dir="rtl"] main #player .player-info .player-ar .ar-plain {
+    text-align: right;
+  }
+  html[data-mode="pro"] main #player .player-portrait .player-role {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 2px 0 0 !important;
+    text-align: start !important;
+  }
+  html[data-mode="pro"] main #player .player-info > *:not(.player-name) {
+    grid-column: 1 / -1;
+  }
+  html[data-mode="pro"] main #player .player-info > .player-headline {
+    margin-top: 18px !important;
+  }
+  html .footer button.egg.egg[data-hint] {
+    margin-bottom: 40px !important;
+  }
+}
