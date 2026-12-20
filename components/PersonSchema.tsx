@@ -46,7 +46,7 @@ const person = {
     },
   ],
   description:
-    "Youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 9 national and international awards, among them the UNCCD COP16 Young Researchers Award at 16 and of three international special awards at the Seoul International Invention Fair 2026.",
+    "Youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 9 national and international awards, among them the UNCCD COP16 Young Researchers Award at 16 and of three special awards and two medals at the Seoul International Invention Fair 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },

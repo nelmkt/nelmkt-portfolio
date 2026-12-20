@@ -6530,3 +6530,137 @@ html[lang="ar"] { --hk: 1.4; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---- spacing polish, tablet and desktop ---- */
+main :is(p, li, .trophy-by, .member span, h3) {
+  text-wrap: pretty;
+}
+@media (min-width: 601px) {
+  /* projects: bigger picture centred beside shorter text */
+  html:root:root:root main .quest {
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr) !important;
+    align-items: center;
+  }
+  html:root:root:root main .quest .objectives li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-status {
+    margin-bottom: 14px;
+  }
+  /* awards: wider right column so names stop breaking into three lines */
+  html:root:root:root:not([data-mode="pro"]) main .trophy {
+    grid-template-columns: 52px minmax(0, 1fr) minmax(180px, 24%) !important;
+    padding-block: 18px;
+  }
+  html:root:root:root[data-mode="pro"] main .trophy {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, 24%) !important;
+  }
+  html:root:root:root main .trophy .trophy-proof {
+    font-size: calc(13px / var(--hk)) !important;
+  }
+  /* nine languages: three by three, nine collectible slots in one row */
+  html:root:root:root main .lang-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 36px;
+  }
+  html:root:root:root main .inventory {
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  }
+  html:root:root:root main .academy {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  html:root:root:root main .lang-tier {
+    display: none;
+  }
+  html:root:root:root main #player .player-grid {
+    grid-template-columns: 170px minmax(0, 1fr) !important;
+    column-gap: 26px !important;
+  }
+  html:root:root:root main .inventory .inv-name {
+    font-size: 10px;
+  }
+}
+/* about: text on one side, focus areas on the other */
+@media (min-width: 1001px) {
+  html:root:root:root main .dialog {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 296px;
+    column-gap: 36px;
+    align-items: start;
+  }
+  html:root:root:root main .dialog .dialog-side {
+    border-inline-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+    padding-inline-start: 28px;
+  }
+  html:root:root:root main .dialog .dialog-side .chips-label {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+  html:root:root:root main .dialog .dialog-text > p {
+    max-width: none;
+  }
+  html:root:root:root main .dialog .dialog-text > p:last-child {
+    margin-bottom: 0;
+  }
+}
+.footer .egg {
+  text-wrap: balance;
+}
+
+/* number tags the same width, so every role title starts on the same line */
+.member .slot {
+  flex: 0 0 auto;
+  min-width: 34px;
+  text-align: center;
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  html:root:root:root main .quest {
+    align-items: start;
+  }
+}
+html[dir="rtl"]:root main .dialog .dialog-name {
+  left: auto;
+  right: 18px;
+}
+@media (min-width: 1001px) {
+  html:not([data-mode="pro"]) main .dialog .dialog-text {
+    margin-bottom: -14px;
+  }
+}
+@media (max-width: 600px) {
+  /* total on its own line, the four counts together under it */
+  html:root:root:root main .award-count li:first-child {
+    flex: 0 0 100%;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  /* nine languages sit three by three here too */
+  html:root:root:root main .inventory {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .lang-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    column-gap: 10px !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .lang-list li {
+    column-gap: 6px !important;
+    font-size: 13.5px !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .lang-list .lang-name {
+    font-size: 13.5px !important;
+  }
+}
+@media (max-width: 365px) {
+  html:root:root:root:not([data-mode="pro"]) main .lang-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  html:not([data-mode="pro"]) main .quest-media .quest-media-tag {
+    display: none;
+  }
+}

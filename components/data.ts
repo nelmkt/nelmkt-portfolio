@@ -8,13 +8,13 @@ export const profile = {
     "Undergraduate researcher and developer working across software, hardware, data and AI/ML.",
   about: [
     "I'm a computer science student at King Abdulaziz University and an undergraduate researcher in machine learning and remote sensing. I like problems that sit between code and the real world, and I build my projects end to end, from the data pipeline to the hardware.",
-    "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won five international awards at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.",
+    "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.",
     "I care about honest, reproducible results, even the ones that don't go my way. Next stop: a Ph.D. and a career in academia, with a growing interest in HPC. My projects are in the Quest Log below.",
     "I'm also an artist, which probably explains why this site looks the way it does.",
   ],
   aboutPro: [
     "I'm a computer science student at King Abdulaziz University and an undergraduate researcher in machine learning and remote sensing. I like problems that sit between code and the real world, and I build my projects end to end, from the data pipeline to the hardware.",
-    "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won five international awards at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.",
+    "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.",
     "I care about honest, reproducible results, even the ones that don't go my way. I'm working toward a Ph.D. and a career in academia, with a growing interest in high-performance computing. You'll find my work under Research & projects below.",
   ],
   highlight: "Youngest UN-Certified Saudi Researcher",
@@ -88,10 +88,10 @@ export const quests: Quest[] = [
     objectives: [
       "Predicts land surface temperature from Landsat 8 with XGBoost (R² 0.795)",
       "Each newly greened pixel outside the built-up area cooled by about 1.18 °C",
-      "5 international awards at SIIF 2026, including gold for best international invention",
+      "3 international awards and 2 medals at SIIF 2026, including gold for best international invention",
     ],
     loot: [
-      { label: "Zenodo DOI 10.5281/zenodo.23168529", url: "https://doi.org/10.5281/zenodo.23168529" },
+      { label: "Zenodo DOI", url: "https://doi.org/10.5281/zenodo.23168529" },
       { label: "Latest release", url: "https://github.com/nelmkt/Wahaj-Framework/releases/latest" },
     ],
     tags: ["Python", "XGBoost", "Google Earth Engine", "Landsat 8", "Model benchmarking"],
