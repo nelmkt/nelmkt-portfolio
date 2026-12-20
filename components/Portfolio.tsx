@@ -198,7 +198,8 @@ export default function Portfolio() {
                   <ul className="award-count">
                     {[
                       [trophies.length, "in total"],
-                      [trophies.filter((t) => t.group === "award").length, "awards"],
+                      [trophies.filter((t) => t.group === "award" && !/medal/i.test(t.title)).length, "awards"],
+                      [trophies.filter((t) => t.group === "award" && /medal/i.test(t.title)).length, "medals"],
                       [trophies.filter((t) => t.group === "honour").length, "honours"],
                       [1, "patent"],
                     ].map(([n, w]) => (
@@ -229,6 +230,7 @@ export default function Portfolio() {
           </div>
           <div className="box dialog">
             <span className="dialog-name arcade-only">{tr("NELLY")}</span>
+            <div className="dialog-text">
             {profile.about.map((p) => (
               <p key={p} className="arcade-only">
                 {tr(p)}
@@ -239,12 +241,15 @@ export default function Portfolio() {
                 {tr(p)}
               </p>
             ))}
-            <p className="chips-label">{tr("FOCUS AREAS")}</p>
-            <ul className="chips">
-              {profile.interests.map((i) => (
-                <li key={i}>{tr(i)}</li>
-              ))}
-            </ul>
+            </div>
+            <div className="dialog-side">
+              <p className="chips-label">{tr("FOCUS AREAS")}</p>
+              <ul className="chips">
+                {profile.interests.map((i) => (
+                  <li key={i}>{tr(i)}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </section>
 
@@ -345,7 +350,7 @@ export default function Portfolio() {
         <section id="trophies" className="stage">
           <StageTag code="1-4" label="TROPHY ROOM" pro="Recognition" />
           {([
-            ["award", "AWARDS", "Awards"],
+            ["award", "AWARDS & MEDALS", "Awards & medals"],
             ["honour", "HONOURS", "Honours & recognition"],
           ] as const).map(([g, a, p]) => {
             const list = trophies.filter((t) => t.group === g);
