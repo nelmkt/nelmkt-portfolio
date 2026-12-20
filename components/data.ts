@@ -64,13 +64,11 @@ export const quests: Quest[] = [
     image: "/projects/maeen.webp",
     imageSize: [896, 504],
     imageAlt: "Maeen: leak detection and correct pipe segment for every leak size, from under 2% of the flow upward",
-    summary:
-      "Real-time detection, location and explanation of leaks and water-quality problems in water pipelines, turning in-pipe sensor streams into what is wrong, where, how serious, why and what to do.",
+    summary: "Finds leaks and water-quality problems in pipelines in real time, and explains each alert.",
     objectives: [
-      "Physics-aware features plus gradient boosting: 94.1% fault-type accuracy across 6 classes with 0.3% false alarms on unseen scenarios, against 78.5% for classic threshold rules",
-      "Locates faults to the right pair of devices 99.9% of the time, within about 110 m on a 5 km line, with a 5-minute median detection delay for leaks",
-      "Working prototype, trained and stress-tested on a physics-based pipeline simulator with randomised leaks, blockages, contamination, corrosion and sensor faults",
-      "FastAPI service with an Arabic/English dashboard, plain-language evidence for every alert, a model registry and a CI quality gate",
+      "94.1% accuracy across 6 fault types, against 78.5% for classic threshold rules",
+      "Locates faults to within about 110 m on a 5 km line, and typically spots leaks in 5 minutes",
+      "Working prototype with a live Arabic/English dashboard, tested on simulated pipeline data",
     ],
     loot: [{ label: "Evaluation report", url: "https://github.com/nelmkt/maeen/blob/main/reports/EVALUATION.md" }],
     tags: ["Python", "scikit-learn", "Model evaluation", "FastAPI", "Docker"],
@@ -86,14 +84,11 @@ export const quests: Quest[] = [
     imageSize: [1400, 885],
     imageAlt:
       "Wahaj: measured land surface temperature change for each number of greened pixels, relative to matched never-vegetated controls",
-    summary:
-      "A reproducible ML Python and Google Earth Engine framework for evaluating urban greening–energy trade-offs in desalination-dependent cities, with Jeddah as the case study.",
+    summary: "Measures how much urban greening cools a desert city, and what it costs in desalination energy. Case study: Jeddah.",
     objectives: [
-      "XGBoost land surface temperature model on Landsat 8, spatial cross-validation R² 0.795 on 19,650 cells, benchmarked against random forest, gradient boosting and linear regression",
-      "Matched-contrast benchmark: −1.18 °C per greened pixel outside the built-up area, stress-tested with emissivity re-retrieval, alternative NDVI thresholds and a thermal-footprint simulation",
-      "Counterfactual gates that test whether predicted greening effects hold up, and report where they do not",
-      "NEGI index plus a water–energy ledger: each degree of cooling carries ~2.9–5.3 MWh/yr of desalination energy",
-      "Won 5 international awards at the Seoul International Invention Fair 2026, including the gold medal for best international invention",
+      "Predicts land surface temperature from Landsat 8 with XGBoost (R² 0.795)",
+      "Each newly greened pixel outside the built-up area cooled by about 1.18 °C",
+      "5 international awards at SIIF 2026, including gold for best international invention",
     ],
     loot: [
       { label: "Zenodo DOI 10.5281/zenodo.23168529", url: "https://doi.org/10.5281/zenodo.23168529" },
@@ -111,13 +106,11 @@ export const quests: Quest[] = [
     image: "/projects/aykah.webp",
     imageSize: [792, 800],
     imageAlt: "The Aykah smart bin prototype",
-    summary:
-      "A cost-effective, solar-powered IoT smart bin, taken from scientific research on a Sustainable Development Goal problem through to a working prototype and a business concept.",
+    summary: "A low-cost, solar-powered smart bin, taken from research to a working prototype.",
     objectives: [
-      "Raspberry Pi with ultrasonic fill sensing, LCD interface, LED status indicators and air filtration",
-      "Community survey of 222 participants on waste disposal behaviour and acceptance of smart waste technology",
-      "Young Researchers Award (Modern Technologies) at UNCCD COP16",
-      "Patent No. SA49506833 for the Aykah smart waste management system",
+      "Raspberry Pi with ultrasonic fill sensing and air filtration",
+      "Shaped by a survey of 222 people",
+      "UNCCD COP16 Young Researchers Award and Patent No. SA49506833",
     ],
     loot: [
       {
@@ -305,25 +298,10 @@ export const languages = [
 ] as const;
 
 export const skillTree = [
-  { branch: "Front end", items: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "Tailwind CSS", "Arabic RTL interfaces"] },
-  { branch: "Back end", items: ["Python", "Ruby", "Rust", "Node.js", "FastAPI & REST APIs", "WebSockets", "Pydantic", "SQLite"] },
-  { branch: "Tools", items: ["Git", "Docker", "GitHub Actions", "GitHub Pages", "pytest", "Pyodide", "MATLAB"] },
-  { branch: "UI & communication", items: ["UI prototyping", "Public speaking", "Scientific presentation"] },
-  { branch: "ML engineering", items: ["Model training & benchmarking", "XGBoost", "Random forest & gradient boosting", "Counterfactual testing", "Reproducible ML pipelines", "Explainable AI", "MLOps & model registry", "Drift monitoring", "Physics-based simulation"] },
-  { branch: "Data", items: ["PyTorch", "scikit-learn", "pandas", "NumPy", "Matplotlib"] },
-  { branch: "AI research", items: ["Representation learning", "Supervised learning", "Model evaluation & generalization"] },
-  {
-    branch: "Hardware",
-    items: [
-      "Raspberry Pi",
-      "Embedded systems",
-      "Ultrasonic sensors",
-      "LCD & LED interfaces",
-      "Solar power systems",
-      "IoT prototyping",
-      "Skeleton prototyping",
-    ],
-  },
+  { branch: "Web development", items: ["React", "Next.js", "Tailwind CSS", "FastAPI & REST APIs", "WebSockets", "SQLite", "Arabic RTL interfaces"] },
+  { branch: "Machine learning", items: ["XGBoost", "Random forest & gradient boosting", "Model training & benchmarking", "Counterfactual testing", "Explainable AI", "Drift monitoring"] },
+  { branch: "Data & tools", items: ["scikit-learn", "pandas", "NumPy", "Matplotlib", "Git", "Docker", "GitHub Actions", "pytest"] },
+  { branch: "Hardware", items: ["Raspberry Pi", "Ultrasonic sensors", "Solar power systems", "IoT prototyping"] },
 ];
 
 export const party = [

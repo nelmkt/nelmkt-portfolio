@@ -407,7 +407,7 @@ export default function Portfolio() {
               {languages.map((l) => (
                 <li key={l.name} className={collected.includes(l.name) ? "got" : ""}>
                   <span className="gem" style={{ ["--gem" as string]: l.color }} />
-                  <span className="lang-name">{l.name}</span>
+                  <span className="lang-name"><bdi dir="ltr">{l.name}</bdi></span>
                   <span className="lang-meter" aria-label={tr(l.tier === "MAIN" ? "Main language" : "Working knowledge")}>
                     {Array.from({ length: 5 }, (_, i) => (
                       <i key={i} className={i < l.level ? "on" : ""} />
