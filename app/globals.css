@@ -6287,3 +6287,243 @@ html[data-mode="pro"][lang="ar"] main .link .link-label {
     margin-bottom: 40px !important;
   }
 }
+
+/* ---------- one type scale for phones ----------
+   heading fonts are loaded at 145 / 150 / 140 %, so their sizes are divided by --hk */
+html { --hk: 1.45; }
+html[data-mode="pro"] { --hk: 1.5; }
+html[lang="ar"] { --hk: 1.4; }
+@media (max-width: 600px) {
+  /* card titles */
+  html:root:root:root main :is(.trophy, .member, .school, .cv-card) h3 {
+    font-size: 16.5px !important;
+    line-height: 1.35 !important;
+  }
+  html:root:root:root[data-mode="pro"] main .quest h3 {
+    font-size: calc(23px / var(--hk)) !important;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-ar .ar-plain {
+    font-size: 21px !important;
+  }
+  html:root:root:root[data-mode="pro"] main .highlight-title {
+    font-size: calc(19px / var(--hk)) !important;
+  }
+  html:root:root:root:not([data-mode="pro"]):not([lang="ar"]) main .highlight-title {
+    font-size: 22px !important;
+  }
+  html:root:root:root main :is(.chips-label, .branches h3, .save h3) {
+    font-size: calc(17px / var(--hk)) !important;
+  }
+  /* reading text */
+  html:root:root:root main .player-tag {
+    font-size: 16px !important;
+    line-height: 1.6 !important;
+  }
+  html:root:root:root main :is(.dialog > p:not(.chips-label), .stage-lede, .save p, .quest-body > p:not(.quest-status), .objectives li, .stats dd, .lang-name, .cv-card-body p, .member p:not(.member-when), .school-degree, .school-note, .highlight-detail, .trophy .trophy-detail) {
+    font-size: 14px !important;
+    line-height: 1.55 !important;
+  }
+  /* small text */
+  html:root:root:root main :is(.chips li, .hl-chip, .trophy .trophy-by, .swipe-hint),
+  html:root:root:root .footer > p:last-child {
+    font-size: 12.5px !important;
+  }
+  html:root:root:root main .loot a {
+    font-size: 13px !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main :is(.school-when, .member-when, .trophy-date) {
+    font-size: 13.5px !important;
+  }
+  html:root:root:root:not([data-mode="pro"])[lang="ar"] main .trophy-date,
+  html:root:root:root[data-mode="pro"] main :is(.school-when, .member-when, .trophy-date, .trophy-proof) {
+    font-size: calc(13px / var(--hk)) !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .trophy-proof {
+    font-size: 13px !important;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .group-count {
+    font-size: 9.5px !important;
+  }
+  /* contact: label smaller than value */
+  html:root:root:root main .link .link-label {
+    font-size: calc(13px / var(--hk)) !important;
+  }
+  html:root:root:root main .link .link-value {
+    font-size: 15px !important;
+  }
+  /* buttons */
+  html:root:root:root main .btn {
+    font-size: calc(16px / var(--hk)) !important;
+  }
+  html:root:root:root:not([data-mode="pro"]):not([lang="ar"]) main .cv-btn {
+    font-size: calc(16px / var(--hk)) !important;
+  }
+  /* chrome */
+  html:root:root:root[data-mode="pro"]:not([lang="ar"]) .hud-nav a {
+    font-size: calc(17px / var(--hk)) !important;
+  }
+  html:root:root:root[data-mode="pro"] .footer .thanks {
+    font-size: calc(21px / var(--hk)) !important;
+  }
+}
+/* contact labels on desktop were scaled up past their values */
+@media (min-width: 601px) {
+  html:root:root:root[data-mode="pro"] main .link .link-label {
+    font-size: calc(13px / var(--hk)) !important;
+  }
+}
+@media (max-width: 600px) {
+  html:root:root:root[data-mode="pro"] .hud :is(.ms-arcade, .ms-pro),
+  html:root:root:root[data-mode="pro"][lang="ar"] .hud .lang-toggle {
+    font-size: 11px !important;
+  }
+  html:root:root:root[data-mode="pro"] .footer .egg:not(.open) .egg-text {
+    font-size: 11px !important;
+  }
+}
+@media (max-width: 600px) {
+  /* arcade: name sits next to the portrait instead of under an empty corner */
+  html:not([data-mode="pro"]) main #player .player-grid {
+    display: grid !important;
+    grid-template-columns: 140px minmax(0, 1fr) !important;
+    column-gap: 18px !important;
+    row-gap: 0 !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-info {
+    display: contents !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-portrait {
+    grid-column: 1;
+    grid-row: 1;
+    width: 140px;
+    padding: 12px !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-info > * {
+    grid-column: 1 / -1;
+  }
+  html:not([data-mode="pro"]) main #player .player-info > .player-name {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0 !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-ar canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-headline {
+    margin-top: 20px !important;
+  }
+  /* small tidy-ups */
+  html:root:root:root main .hl-school {
+    font-size: 13px !important;
+    letter-spacing: 0 !important;
+  }
+  html:root:root:root main .award-count {
+    gap: 6px 12px !important;
+  }
+  html:root:root:root main .award-count li {
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+  html:root:root:root main .award-count b {
+    font-size: 17px !important;
+  }
+  html:not([data-mode="pro"]) main #player .cta-row {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 12px !important;
+  }
+  html:not([data-mode="pro"]) main #player .cta-row .btn {
+    justify-content: center;
+    text-align: center;
+  }
+  html:root:root:root .footer > p:last-child {
+    font-size: 12px !important;
+    padding-inline: 60px !important;
+  }
+}
+@media (max-width: 600px) {
+  /* pro: one inner margin for every card */
+  html:root:root:root[data-mode="pro"] main :is(.dialog, .stats, .school, .lang-panel, .branches > .box, .save, .member, .trophies > .trophy, .highlight) {
+    padding: 18px !important;
+  }
+  html:root:root:root[data-mode="pro"] main .cv-card .cv-card-body {
+    padding: 4px 18px 18px !important;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-body {
+    padding: 16px 18px 18px !important;
+  }
+  html:root:root:root[data-mode="pro"] main :is(.academy, .trophies, .party, .branches, .quests) {
+    gap: 14px !important;
+  }
+  /* pro projects: picture takes the spare height, like arcade */
+  html:root:root:root[data-mode="pro"] main .quest {
+    display: flex !important;
+    flex-direction: column;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-media {
+    position: relative;
+    flex: 1 0 150px;
+    align-self: stretch;
+    width: auto !important;
+    height: auto !important;
+    min-height: 150px;
+    max-height: 290px;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-media img {
+    position: absolute;
+    inset: 0;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    object-position: top;
+  }
+  html:root:root:root[data-mode="pro"] main .quest .quest-body {
+    flex: 0 0 auto;
+  }
+  html:root:root:root[data-mode="pro"] main .quest h4 {
+    margin: 12px 0 8px !important;
+  }
+  /* swipe rows only scroll sideways */
+  :is(.quests, .trophies, .party, .branches) {
+    overflow-y: hidden !important;
+  }
+  /* arcade */
+  html:not([data-mode="pro"]) main #player .player-ar canvas {
+    width: 150px !important;
+    max-width: 100%;
+  }
+  html:root:root:root:not([data-mode="pro"]) main .award-count {
+    margin-inline-start: -46px !important;
+  }
+  html:root:root:root[lang="ar"] main :is(.highlight-title, .trophy h3, .member h3, .school h3) {
+    line-height: 1.6 !important;
+  }
+}
+@media (max-width: 600px) {
+  html:root:root:root main :is(.quests, .trophies, .party, .branches) {
+    padding-bottom: 14px !important;
+  }
+  /* charts show whole, only the aykah photo is cropped */
+  html:root:root:root main .quest:not(:nth-child(3)) .quest-media {
+    background: #fff;
+  }
+  html:root:root:root main .quest:not(:nth-child(3)) .quest-media img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+@media (max-width: 374px) {
+  html:not([data-mode="pro"]) main #player .player-grid {
+    grid-template-columns: 116px minmax(0, 1fr) !important;
+    column-gap: 12px !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-portrait {
+    width: 116px;
+    padding: 8px !important;
+  }
+  html:not([data-mode="pro"]) main #player .player-info > .player-name {
+    font-size: 18px !important;
+  }
+}
