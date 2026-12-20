@@ -211,7 +211,7 @@ export const AR: Record<string, string> = {
   "Certificate of Appreciation": "شهادة شكر وتقدير",
   "For distinguished participation in local and international competitions": "تقديرًا لمشاركتي المتميزة في المسابقات المحلية والدولية",
   "King Abdulaziz University": "جامعة الملك عبدالعزيز",
-  "Academic Excellence Award 2025–2026": "جائزة التفوق الأكاديمي 2025–2026",
+  "Academic Excellence Award 2025–2026": "شهادة التفوق الأكاديمي 2025–2026",
   "GPA of 4.5 or higher across two consecutive semesters": "معدل 4.5 فأعلى لفصلين دراسيين متتاليين",
   "IEEE Ideation Competition - 3rd Place": "مسابقة IEEE للأفكار الإبداعية - المركز الثالث",
   "3rd place for best technological innovation in the Ideathon at the 22nd International Learning and Technology Conference (Effat University), as presenter and team lead of five": "المركز الثالث لأفضل ابتكار تقني في مسابقة الأفكار ضمن المؤتمر الدولي الثاني والعشرين للتعلم والتقنية (جامعة عفت)، مقدّمةً وقائدةً لفريق من خمسة أعضاء",
