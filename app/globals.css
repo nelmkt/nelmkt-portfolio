@@ -6032,13 +6032,9 @@ html[data-mode="pro"][lang="ar"] main .link .link-label {
   .branches {
     display: grid !important;
     grid-template-columns: none !important;
-    grid-template-rows: 1fr 1fr;
+    grid-template-rows: auto auto;
     grid-auto-flow: column;
     grid-auto-columns: 80%;
-  }
-  .branches > .box:nth-child(5),
-  .branches > .box:nth-child(8) {
-    grid-row: 1 / span 2;
   }
 }
 
@@ -6525,5 +6521,12 @@ html[lang="ar"] { --hk: 1.4; }
   }
   html:not([data-mode="pro"]) main #player .player-info > .player-name {
     font-size: 18px !important;
+  }
+}
+
+/* four skill cards, two by two */
+@media (min-width: 761px) {
+  html:root:root main .branches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
