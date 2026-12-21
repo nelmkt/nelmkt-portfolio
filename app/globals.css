@@ -6664,3 +6664,6 @@ html[dir="rtl"]:root main .dialog .dialog-name {
     display: none;
   }
 }
+
+/* xp bar never spills out of its box */
+html:root:root:root .xp-bar { overflow: hidden; min-width: 0; }
