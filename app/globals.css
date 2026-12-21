@@ -6664,18 +6664,3 @@ html[dir="rtl"]:root main .dialog .dialog-name {
     display: none;
   }
 }
-/* four languages: two by two in the panel, one row of slots in the game */
-html:root:root:root:root main .lang-list {
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-}
-html:root:root:root:root main .inventory {
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-}
-@media (max-width: 600px) {
-  html:root:root:root:root[data-mode="pro"] main .lang-list {
-    grid-template-columns: 1fr !important;
-  }
-  html:root:root:root:root main .inventory {
-    gap: 8px !important;
-  }
-}
