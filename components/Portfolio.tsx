@@ -161,7 +161,7 @@ export default function Portfolio() {
               <div className="xp arcade-only">
                 <span>LV</span>
                 <div className="xp-bar">
-                  <i style={{ width: `${30 + (collected.length / languages.length) * 70}%` }} />
+                  <i style={{ width: `${30 + (Math.min(languages.filter((l) => collected.includes(l.name)).length, languages.length) / languages.length) * 70}%` }} />
                 </div>
                 <span>XP</span>
               </div>
