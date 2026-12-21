@@ -1,4 +1,5 @@
-import { links } from "./data";
+import { links, trophies } from "./data";
+import { AR } from "./ar";
 
 const sameAs = links.filter((l) => l.url.startsWith("https://")).map((l) => l.url);
 
@@ -46,7 +47,7 @@ const person = {
     },
   ],
   description:
-    "Youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 9 national and international awards, among them the UNCCD COP16 Young Researchers Award at 16 and of three special awards and two medals at the Seoul International Invention Fair 2026.",
+    "Youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Computer science researcher at King Abdulaziz University working on machine learning, IoT and satellite remote sensing; holder of 18 awards and honours in total, including 6 awards and 3 medals, among them the UNCCD COP16 Young Researchers Award at 16 and three international special awards and two medals at the Seoul International Invention Fair 2026. نيللي المكتوم: أصغر باحثة سعودية معتمدة من الأمم المتحدة، حاصلة على 18 جائزة وتكريمًا، منها جائزة الباحثين الشباب في COP16 وثلاث جوائز دولية وميداليتان في معرض سيول الدولي للاختراعات 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
@@ -61,21 +62,9 @@ const person = {
     recognizedBy: { "@type": "HighSchool", name: "Dar Al Fikr International Schools" },
   },
   knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "High-performance computing", "Green technology"],
-  award: [
-    "Youngest UN-Certified Saudi Researcher, title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York), June 2025",
-    "Young Researchers Award, Modern Technologies, UNCCD COP16 (2024)",
-    "International Special Award (Thailand), Seoul International Invention Fair 2026 (NRCT)",
-    "International Special Award (Taiwan), Seoul International Invention Fair 2026",
-    "International Special Award (Hong Kong), Seoul International Invention Fair 2026",
-    "Gold Medal for Best International Invention, Seoul International Invention Fair 2026 (NRCT)",
-    "Special Medal for Breakthrough Invention, Seoul International Invention Fair 2026 (Taiwan)",
-    "Bronze Medal, International Invention, Innovation & Entrepreneurship Idea Competition 2026 (i3EC’26)",
-    "International Recognition, Malaysia Innovation, Invention & Creativity Association (MIICA) 2026",
-    "Poster Finalist, Saudi HPC/AI Conference 2026 (KAUST)",
-    "IEEE Ideation Competition, 3rd Place (2025)",
-    "Academic Excellence Award 2025–2026, King Abdulaziz University",
-    "Inventor, Aykah smart bin (Patent No. SA49506833)",
-  ],
+  award: trophies
+    .filter((t) => !t.title.startsWith("Featured"))
+    .map((t) => `${t.title} (${t.by}${/\d{4}/.test(t.year) ? `, ${t.year}` : ""}) | ${AR[t.title] ?? t.title}`),
   sameAs,
 };
 
