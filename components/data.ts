@@ -298,10 +298,10 @@ export const languages = [
 ] as const;
 
 export const skillTree = [
-  { branch: "Web development", items: ["React", "Next.js", "Tailwind CSS", "FastAPI & REST APIs", "WebSockets", "SQLite", "Arabic RTL interfaces"] },
-  { branch: "Machine learning", items: ["XGBoost", "Random forest & gradient boosting", "Model training & benchmarking", "Counterfactual testing", "Explainable AI", "Drift monitoring"] },
-  { branch: "Data & tools", items: ["scikit-learn", "pandas", "NumPy", "Matplotlib", "Git", "Docker", "GitHub Actions", "pytest"] },
-  { branch: "Hardware", items: ["Raspberry Pi", "Ultrasonic sensors", "Solar power systems", "IoT prototyping"] },
+  { branch: "Web development", items: ["HTML", "CSS", "React", "Next.js", "Tailwind CSS", "Node.js", "FastAPI & REST APIs", "Pydantic", "WebSockets", "SQLite", "Arabic RTL interfaces"] },
+  { branch: "Machine learning", items: ["XGBoost", "Random forest & gradient boosting", "Model training & benchmarking", "Counterfactual testing", "Explainable AI", "Drift monitoring", "Physics-based simulation"] },
+  { branch: "Data & tools", items: ["scikit-learn", "pandas", "NumPy", "Matplotlib", "Git", "Docker", "GitHub Actions", "GitHub Pages", "pytest"] },
+  { branch: "Hardware", items: ["Raspberry Pi", "Embedded systems", "Ultrasonic sensors", "LCD & LED interfaces", "Solar power systems", "IoT prototyping", "Rapid prototyping"] },
 ];
 
 export const party = [
