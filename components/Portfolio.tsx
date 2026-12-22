@@ -45,8 +45,8 @@ const stories = [
   },
   {
     id: "aykah",
-    title: "What if a bin could run itself?",
-    text: "Aykah does. It makes its own power from the sun, senses how full it is, shows anyone who walks up, and filters the air around it. With no wiring, it can go anywhere outdoors. I invented and built it in high school, using low-cost parts anyone can buy.",
+    title: "What if the bin did the explaining?",
+    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do, designed for solar power, fill sensing and odour filtering. I built the first one in high school with about 504 SAR of electronics.",
     awards: ["Patent No. SA49506833", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
       { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
@@ -268,11 +268,11 @@ export default function Portfolio() {
                   <figure className="story-media story-photo">
                     <img src="/projects/aykah-bin.webp" alt={tr("The Aykah smart bin: a metal body with a front opening, side vents and the blue leaf logo")} width={1280} height={720} loading="lazy" />
                     <figcaption>
-                      <span>{tr("Four systems in one bin")}</span>
+                      <span>{tr("Four systems, one design")}</span>
                       <dl>
                         <div>
                           <dt>{tr("Solar power")}</dt>
-                          <dd>{tr("no wiring needed")}</dd>
+                          <dd>{tr("panel on the lid")}</dd>
                         </div>
                         <div>
                           <dt>{tr("Fill sensor")}</dt>
@@ -280,7 +280,7 @@ export default function Portfolio() {
                         </div>
                         <div>
                           <dt>{tr("Live screen")}</dt>
-                          <dd>{tr("shows how full it is")}</dd>
+                          <dd>{tr("shows you what to do")}</dd>
                         </div>
                         <div>
                           <dt>{tr("Air filter")}</dt>
