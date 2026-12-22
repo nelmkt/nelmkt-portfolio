@@ -30,7 +30,7 @@ export default function PageFx() {
               io?.unobserve(e.target);
             }
           }),
-        { rootMargin: "0px 0px -12% 0px" },
+        { rootMargin: "0px 0px 15% 0px" },
       );
       document.querySelectorAll("main .stage").forEach((s) => io!.observe(s));
     }
