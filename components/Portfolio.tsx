@@ -46,7 +46,7 @@ const stories = [
   {
     id: "aykah",
     title: "What if the bin did the explaining?",
-    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do, designed for solar power, fill sensing and odour filtering. I built the first one in high school with about 504 SAR of electronics.",
+    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do. It runs on solar power, senses how full it is and filters odours. I built the first one in high school with about 504 SAR of electronics.",
     awards: ["Patent No. SA49506833", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
       { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
