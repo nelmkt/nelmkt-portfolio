@@ -15,7 +15,7 @@ import StartScreen from "./StartScreen";
 import { type Lang, LangContext, LANG_KEY, TITLE_AR, TITLE_EN, applyLang, translate, useT } from "./lang";
 import { setMode, toggleTheme } from "./mode";
 import { cvPage, cvPdfs } from "./cv";
-import { academy, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
+import { academy, article, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
 
 const STORE_KEY = "nelmkt-collected";
 
@@ -308,6 +308,31 @@ export default function Portfolio() {
                 </p>
               </article>
             ))}
+            <article className="box story story-post">
+              <figure className="story-media">
+                <a href={article.url} target="_blank" rel="noopener">
+                  <img src={article.photo} alt={tr(article.photoAlt)} width={article.photoSize[0]} height={article.photoSize[1]} loading="lazy" decoding="async" />
+                </a>
+                <figcaption>{tr(article.caption)}</figcaption>
+              </figure>
+              <div>
+                <p className="story-kicker">{tr("My latest article, December 2026")}</p>
+                <h3>
+                  <a href={article.url} target="_blank" rel="noopener">
+                    {tr(article.title)}
+                  </a>
+                </h3>
+                <p className="story-text">{tr(article.text)}</p>
+                <p className="story-links">
+                  <a href={article.url} target="_blank" rel="noopener">
+                    {tr("Read the article")}
+                  </a>
+                  <a href="https://medium.com/@scifinel" target="_blank" rel="me noopener">
+                    {tr("All my articles")}
+                  </a>
+                </p>
+              </div>
+            </article>
             <a className="stories-all" href="#trophies">
               {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
             </a>

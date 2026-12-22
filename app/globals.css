@@ -7230,3 +7230,20 @@ html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highl
 html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight .highlight-detail { margin: 0 !important; line-height: 1.5 !important; text-wrap: balance; }
 /* pro: no line under the headings, arabic now matches english */
 html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main h2.stage-tag::after { display: none !important; }
+/* newest article with the seoul photo: photo on one side, words on the other */
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-rows: auto; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: center; margin: 20px 0 0; padding: 0 !important; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-media { align-self: stretch; display: flex; flex-direction: column; height: auto; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-media a { flex: 1; display: block; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post figcaption { padding: 9px 16px 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); text-wrap: balance; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post > div { margin-inline: 28px; padding-block: 20px; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-kicker { margin: 0 0 8px; font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--ink-soft); }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 { margin-top: 0; font-size: 23px !important; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 a { color: inherit; text-decoration: none; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-text { text-wrap: balance; }
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y):not(#z) main .story-post { grid-template-columns: minmax(0, 1fr); margin: 0 0 20px; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story-post > div { margin-inline: 16px; padding-block: 16px 18px; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 { font-size: 20px !important; }
+}
