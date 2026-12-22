@@ -6692,3 +6692,17 @@ html:root:root:root .stories-all { grid-column: 1 / -1; justify-self: start; mar
   html:root:root:root .story-photo figcaption { gap: 8px; padding: 10px 12px; font-size: 13px; }
   html:root:root:root .story h3 { font-size: 19px; }
 }
+
+/* aykah: the measurement behind the sensor */
+html:root:root:root .story-photo { grid-template-columns: 48% minmax(0, 1fr); }
+html:root:root:root .story-photo figcaption { gap: 10px; font-size: 13px; }
+html:root:root:root .story-photo figcaption > span { color: var(--ink-soft); }
+html:root:root:root .story-photo figcaption > b { font-family: var(--body); font-size: 23px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-align: start; }
+html[dir="rtl"]:root:root .story-photo figcaption > b { text-align: right; }
+html:root:root:root .story-photo dl { display: grid; gap: 5px; margin: 0; }
+html:root:root:root .story-photo dl div { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 6px; }
+html:root:root:root .story-photo dt { font-style: italic; font-weight: 700; }
+html:root:root:root .story-photo dd { margin: 0; }
+@media (max-width: 600px) {
+  html:root:root:root .story-photo figcaption > b { font-size: 19px; }
+}
