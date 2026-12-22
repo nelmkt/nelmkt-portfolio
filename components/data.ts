@@ -348,10 +348,23 @@ export const links = [
   { label: "Email", value: "nelly@nelmkt.com", url: "mailto:nelly@nelmkt.com" },
   { label: "X", value: "@nelmkt", url: "https://x.com/nelmkt" },
   { label: "GitHub", value: "nelmkt", url: "https://github.com/nelmkt" },
+  { label: "Medium", value: "@scifinel", url: "https://medium.com/@scifinel" },
   { label: "ORCID", value: "0009-0007-9887-0280", url: "https://orcid.org/0009-0007-9887-0280" },
   { label: "Google Scholar", value: "Nelly F. Almaktoum", url: "https://scholar.google.com/citations?user=MAgd-b0AAAAJ" },
   { label: "ResearchGate", value: "Nelly-Almaktoum", url: "https://www.researchgate.net/profile/Nelly-Almaktoum" },
 ];
+
+// newest article, shown with the seoul photo. also goes into the search data
+export const article = {
+  title: "What This Year Taught Me About Being Wrong",
+  text: "Three international awards, two medals, a patent, and the result I almost didn’t share.",
+  url: "https://medium.com/@scifinel/what-this-year-taught-me-about-being-wrong-0874cffccfab",
+  date: "2026-12-18",
+  photo: "/nelly-almaktoum-siif-2026-awards.jpg",
+  photoSize: [1238, 774],
+  photoAlt: "Nelly Almaktoum (نيللي المكتوم) holding Wahaj’s medals and award certificates at the Seoul International Invention Fair 2026",
+  caption: "Nelly Almaktoum with Wahaj’s medals and awards in Seoul, 2026",
+};
 
 export const stages = [
   { id: "player", code: "1-1", label: "PLAYER", pro: "About" },

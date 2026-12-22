@@ -1,7 +1,20 @@
-import { links, trophies } from "./data";
+import { article, links, trophies } from "./data";
 import { AR } from "./ar";
 
 const sameAs = links.filter((l) => l.url.startsWith("https://")).map((l) => l.url);
+
+const awardsPhoto = {
+  "@type": "ImageObject",
+  "@id": "https://nelmkt.com/#awards-photo",
+  contentUrl: `https://nelmkt.com${article.photo}`,
+  url: `https://nelmkt.com${article.photo}`,
+  width: article.photoSize[0],
+  height: article.photoSize[1],
+  name: "Nelly Almaktoum with Wahaj’s awards from the Seoul International Invention Fair 2026",
+  caption: `${article.photoAlt}. ${AR[article.caption]}`,
+  representativeOfPage: true,
+  about: { "@id": "https://nelmkt.com/#person" },
+};
 
 const person = {
   "@context": "https://schema.org",
@@ -10,10 +23,11 @@ const person = {
   name: "Nelly Almaktoum",
   alternateName: ["نيللي المكتوم", "Nelly F. Almaktoum", "nelmkt"],
   url: "https://nelmkt.com/",
-  image: "https://nelmkt.com/portrait.jpg",
+  image: [awardsPhoto, "https://nelmkt.com/photo.jpg", "https://nelmkt.com/portrait.jpg"],
   jobTitle: "ML Researcher & Inventor",
   disambiguatingDescription: "Youngest UN-certified Saudi researcher",
   subjectOf: [
+    { "@id": "https://nelmkt.com/#latest-article" },
     {
       "@type": "NewsArticle",
       headline: "How curiosity led a Saudi teenager to develop a UN award-winning smart waste management solution",
@@ -79,6 +93,22 @@ const site = {
   publisher: { "@id": "https://nelmkt.com/#person" },
 };
 
+const post = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "@id": "https://nelmkt.com/#latest-article",
+  headline: article.title,
+  description: article.text,
+  url: article.url,
+  mainEntityOfPage: article.url,
+  image: `https://nelmkt.com${article.photo}`,
+  datePublished: article.date,
+  inLanguage: "en",
+  author: { "@type": "Person", "@id": "https://nelmkt.com/#person", name: "Nelly Almaktoum", url: "https://nelmkt.com/" },
+  about: { "@id": "https://nelmkt.com/#person" },
+  publisher: { "@type": "Organization", name: "Medium", url: "https://medium.com/" },
+};
+
 const page = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -87,9 +117,11 @@ const page = {
   name: "Nelly Almaktoum - نيللي المكتوم",
   description: "Portfolio of Nelly Almaktoum, the youngest UN-certified Saudi researcher.",
   mainEntity: { "@id": "https://nelmkt.com/#person" },
+  primaryImageOfPage: awardsPhoto,
+  dateModified: new Date().toISOString(),
   isPartOf: { "@id": "https://nelmkt.com/#website" },
 };
 
 export default function PersonSchema() {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([person, site, page]) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([person, post, site, page]) }} />;
 }
