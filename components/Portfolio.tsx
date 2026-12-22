@@ -36,7 +36,7 @@ const stories = [
     id: "wahaj",
     title: "Does greenery really cool a desert city?",
     text: "Wahaj, my satellite study of Jeddah, says yes. The ground cooled by about 1.18 °C for every 30-metre patch that turned green outside the built-up area. It also caught an accurate AI model getting that cooling wrong by up to 7.2 °C.",
-    awards: ["Gold Medal for Best International Invention, Seoul 2026", "International special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention", "Poster finalist, Saudi HPC/AI Conference 2026, KAUST"],
+    awards: ["Gold Medal for Best International Invention, Seoul 2026", "Special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention", "Poster finalist, Saudi HPC/AI Conference 2026, KAUST"],
     links: [
       { label: "Read the research", url: "https://doi.org/10.5281/zenodo.23168529" },
       { label: "See the awards", url: "https://x.com/nelmkt/status/2130191466756493548" },
@@ -45,11 +45,11 @@ const stories = [
   },
   {
     id: "aykah",
-    title: "Can a bin track its own waste off-grid?",
-    text: "Aykah can. It reads its fill level in real time without touching the waste, and runs on solar power alone. I based the design on a literature review and a survey of 222 people about waste habits and smart-bin acceptance, then built the prototype and tested it in stages.",
-    awards: ["UN Young Researchers Award, COP16: at 16, the youngest of 209 researchers and professors from 36 countries", "Patent No. SA49506833", "Bronze medal at i3EC 2026, Malaysia"],
+    title: "What if a bin could run itself?",
+    text: "Aykah does. It makes its own power from the sun, senses how full it is, shows anyone who walks up, and filters the air around it. With no wiring, it can go anywhere outdoors. I invented and built it in high school, using low-cost parts anyone can buy.",
+    awards: ["Patent No. SA49506833", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
-      { label: "See the method", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
+      { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
       { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
       { label: "See the award", url: "/proof/unccd-cop16-young-researchers.jpg" },
     ],
@@ -223,15 +223,6 @@ export default function Portfolio() {
                 );
               })()}
               <p className="player-tag">{tr(profile.tagline)}</p>
-              <div className="highlight">
-                <span className="highlight-icon" aria-hidden="true">
-                  <PixelIcon name="star" size={22} />
-                </span>
-                <div>
-                  <p className="highlight-title">{tr(profile.highlight)}</p>
-                  <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
-                </div>
-              </div>
               <div className="cta-row">
                 <a className="btn arcade-only" href="#bonus">
                   <PixelIcon name="play" size={12} /> {tr("PLAY BONUS STAGE")}
@@ -240,6 +231,15 @@ export default function Portfolio() {
                   <PixelIcon name="mail" size={12} /> <Dual a="SAVE POINT" p="Get in touch" />
                 </a>
               </div>
+            </div>
+          </div>
+          <div className="highlight">
+            <span className="highlight-icon" aria-hidden="true">
+              <PixelIcon name="star" size={22} />
+            </span>
+            <div>
+              <p className="highlight-title">{tr(profile.highlight)}</p>
+              <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
             </div>
           </div>
           <section className="stories" aria-label={tr("Award-winning work")}>
@@ -265,22 +265,23 @@ export default function Portfolio() {
                   <figure className="story-media story-photo">
                     <img src="/projects/aykah.webp" alt={tr("The Aykah smart bin prototype")} width={792} height={800} loading="lazy" />
                     <figcaption>
-                      <span>{tr("How the lid sensor measures fill")}</span>
-                      <b dir="ltr">
-                        <i>d</i> = <i>v</i> × <i>t</i> ÷ 2
-                      </b>
+                      <span>{tr("Four systems in one bin")}</span>
                       <dl>
                         <div>
-                          <dt>d</dt>
-                          <dd>{tr("distance to the waste")}</dd>
+                          <dt>{tr("Solar power")}</dt>
+                          <dd>{tr("no wiring needed")}</dd>
                         </div>
                         <div>
-                          <dt>v</dt>
-                          <dd>{tr("speed of sound")}</dd>
+                          <dt>{tr("Fill sensor")}</dt>
+                          <dd>{tr("never touches the waste")}</dd>
                         </div>
                         <div>
-                          <dt>t</dt>
-                          <dd>{tr("time for the echo to return")}</dd>
+                          <dt>{tr("Live screen")}</dt>
+                          <dd>{tr("shows how full it is")}</dd>
+                        </div>
+                        <div>
+                          <dt>{tr("Air filter")}</dt>
+                          <dd>{tr("cuts the odours")}</dd>
                         </div>
                       </dl>
                     </figcaption>
