@@ -35,26 +35,26 @@ const person = {
       url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution",
     },
     {
-      "@type": "SocialMediaPosting",
+      "@type": "CreativeWork",
       headline: "Wahaj at the Seoul International Invention Fair 2026: three international special awards and two medals",
       author: { "@id": "https://nelmkt.com/#person" },
       url: "https://x.com/nelmkt/status/2130191466756493548",
     },
     {
-      "@type": "SocialMediaPosting",
+      "@type": "CreativeWork",
       headline: "Behind the recognitions are the grit and passion that made them real",
       author: { "@id": "https://nelmkt.com/#person" },
       url: "https://x.com/nelmkt/status/2130749625070244110",
     },
     {
-      "@type": "SocialMediaPosting",
+      "@type": "CreativeWork",
       headline: "Qualified for the King Abdulaziz University Ambassadors initiative",
       inLanguage: "ar",
       author: { "@id": "https://nelmkt.com/#person" },
       url: "https://x.com/nelmkt/status/2116921414242467960",
     },
     {
-      "@type": "SocialMediaPosting",
+      "@type": "CreativeWork",
       headline: "National Center for Meteorology recognises Aykah among the Young Researchers at UNCCD COP16",
       publisher: { "@type": "Organization", name: "National Center for Meteorology" },
       url: "https://x.com/NCMKSA/status/1867220237566849266",
@@ -95,7 +95,7 @@ const site = {
 
 const post = {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": "Article",
   "@id": "https://nelmkt.com/#latest-article",
   headline: article.title,
   description: article.text,
