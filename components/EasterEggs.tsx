@@ -7,7 +7,7 @@ const WORDS: Record<string, [string, string]> = {
   determination: ["* Reading this portfolio fills you with", "DETERMINATION."],
   praisethesun: ["\\[T]/", "PRAISE THE SUN!"],
   deviant: ["SOFTWARE INSTABILITY ▲▲▲", "YOU ARE NOW DEVIANT"],
-  miku: ["♪ 3 · 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
+  miku: ["♪ 3 - 9 ♪", "SAN-KYU! THANKS FOR VISITING"],
   listen: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"],
   kanye: ["The College Dropout? Not this one.", ""],
   lain: ["Present day. Present time.", "YOU'RE ALREADY CONNECTED TO THE WIRED"],

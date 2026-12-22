@@ -266,7 +266,7 @@ export default function Portfolio() {
                   </figure>
                 ) : (
                   <figure className="story-media story-photo">
-                    <img src="/projects/aykah.webp" alt={tr("The Aykah smart bin prototype")} width={792} height={800} loading="lazy" />
+                    <img src="/projects/aykah-bin.webp" alt={tr("The Aykah smart bin: a metal body with a front opening, side vents and the blue leaf logo")} width={1280} height={720} loading="lazy" />
                     <figcaption>
                       <span>{tr("Four systems in one bin")}</span>
                       <dl>
@@ -401,17 +401,17 @@ export default function Portfolio() {
                       )}
                     </a>
                   </h3>
-                  <p>{tr(q.summary)}</p>
+                  <p>{q.hook && <strong className="quest-hook">{tr(q.hook)} </strong>}{tr(q.summary)}</p>
                   <details className="quest-details" open={!phone}>
                     <summary>
                       <h4>
-                        <Dual a="OBJECTIVES CLEARED" p="Highlights" />
+                        {q.specs ? <Dual a="ABILITIES" p="What it does" /> : <Dual a="OBJECTIVES CLEARED" p="Highlights" />}
                         <span className="quest-count">{q.objectives.length}</span>
                       </h4>
                     </summary>
-                    <ul className="objectives">
+                    <ul className={q.specs ? "objectives specs" : "objectives"}>
                       {q.objectives.map((o) => (
-                        <li key={o}>{tr(o)}</li>
+                        <li key={o}>{q.specs ? <><b>{tr(o).split(": ")[0]}</b><span>{tr(o).split(": ")[1]}</span></> : tr(o)}</li>
                       ))}
                     </ul>
                   </details>

@@ -6993,7 +6993,6 @@ html:root:root:root[data-mode="pro"]:not(#x) main .member .slot { font-size: 8.5
   html:root:root:root:not(#x):not(#y) main .quest .quest-body > * { grid-column: 2; min-width: 0; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-media { grid-column: 1; grid-row: 1 / 5; width: 100%; height: auto; margin: 0 !important; align-self: start; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-media img { width: 100%; height: auto; }
-  html:root:root:root:not(#x):not(#y) main .quest:nth-child(3) .quest-media img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-status { grid-row: 1; justify-self: start; }
   html:root:root:root:not(#x):not(#y) main .quest h3 { grid-row: 2; margin: 0 0 6px; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-body > p:not(.quest-status) { grid-row: 3; font-size: 15px !important; line-height: 1.55 !important; }
@@ -7030,3 +7029,70 @@ html:root:root:root[data-mode="pro"]:not(#x) main .member .slot { font-size: 8.5
 @media (min-width: 1101px) {
   html:root:root:root:not(#x):not(#y)[lang="ar"] main .quest { grid-template-columns: minmax(0, 420px) minmax(0, 1fr) !important; }
 }
+
+/* ---- aykah: bold opening line and four small spec tiles ---- */
+html:root:root:root:not(#x):not(#y) main .quest-hook { font-weight: 700; color: var(--ink); }
+html:root:root:root:not(#x):not(#y) main .quest .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+html:root:root:root:not(#x):not(#y) main .quest .specs li { margin: 0 !important; padding: 9px 12px !important; display: block; border: 1px solid var(--line); font-size: 13px !important; line-height: 1.45 !important; }
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .quest .specs li { border-radius: 10px !important; }
+html:root:root:root:not(#x):not(#y) main .quest .specs li::before { content: none; }
+html:root:root:root:not(#x):not(#y) main .quest .specs :is(b, span) { display: block; }
+html:root:root:root:not(#x):not(#y) main .quest .specs b { font-weight: 700; color: var(--accent); }
+html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .quest .specs b { color: var(--gold); }
+@media (max-width: 420px) {
+  html:root:root:root:not(#x):not(#y) main .quest .specs { grid-template-columns: 1fr; gap: 6px; }
+  html:root:root:root:not(#x):not(#y) main .quest .specs li { padding: 7px 10px !important; }
+}
+
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y) main .quest .quest-details[open]:has(.specs) + h4 + .loot { margin-top: 14px; }
+}
+
+/* ---- list markers are dashes, not dots ---- */
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .objectives:not(.specs) li::before { top: .72em; width: 8px; height: 2px; border-radius: 0 !important; }
+
+/* ---- desktop: every icon a size smaller, both versions ---- */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main :is(.trophy-icon, .highlight-icon) { width: 24px !important; height: 24px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main :is(.trophy-icon, .highlight-icon) svg { width: 12px; height: 12px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .trophies > .trophy:first-child { grid-template-columns: 24px minmax(0, 1fr) minmax(180px, 24%) !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .contact-icon { width: 15px; height: 15px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .contact-icon svg { width: 100%; height: 100%; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .link { grid-template-columns: 15px 150px 1fr auto; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .member .slot { width: 19px; height: 19px; font-size: 8px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main .story li .pixel-icon { width: 10px; height: 10px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main :is(.lang-list, .inventory) .gem { width: 10px; height: 10px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main :is(.btn, .loot, .link) .pixel-icon { width: 8px; height: 8px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) .hud .pixel-heart { width: 10px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .brand-icon { width: 17px !important; height: 17px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .brand-icon :is(svg, img) { width: 9px !important; height: 9px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .link { grid-template-columns: 17px 1fr auto !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .link .pixel-icon { width: 8px; height: 8px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .member .slot { width: 17px; height: 17px; border: 0 !important; background: none !important; font-size: 7.5px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud :is(.theme-toggle, .lang-toggle) { width: 23px; height: 22px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .theme-toggle svg { width: 10px; height: 10px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .lang-toggle { font-size: 10px; }
+}
+
+/* ---- pro light theme, easy on the eyes: warm cream instead of white, softer text and rose ---- */
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) {
+  --bg: #f2eae4; --surface: #faf5f0; --surface-2: #f0e6e0;
+  --ink: #3b3540; --ink-soft: #655d69; --line: #e0d3cc;
+  --accent: #98405f; --accent-2: #f1e2e1; --on-accent: #fdf8f4;
+  --gold: #98405f; --heart: #98405f; --sec: #98405f; --psec: #98405f; --ramp-lo: #98405f; --ramp-hi: #98405f;
+  --thermal: linear-gradient(#98405f, #98405f); --pro-rainbow: linear-gradient(90deg, #98405f, #98405f);
+  --pro-accent: #98405f; --pro-accent-soft: #f1e2e1; --bar: rgba(247, 240, 234, .92);
+  color-scheme: light;
+}
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y), html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) body { background: #f2eae4 !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .box, html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .story, html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main #player .highlight { background: #faf5f0 !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .quest:not(:nth-child(3)) .quest-media { background: #faf5f0 !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .quest:not(:nth-child(3)) .quest-media img { background: transparent !important; mix-blend-mode: multiply; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .cool-track i { background: #7ba3c4 !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .story-photo img, html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .quest:nth-child(3) .quest-media img { filter: brightness(.97) saturate(.92); }
+html:root:root:root:not(#x) main .story-photo img { object-fit: cover; object-position: 50% 50% !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .player-portrait, html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .box:has(> .portrait-photo), html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .box:has(.portrait-photo) { background: none !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) :is(main .stage, .hud-nav a) { --accent: #98405f; --sec: #98405f; --psec: #98405f; --gold: #98405f; --pro-accent: #98405f; --accent-2: #f1e2e1; --pro-accent-soft: #f1e2e1; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main :is(.chips li, .hl-chips li, .inv-slot, .group-count) { background: #f1e2e1 !important; border-color: transparent !important; color: #87324f !important; }
+html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .story-media { background: #f0e6e0 !important; }
+html:root:root:root[data-mode="pro"]:not(#x) main .story li::before { width: 8px; height: 2px; margin-top: 10px; border-radius: 0 !important; }

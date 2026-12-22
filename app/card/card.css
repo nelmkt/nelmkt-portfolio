@@ -1,3 +1,16 @@
+/* this page is always dark, whichever theme the visitor used last */
+html:root:root:root:has(.cp),
+html:root:root:root:has(.cp) body {
+  background: #0d060b !important;
+  color-scheme: dark;
+}
+html:root:root:root .cp {
+  background: #0d060b !important;
+}
+.cp-ic svg {
+  width: 14px;
+  height: 14px;
+}
 .cp {
   min-height: 100vh;
   min-height: 100dvh;
@@ -99,8 +112,8 @@
 }
 .cp-ic {
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 26px;
+  height: 26px;
   display: flex;
   align-items: center;
   justify-content: center;

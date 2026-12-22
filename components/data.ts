@@ -47,7 +47,11 @@ export type Quest = {
   image: string;
   imageSize: [number, number];
   imageAlt: string;
+  /** short line in bold before the summary */
+  hook?: string;
   summary: string;
+  /** show objectives as "name: detail" tiles */
+  specs?: boolean;
   objectives: string[];
   loot: { label: string; url?: string }[];
   tags: string[];
@@ -100,25 +104,29 @@ export const quests: Quest[] = [
     id: "aykah",
     title: "Aykah",
     titleAr: "آيكة",
-    status: "QUEST COMPLETE - OCT 2024–MAR 2025 - PATENT SA49506833 - MULTI-AWARD",
-    statusPro: "Oct 2024–Mar 2025 - Patent No. SA49506833 - Multiple awards",
+    status: "BUILT AND WORKING - PATENT SA49506833 - UN AWARD WINNER",
+    statusPro: "Built and working - Patent No. SA49506833 - UN award winner",
     url: "https://github.com/nelmkt/Smart-Bin-Aykah",
-    image: "/projects/aykah.webp",
-    imageSize: [792, 800],
-    imageAlt: "The Aykah smart bin prototype",
-    summary: "A patented bin that powers itself, senses how full it is and filters the air around it.",
+    image: "/projects/aykah-bin.webp",
+    imageSize: [1280, 720],
+    imageAlt: "The Aykah smart bin: a metal body with a front opening, side vents and the blue leaf logo",
+    hook: "The bin that runs itself.",
+    summary: "It makes its own power from the sun, always knows how full it is, and filters the air around it.",
+    specs: true,
     objectives: [
-      "Solar power, fill sensing, a live screen and air filtration in one low-cost build",
-      "Needs no wiring, so it can go anywhere outdoors",
-      "UNCCD COP16 Young Researchers Award and Patent No. SA49506833",
+      "Solar powered: no wiring, so it works anywhere outdoors",
+      "Fill sensing: a live level, without touching the waste",
+      "Live screen: shows its status to anyone who walks up",
+      "Air filter: cuts the odours around the bin",
     ],
     loot: [
+      { label: "Ask about Aykah", url: "mailto:nelly@nelmkt.com?subject=Aykah" },
       {
-        label: "Featured in the Saudi Gazette",
+        label: "Saudi Gazette",
         url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution",
       },
     ],
-    tags: ["IoT", "Raspberry Pi", "Solar power", "Rapid prototyping"],
+    tags: ["Patented", "UN award winner", "Solar power", "IoT", "Raspberry Pi"],
   },
 ];
 
