@@ -6706,3 +6706,58 @@ html:root:root:root .story-photo dd { margin: 0; }
 @media (max-width: 600px) {
   html:root:root:root .story-photo figcaption > b { font-size: 19px; }
 }
+
+/* sections are never hidden while they wait for the scroll effect */
+html:root:root.reveal-ready main .stage { opacity: 1; transform: translateY(14px); }
+html:root:root.reveal-ready main .stage.in { transform: none; }
+@keyframes pro-rise { from { transform: translateY(10px); } }
+
+/* awards: the strongest one across, the rest two by two */
+@media (min-width: 1001px) {
+  html:root:root:root main ol.trophies { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px !important; }
+  html:root:root:root main ol.trophies > .trophy:first-child { grid-column: 1 / -1; }
+  html:root:root:root main ol.trophies > .trophy:not(:first-child) {
+    grid-template-columns: auto minmax(0, 1fr) !important;
+    grid-template-rows: 1fr auto;
+    align-items: start !important;
+    row-gap: 14px !important;
+  }
+  html:root:root:root main ol.trophies > .trophy:not(:first-child) .trophy-icon { grid-row: 1 / -1; }
+  html:root:root:root main ol.trophies > .trophy:not(:first-child) .trophy-meta {
+    grid-column: 2;
+    display: grid !important;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100%;
+    min-width: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    text-align: start !important;
+  }
+  html:root:root:root main ol.trophies > .trophy:not(:first-child) .trophy-by { text-align: start !important; }
+  html:root:root:root[data-mode="pro"] main ol.trophies > .trophy:not(:first-child) { grid-template-columns: minmax(0, 1fr) !important; }
+  html:root:root:root[data-mode="pro"] main ol.trophies > .trophy:not(:first-child) .trophy-meta { grid-column: 1; }
+  /* arcade contact list, two by two like pro */
+  html:root:root:root:not([data-mode="pro"]) main .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  html:root:root:root:not([data-mode="pro"]) main .links > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+html:root:root:root main .trophy .trophy-proof { font-family: var(--body) !important; font-size: 13.5px !important; font-weight: 600; white-space: nowrap; }
+
+/* one gap between cards everywhere, and a balanced about section */
+@media (min-width: 601px) {
+  html:root:root:root main :is(.quests, .trophies, .academy, .branches, .party, .links) { gap: 20px !important; }
+  html:root:root:root main :is(.lang-panel, .save) { margin-bottom: 20px !important; }
+  html:root:root:root main .branches { margin-top: 0 !important; }
+  html:root:root:root main #player :is(.stories, .stats, .dialog) { margin-top: 20px !important; margin-bottom: 0 !important; }
+  html:root:root:root main #player .stories { margin-top: 32px !important; }
+}
+html:root:root:root .stories { column-gap: 20px; }
+html:root:root:root .stories-all { justify-self: center; margin: 20px 0 0; }
+@media (max-width: 600px) {
+  html:root:root:root main .cv-card { grid-template-columns: minmax(0, 1fr) !important; }
+  html:root:root:root main .cv-card > * { min-width: 0; }
+}
+@media (max-width: 600px) {
+  html:root:root:root main #player :is(.stories, .stats, .dialog) { margin-top: 20px !important; margin-bottom: 0 !important; }
+}

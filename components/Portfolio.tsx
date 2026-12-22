@@ -45,11 +45,11 @@ const stories = [
   },
   {
     id: "aykah",
-    title: "Can a bin track its own waste without mains power?",
+    title: "Can a bin track its own waste off-grid?",
     text: "Aykah can. It reads its fill level in real time without touching the waste, and runs on solar power alone. I based the design on a literature review and a survey of 222 people about waste habits and smart-bin acceptance, then built the prototype and tested it in stages.",
     awards: ["UN Young Researchers Award, COP16: at 16, the youngest of 209 researchers and professors from 36 countries", "Patent No. SA49506833", "Bronze medal at i3EC 2026, Malaysia"],
     links: [
-      { label: "See the method and hardware", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
+      { label: "See the method", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
       { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
       { label: "See the award", url: "/proof/unccd-cop16-young-researchers.jpg" },
     ],
@@ -232,82 +232,6 @@ export default function Portfolio() {
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
                 </div>
               </div>
-              <section className="stories" aria-label={tr("Award-winning work")}>
-                {stories.map((w) => (
-                  <article key={w.id} className="box story">
-                    {w.id === "wahaj" ? (
-                      <figure className="story-media story-chart">
-                        <figcaption>{tr("Change in ground temperature (°C) by green patches, out of 9. Thin lines are 95% ranges.")}</figcaption>
-                        <div className="cool" role="img" aria-label={tr("The more greenery, the cooler the ground: from 2.8 °C cooler with 1–2 green patches to 10.8 °C cooler with 9")}>
-                          {cooling.map((d) => (
-                            <div key={d.patches} className="cool-col" aria-hidden="true">
-                              <span className="cool-x">{d.patches}</span>
-                              <span className="cool-track">
-                                <i style={{ height: `${(d.est / COOL_MAX) * 100}%` }} />
-                                <em style={{ top: `${(d.lo / COOL_MAX) * 100}%`, height: `${((d.hi - d.lo) / COOL_MAX) * 100}%` }} />
-                              </span>
-                              <b>−{d.est.toFixed(1)}°</b>
-                            </div>
-                          ))}
-                        </div>
-                      </figure>
-                    ) : (
-                      <figure className="story-media story-photo">
-                        <img src="/projects/aykah.webp" alt={tr("The Aykah smart bin prototype")} width={792} height={800} loading="lazy" />
-                        <figcaption>
-                          <span>{tr("How the lid sensor measures fill")}</span>
-                          <b dir="ltr">
-                            <i>d</i> = <i>v</i> × <i>t</i> ÷ 2
-                          </b>
-                          <dl>
-                            <div>
-                              <dt>d</dt>
-                              <dd>{tr("distance to the waste")}</dd>
-                            </div>
-                            <div>
-                              <dt>v</dt>
-                              <dd>{tr("speed of sound")}</dd>
-                            </div>
-                            <div>
-                              <dt>t</dt>
-                              <dd>{tr("time for the echo to return")}</dd>
-                            </div>
-                          </dl>
-                        </figcaption>
-                      </figure>
-                    )}
-                    <h3>{tr(w.title)}</h3>
-                    <p className="story-text">{tr(w.text)}</p>
-                    <ul>
-                      {w.awards.map((x) => (
-                        <li key={x}>
-                          <PixelIcon name="trophy" size={16} /> <span>{tr(x)}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="story-links">
-                      {w.links.map((l) => (
-                        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
-                          {tr(l.label)}
-                        </a>
-                      ))}
-                    </p>
-                  </article>
-                ))}
-                <a className="stories-all" href="#trophies">
-                  {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
-                </a>
-              </section>
-              <dl className="box stats">
-                {profile.stats.map((s) => (
-                  <div key={s.label}>
-                    <dt>
-                      <Dual a={s.label} p={s.pro} />
-                    </dt>
-                    <dd>{tr(s.value)}</dd>
-                  </div>
-                ))}
-              </dl>
               <div className="cta-row">
                 <a className="btn arcade-only" href="#bonus">
                   <PixelIcon name="play" size={12} /> {tr("PLAY BONUS STAGE")}
@@ -318,6 +242,82 @@ export default function Portfolio() {
               </div>
             </div>
           </div>
+          <section className="stories" aria-label={tr("Award-winning work")}>
+            {stories.map((w) => (
+              <article key={w.id} className="box story">
+                {w.id === "wahaj" ? (
+                  <figure className="story-media story-chart">
+                    <figcaption>{tr("Change in ground temperature (°C) by green patches, out of 9. Thin lines are 95% ranges.")}</figcaption>
+                    <div className="cool" role="img" aria-label={tr("The more greenery, the cooler the ground: from 2.8 °C cooler with 1–2 green patches to 10.8 °C cooler with 9")}>
+                      {cooling.map((d) => (
+                        <div key={d.patches} className="cool-col" aria-hidden="true">
+                          <span className="cool-x">{d.patches}</span>
+                          <span className="cool-track">
+                            <i style={{ height: `${(d.est / COOL_MAX) * 100}%` }} />
+                            <em style={{ top: `${(d.lo / COOL_MAX) * 100}%`, height: `${((d.hi - d.lo) / COOL_MAX) * 100}%` }} />
+                          </span>
+                          <b>−{d.est.toFixed(1)}°</b>
+                        </div>
+                      ))}
+                    </div>
+                  </figure>
+                ) : (
+                  <figure className="story-media story-photo">
+                    <img src="/projects/aykah.webp" alt={tr("The Aykah smart bin prototype")} width={792} height={800} loading="lazy" />
+                    <figcaption>
+                      <span>{tr("How the lid sensor measures fill")}</span>
+                      <b dir="ltr">
+                        <i>d</i> = <i>v</i> × <i>t</i> ÷ 2
+                      </b>
+                      <dl>
+                        <div>
+                          <dt>d</dt>
+                          <dd>{tr("distance to the waste")}</dd>
+                        </div>
+                        <div>
+                          <dt>v</dt>
+                          <dd>{tr("speed of sound")}</dd>
+                        </div>
+                        <div>
+                          <dt>t</dt>
+                          <dd>{tr("time for the echo to return")}</dd>
+                        </div>
+                      </dl>
+                    </figcaption>
+                  </figure>
+                )}
+                <h3>{tr(w.title)}</h3>
+                <p className="story-text">{tr(w.text)}</p>
+                <ul>
+                  {w.awards.map((x) => (
+                    <li key={x}>
+                      <PixelIcon name="trophy" size={16} /> <span>{tr(x)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="story-links">
+                  {w.links.map((l) => (
+                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                      {tr(l.label)}
+                    </a>
+                  ))}
+                </p>
+              </article>
+            ))}
+            <a className="stories-all" href="#trophies">
+              {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
+            </a>
+          </section>
+          <dl className="box stats">
+            {profile.stats.map((s) => (
+              <div key={s.label}>
+                <dt>
+                  <Dual a={s.label} p={s.pro} />
+                </dt>
+                <dd>{tr(s.value)}</dd>
+              </div>
+            ))}
+          </dl>
           <div className="box dialog">
             <span className="dialog-name arcade-only">{tr("NELLY")}</span>
             <div className="dialog-text">
@@ -455,7 +455,7 @@ export default function Portfolio() {
                         <PixelIcon name={t.tier === "legendary" ? "star" : t.tier === "patent" ? "scroll" : "trophy"} size={26} />
                       </span>
                       <div className="trophy-body">
-                        <h3>{tr(t.title)}</h3>
+                        <h3>{tr(t.title).replace(/ - (?=\S+$)/, "\u00a0-\u00a0").replace("Hong Kong", "Hong\u00a0Kong")}</h3>
                         {t.medal && (
                           <p className="trophy-medal">
                             <PixelIcon name="star" size={10} /> {tr(t.medal)}
