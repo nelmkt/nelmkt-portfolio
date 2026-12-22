@@ -6886,6 +6886,41 @@ html:root:root:root main #player .player-tag { max-width: none; text-wrap: balan
   .start-menu .start-choice { height: 46px; }
 }
 @media (prefers-reduced-motion: reduce) { .start-sun { animation: none; } }
-@media (max-height: 720px) {
-  .start-runner { display: none; }
+/* the character always walks, in front of the floor and below the buttons */
+.start-screen .start-runner { display: block; z-index: 4; pointer-events: none; }
+@media (max-height: 760px) {
+  .start-screen .start-runner { width: 40px; height: 50px; bottom: -2px; }
 }
+@media (max-height: 760px) and (max-width: 520px) {
+  .start-screen .start-runner { width: 28px; height: 35px; }
+}
+
+/* ---- smaller icons everywhere ---- */
+html:root:root:root:not(#x) main .trophy-icon { width: 34px; height: 34px; }
+html:root:root:root:not(#x) main .trophy-icon svg { width: 16px; height: 16px; }
+html:root:root:root:not(#x) main .highlight-icon { width: 34px; height: 34px; }
+html:root:root:root:not(#x) main .highlight-icon svg { width: 16px; height: 16px; }
+html:root:root:root:not(#x) main .contact-icon { width: 20px; height: 20px; }
+html:root:root:root:not(#x) main .brand-icon { width: 28px !important; height: 28px !important; }
+html:root:root:root:not(#x) main .brand-icon :is(svg, img) { width: 13px !important; height: 13px !important; }
+html:root:root:root:not(#x) main .member .slot { width: 26px; height: 26px; min-width: 0; padding: 0; display: grid; place-items: center; font-size: 11px !important; line-height: 1 !important; }
+html:root:root:root:not(#x) main .story li .pixel-icon { width: 12px; height: 12px; }
+html:root:root:root:not(#x) main .lang-list .gem { width: 14px; height: 14px; }
+html:root:root:root:not(#x) main .inventory .gem { width: 13px; height: 13px; }
+html:root:root:root:not(#x) main .btn .pixel-icon { width: 10px; height: 10px; }
+html:root:root:root:not(#x) .hud .pixel-heart { width: 12px; height: auto; }
+html:root:root:root:not(#x) .hud .theme-toggle svg { width: 13px; height: 13px; }
+@media (min-width: 701px) {
+  html:root:root:root:not([data-mode="pro"]):not(#x) main .trophies > .trophy:first-child { grid-template-columns: 34px minmax(0, 1fr) minmax(180px, 24%) !important; }
+  html:root:root:root:not([data-mode="pro"]):not(#x) main .link { grid-template-columns: 20px 150px 1fr auto; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .link { grid-template-columns: 28px 1fr auto !important; }
+}
+@media (max-width: 700px) {
+  html:root:root:root:not(#x) main .trophy-icon { width: 24px !important; height: 24px !important; }
+  html:root:root:root:not(#x) main .trophy-icon svg { width: 12px; height: 12px; }
+  html:root:root:root:not(#x) main .highlight-icon { width: 26px; height: 26px; }
+  html:root:root:root:not(#x) main .highlight-icon svg { width: 13px; height: 13px; }
+  html:root:root:root:not(#x) main .contact-icon { width: 18px; height: 18px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .link { grid-template-columns: 28px 1fr auto !important; }
+}
+html:root:root:root[data-mode="pro"]:not(#x) main .member .slot { font-size: 8.5px !important; }

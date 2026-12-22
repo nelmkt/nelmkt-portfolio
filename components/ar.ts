@@ -122,7 +122,6 @@ export const AR: Record<string, string> = {
   "Air filter": "فلتر هواء",
   "cuts the odours": "يقلل الروائح",
   "LANGUAGES & FRAMEWORKS": "اللغات وأطر العمل",
-  "Read my research": "اقرأ أبحاثي",
   "Four systems in one bin": "أربعة أنظمة في حاوية واحدة",
   "View all 18 awards and honours": "عرض جميع الجوائز والتكريمات (18)",
   "Patent": "براءة اختراع",

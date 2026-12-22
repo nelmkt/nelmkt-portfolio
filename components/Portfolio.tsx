@@ -227,9 +227,6 @@ export default function Portfolio() {
                 <a className="btn btn-solid pro-only" href={ar ? "/cv/ar" : "/cv"}>
                   {tr("View CV")}
                 </a>
-                <a className="btn btn-alt pro-only" href="https://doi.org/10.5281/zenodo.23168529" target="_blank" rel="noopener noreferrer">
-                  {tr("Read my research")}
-                </a>
                 <a className="btn arcade-only" href="#bonus">
                   <PixelIcon name="play" size={12} /> {tr("PLAY BONUS STAGE")}
                 </a>
