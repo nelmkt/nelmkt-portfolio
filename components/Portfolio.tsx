@@ -21,15 +21,6 @@ const STORE_KEY = "nelmkt-collected";
 
 const ramp = (i: number, n: number) => ({ ["--t" as string]: n > 1 ? i / (n - 1) : 0 });
 
-const isMedal = (t: (typeof trophies)[number]) => t.group === "award" && /medal/i.test(t.title);
-// each trophy lands in exactly one bucket, so the four always add up to the total
-const tally = [
-  { key: "award", label: "awards", n: trophies.filter((t) => t.group === "award" && !isMedal(t)).length, note: "Three at SIIF ’26, then UNCCD COP16, IEEE and KAU" },
-  { key: "medal", label: "medals", n: trophies.filter(isMedal).length, note: "Gold and special at SIIF ’26, bronze at i3EC ’26" },
-  { key: "honour", label: "honours", n: trophies.filter((t) => t.group === "honour" && t.tier !== "patent").length, note: "The UN title, KAUST poster final, maths olympiad final and more" },
-  { key: "patent", label: "patent", n: trophies.filter((t) => t.tier === "patent").length, note: "Aykah smart bin, No. SA49506833" },
-];
-
 export default function Portfolio() {
   const [collected, setCollected] = useState<string[]>([]);
   const [active, setActive] = useState("player");
@@ -204,26 +195,19 @@ export default function Portfolio() {
                 <div>
                   <p className="highlight-title">{tr(profile.highlight)}</p>
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
+                  <ul className="award-count">
+                    {[
+                      [trophies.length, "in total"],
+                      [trophies.filter((t) => t.group === "award" && !/medal/i.test(t.title)).length, "awards"],
+                      [trophies.filter((t) => t.group === "award" && /medal/i.test(t.title)).length, "medals"],
+                      [trophies.filter((t) => t.group === "honour" && t.tier !== "patent").length, "honours"],
+                      [1, "patent"],
+                    ].map(([n, w]) => (
+                      <li key={w}><b>{n}</b> {tr(String(w))}</li>
+                    ))}
+                  </ul>
                 </div>
               </div>
-              <a className="tally" href="#trophies">
-                <p className="tally-total">
-                  <b>{trophies.length}</b> <span>{tr("awards and honours")}</span>
-                </p>
-                <span className="tally-strip" aria-hidden="true">
-                  {tally.flatMap((t) => Array.from({ length: t.n }, (_, i) => <i key={t.key + i} className={`tally-${t.key}`} />))}
-                </span>
-                <ul>
-                  {tally.map((t) => (
-                    <li key={t.key} className={`tally-${t.key}`}>
-                      <p className="tally-head">
-                        <b>{t.n}</b> <span>{tr(t.label)}</span>
-                      </p>
-                      <p className="tally-note">{tr(t.note)}</p>
-                    </li>
-                  ))}
-                </ul>
-              </a>
               <dl className="box stats">
                 {profile.stats.map((s) => (
                   <div key={s.label}>
