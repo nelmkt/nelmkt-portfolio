@@ -1,3 +1,4 @@
+import MailCopy from "@/components/MailCopy";
 import type { Metadata, Viewport } from "next";
 import { Chakra_Petch, Noto_Kufi_Arabic } from "next/font/google";
 import localFont from "next/font/local";
@@ -85,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <PersonSchema />
         {children}
+        <MailCopy />
       </body>
     </html>
   );
