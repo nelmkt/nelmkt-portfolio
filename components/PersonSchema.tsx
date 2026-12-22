@@ -61,7 +61,7 @@ const person = {
     credentialCategory: "High school diploma",
     recognizedBy: { "@type": "HighSchool", name: "Dar Al Fikr International Schools" },
   },
-  knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "High-performance computing", "Green technology"],
+  knowsAbout: ["Machine learning", "Artificial intelligence", "Remote sensing", "Causal inference", "Internet of Things", "High-performance computing", "Green technology", "Web development", "React", "Next.js", "TypeScript"],
   award: trophies
     .filter((t) => !t.title.startsWith("Featured"))
     .map((t) => `${t.title} (${t.by}${/\d{4}/.test(t.year) ? `, ${t.year}` : ""}) | ${AR[t.title] ?? t.title}`),
