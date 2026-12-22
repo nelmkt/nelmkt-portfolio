@@ -6,14 +6,15 @@ import { profile } from "./data";
 import { type Mode, setMode } from "./mode";
 import { FRAMES, SPRITE_H, SPRITE_W, drawSprite } from "./sprite";
 
-const STARS = Array.from({ length: 28 }, (_, i) => {
-  const r = (n: number) => ((Math.sin(i * 97.13 + n * 13.7) + 1) / 2) % 1;
+// golden-ratio steps spread the stars evenly instead of bunching them at the edges
+const STARS = Array.from({ length: 34 }, (_, i) => {
+  const r = (step: number) => ((i + 1) * step) % 1;
   return {
-    left: `${(r(1) * 100).toFixed(2)}%`,
-    top: `${(r(2) * 56).toFixed(2)}%`,
-    size: r(3) > 0.8 ? 4 : r(3) > 0.4 ? 3 : 2,
-    delay: `${(r(4) * 4.5).toFixed(2)}s`,
-    pink: r(5) > 0.8,
+    left: `${(r(0.618034) * 100).toFixed(2)}%`,
+    top: `${(9 + r(0.754878) * 46).toFixed(2)}%`,
+    size: i % 7 === 0 ? 4 : i % 3 === 0 ? 3 : 2,
+    delay: `${(r(0.569840) * 4.5).toFixed(2)}s`,
+    pink: i % 5 === 0,
   };
 });
 
