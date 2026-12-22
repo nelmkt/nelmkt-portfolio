@@ -7069,9 +7069,9 @@ html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .objectives:not(.specs
   html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .link { grid-template-columns: 17px 1fr auto !important; }
   html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .link .pixel-icon { width: 8px; height: 8px; }
   html:root:root:root:not(#x):not(#y)[data-mode="pro"] main .member .slot { width: 17px; height: 17px; border: 0 !important; background: none !important; font-size: 7.5px !important; }
-  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud :is(.theme-toggle, .lang-toggle) { width: 23px; height: 22px; }
-  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .theme-toggle svg { width: 10px; height: 10px; }
-  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .lang-toggle { font-size: 10px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud :is(.theme-toggle, .lang-toggle) { width: 36px; height: 34px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .theme-toggle svg { width: 17px; height: 17px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] .hud .lang-toggle { font-size: 16px; }
 }
 
 /* ---- pro light theme, easy on the eyes: warm cream instead of white, softer text and rose ---- */
@@ -7096,3 +7096,29 @@ html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) :i
 html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main :is(.chips li, .hl-chips li, .inv-slot, .group-count) { background: #f1e2e1 !important; border-color: transparent !important; color: #87324f !important; }
 html:root:root:root[data-mode="pro"]:not([data-theme="dark"]):not(#x):not(#y) main .story-media { background: #f0e6e0 !important; }
 html:root:root:root[data-mode="pro"]:not(#x) main .story li::before { width: 8px; height: 2px; margin-top: 10px; border-radius: 0 !important; }
+
+/* ---- pro on desktop: smaller intro (photo, names, tags, bio, buttons, title card) ---- */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-grid { grid-template-columns: 168px minmax(0, 1fr) !important; column-gap: 28px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .portrait-frame { width: 148px !important; height: 148px !important; margin: 0 auto !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .portrait-photo { width: 148px !important; height: 148px !important; border-width: 3px !important; margin: 0 !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-handle { margin-top: 9px; font-size: 12px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-role { font-size: 11.5px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-name { margin-bottom: 8px; font-size: 25px !important; line-height: 1.2 !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-ar { margin-top: 4px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-ar .ar-plain { font-size: 28px !important; line-height: 1.35 !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-headline { margin-bottom: 8px; font-size: 12.5px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .hl-school { margin-bottom: 6px; font-size: 12.5px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .hl-chip { padding: 4px 9px; font-size: 10.5px; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .player-tag { margin-bottom: 12px; font-size: 15.5px !important; line-height: 1.55 !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .cta-row .btn { min-height: 0; padding: 9px 16px !important; font-size: 10px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight { padding: 16px 22px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight-title { font-size: 17px !important; line-height: 1.3 !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight-detail { margin-top: 4px; font-size: 13px !important; }
+}
+/* the arabic letter hangs low, so lift it to the middle of its button */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"]:not([lang="ar"]) .hud .lang-toggle { padding: 0 0 9px !important; line-height: 1 !important; }
+}
+/* the bin sits in the middle of its photo, so show it uncropped and centred */
+html:root:root:root:not(#x):not(#y) main .story-photo img { object-view-box: none !important; object-position: 50% 50% !important; }
