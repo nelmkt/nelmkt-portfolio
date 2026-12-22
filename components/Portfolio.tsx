@@ -224,6 +224,12 @@ export default function Portfolio() {
               })()}
               <p className="player-tag">{tr(profile.tagline)}</p>
               <div className="cta-row">
+                <a className="btn btn-solid pro-only" href={ar ? "/cv/ar" : "/cv"}>
+                  {tr("View CV")}
+                </a>
+                <a className="btn btn-alt pro-only" href="https://doi.org/10.5281/zenodo.23168529" target="_blank" rel="noopener noreferrer">
+                  {tr("Read my research")}
+                </a>
                 <a className="btn arcade-only" href="#bonus">
                   <PixelIcon name="play" size={12} /> {tr("PLAY BONUS STAGE")}
                 </a>
@@ -498,7 +504,7 @@ export default function Portfolio() {
         <section id="skills" className="stage">
           <StageTag code="1-6" label="SKILL TREE" pro="Technical skills" />
           <div className="box lang-panel">
-            <h3>{tr("LANGUAGES")}</h3>
+            <h3>{tr("LANGUAGES & FRAMEWORKS")}</h3>
             <ul className="lang-list">
               {languages.map((l) => (
                 <li key={l.name} className={collected.includes(l.name) ? "got" : ""}>

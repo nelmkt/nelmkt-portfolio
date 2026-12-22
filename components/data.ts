@@ -288,13 +288,14 @@ export const trophies: { year: string; title: string; medal?: string; detail: st
 export const languages = [
   { name: "Python", short: "PY", color: "#3776AB", tier: "MAIN", level: 5 },
   { name: "Rust", short: "RS", color: "#DEA584", tier: "MAIN", level: 5 },
-  { name: "Ruby", short: "RB", color: "#CC342D", tier: "MAIN", level: 3 },
   { name: "TypeScript", short: "TS", color: "#3178C6", tier: "MAIN", level: 5 },
   { name: "JavaScript", short: "JS", color: "#F7DF1E", tier: "MAIN", level: 5 },
+  { name: "Ruby", short: "RB", color: "#CC342D", tier: "MAIN", level: 3 },
   { name: "SQL", short: "SQL", color: "#7CB9E8", tier: "WORKING", level: 3 },
+  { name: "Java", short: "JV", color: "#E76F00", tier: "WORKING", level: 3 },
+  { name: "React", short: "RE", color: "#61DAFB", tier: "WORKING", level: 3 },
   { name: "C++", short: "C++", color: "#00599C", tier: "WORKING", level: 2 },
   { name: "C#", short: "C#", color: "#512BD4", tier: "WORKING", level: 2 },
-  { name: "Java", short: "JV", color: "#E76F00", tier: "WORKING", level: 3 },
 ] as const;
 
 export const skillTree = [
