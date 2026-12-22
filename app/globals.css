@@ -7156,3 +7156,77 @@ html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight .hi
   html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-title { margin: 0 0 4px !important; font-size: 17px !important; line-height: 1.3 !important; }
   html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-detail { margin: 0 !important; font-size: 13.5px !important; line-height: 1.45 !important; }
 }
+/* ---- one size scale for the whole page on desktop, both versions ---- */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not(#z) main .stage:not(#player) { padding-block: 58px 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main h2.stage-tag { margin-bottom: 24px !important; padding-bottom: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story h3 { font-size: 19px !important; line-height: 1.35 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story .story-text { font-size: 14.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story .story-links a, html:root:root:root:not(#x):not(#y):not(#z) main a.stories-all { font-size: 14px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .stats dd { font-size: 14.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .dialog { padding: 26px 28px 24px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .dialog p:not(.chips-label), html:root:root:root:not(#x):not(#y):not(#z) main .stage-lede { font-size: 15px !important; line-height: 1.7 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .chips:not(.small) li { padding: 5px 11px !important; font-size: 12.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest { padding: 20px 24px 20px 20px !important; column-gap: 26px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest .quest-body > p:not(.quest-status) { font-size: 14.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest .objectives:not(.specs) li { font-size: 14px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .trophies > .trophy h3 { font-size: 17.5px !important; line-height: 1.35 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .trophies > .trophy .trophy-detail { font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .trophies > .trophy .trophy-by { font-size: 13.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .trophies > .trophy .trophy-proof { font-size: 13px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .school { padding: 20px 22px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .school h3 { font-size: 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .school .school-degree { font-size: 15px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .school .school-note { font-size: 14.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .lang-panel { padding: 20px 24px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .lang-panel .lang-name { font-size: 15px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .lang-panel li { padding-block: 7px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .branches > .box { padding: 19px 20px 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .member { padding: 16px 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .member h3 { font-size: 16.5px !important; line-height: 1.35 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .member p:not(.member-when) { font-size: 14.5px !important; line-height: 1.5 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .cv-card-body h3, html:root:root:root:not(#x):not(#y):not(#z) main .cv-card-body h3 > span { font-size: 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .cv-card-body p { font-size: 15px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .save { padding: 20px 24px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .save p { font-size: 15px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .link .link-value { font-size: 14.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .stage-label, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .stage-label > span { font-size: calc(30px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .quest h3, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .quest h3 a, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .quest h3 .quest-ar { font-size: calc(21px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .quest .quest-ar .ar-plain { font-size: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .trophies > .trophy .trophy-date { font-size: calc(13px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-panel h3, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .branches h3, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .save h3, html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .group-head .pro-only { font-size: calc(15px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .cv-btn { padding: 8px 16px !important; font-size: 13px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight .highlight-title { font-size: calc(22px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight .highlight-detail { font-size: 14px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .stage-label, html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .stage-label > span { font-size: 19px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .stage-code { padding: 6px 8px !important; font-size: 9px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest h3, html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest h3 a, html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest h3 .quest-ar { font-size: 17px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophies > .trophy { padding: 15px 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophies > .trophy .trophy-icon { width: 21px !important; height: 21px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophies > .trophy .trophy-icon svg { width: 11px !important; height: 11px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophies > .trophy .trophy-date { font-size: 16.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .lang-panel h3, html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .branches h3, html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .group-head .arcade-only { font-size: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .save h3 { font-size: 11.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .cv-btn { padding: 9px 15px !important; font-size: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .link { padding: 12px 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .link .link-label { font-size: 8.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight { padding: 14px 22px 19px !important; gap: 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight-icon { width: 32px !important; height: 32px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight-icon svg { width: 16px !important; height: 16px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight .highlight-title { margin: 0 0 5px !important; font-size: 27px !important; line-height: 1.15 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight .highlight-detail { font-size: 15.5px !important; line-height: 1.45 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main .trophies > .trophy .trophy-date { font-size: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main #player .highlight { padding: 16px 22px 17px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main #player .highlight .highlight-title { margin: 0 0 7px !important; font-size: 17px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main #player .highlight .highlight-detail { font-size: 14.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .footer .thanks { font-size: calc(23px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) .footer .thanks { font-size: 12.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) .footer > p:not(.thanks) { font-size: 13.5px !important; }
+}
+/* pro title card: centred, same space on every side, no one-sided border */
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight { align-items: center !important; padding: 17px 24px 18px !important; border-radius: 16px !important; border: 1px solid color-mix(in srgb, var(--pro-accent) 42%, transparent) !important; text-align: center; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight > div { display: grid; justify-items: center; gap: 3px; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight .highlight-title { margin: 0 !important; line-height: calc(1.3 * var(--hk, 1.5)) !important; text-wrap: balance; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .highlight .highlight-detail { margin: 0 !important; line-height: 1.5 !important; text-wrap: balance; }
+/* pro: no line under the headings, arabic now matches english */
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main h2.stage-tag::after { display: none !important; }
