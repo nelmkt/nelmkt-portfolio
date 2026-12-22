@@ -21,12 +21,37 @@ const STORE_KEY = "nelmkt-collected";
 
 const ramp = (i: number, n: number) => ({ ["--t" as string]: n > 1 ? i / (n - 1) : 0 });
 
-// the ones worth reading first, the full list lives in the trophy room
-const wins = [
-  { when: "2026", title: "Gold Medal for Best International Invention", why: "Wahaj, named best across the participating countries at the Seoul International Invention Fair by Thailand’s National Research Council" },
-  { when: "2026", title: "Three International Special Awards", why: "From Thailand, Taiwan and Hong Kong for Wahaj, with a special medal for breakthrough invention" },
-  { when: "2024", title: "UN Young Researchers Award, Modern Technologies", why: "Won at 16 for Aykah at UNCCD COP16, as the youngest of 209 researchers and professors from 36 countries" },
-  { when: "Patent", title: "Aykah Smart Bin, No. SA49506833", why: "Inventor of a solar-powered IoT waste management system" },
+// Wahaj, measured change in land surface temperature by greened 30 m pixels per 90 m cell, outside the
+// built-up area. from tables/logic_primary_figure2_dose.csv (1,006 matched cells, 95% intervals)
+const cooling = [
+  { patches: "1–2", est: 2.8, lo: 2.1, hi: 3.3 },
+  { patches: "3–4", est: 4.4, lo: 3.3, hi: 5.0 },
+  { patches: "5–8", est: 6.8, lo: 4.9, hi: 7.3 },
+  { patches: "9", est: 10.8, lo: 7.9, hi: 11.4 },
+];
+const COOL_MAX = 12;
+
+const stories = [
+  {
+    id: "wahaj",
+    title: "Does greenery really cool a desert city?",
+    text: "Wahaj, my satellite study of Jeddah, says yes. The ground cooled by about 1.18 °C for every 30-metre patch that turned green outside the built-up area. It also caught an accurate AI model getting that cooling wrong by up to 7.2 °C.",
+    awards: ["Gold Medal for Best International Invention, Seoul 2026", "International special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention"],
+    links: [
+      { label: "Read the research", url: "https://doi.org/10.5281/zenodo.23168529" },
+      { label: "See the awards", url: "https://x.com/nelmkt/status/2130191466756493548" },
+    ],
+  },
+  {
+    id: "aykah",
+    title: "Can a bin run on sunlight and tell you it’s full?",
+    text: "Aykah can. I designed and built it in high school, after asking 222 people how they throw things away. It won a UN award when I was 16, the youngest of 209 researchers and professors from 36 countries.",
+    awards: ["UN Young Researchers Award, COP16, 2024", "Patent No. SA49506833", "Bronze medal at i3EC 2026, Malaysia"],
+    links: [
+      { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
+      { label: "See the award", url: "/proof/unccd-cop16-young-researchers.jpg" },
+    ],
+  },
 ];
 
 export default function Portfolio() {
@@ -205,20 +230,54 @@ export default function Portfolio() {
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
                 </div>
               </div>
-              <section className="box wins">
-                <h2>{tr("Selected recognition")}</h2>
-                <ol>
-                  {wins.map((w) => (
-                    <li key={w.title}>
-                      <span className="wins-when">{tr(w.when)}</span>
-                      <div>
-                        <h3>{tr(w.title)}</h3>
-                        <p>{tr(w.why)}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <a className="wins-all" href="#trophies">
+              <section className="stories" aria-label={tr("Award-winning work")}>
+                {stories.map((w) => (
+                  <article key={w.id} className="box story">
+                    {w.id === "wahaj" ? (
+                      <figure className="story-media story-chart">
+                        <figcaption>{tr("Change in ground temperature (°C) by green patches, out of 9. Thin lines are 95% ranges.")}</figcaption>
+                        <div className="cool" role="img" aria-label={tr("The more greenery, the cooler the ground: from 2.8 °C cooler with 1–2 green patches to 10.8 °C cooler with 9")}>
+                          {cooling.map((d) => (
+                            <div key={d.patches} className="cool-col" aria-hidden="true">
+                              <span className="cool-x">{d.patches}</span>
+                              <span className="cool-track">
+                                <i style={{ height: `${(d.est / COOL_MAX) * 100}%` }} />
+                                <em style={{ top: `${(d.lo / COOL_MAX) * 100}%`, height: `${((d.hi - d.lo) / COOL_MAX) * 100}%` }} />
+                              </span>
+                              <b>−{d.est.toFixed(1)}°</b>
+                            </div>
+                          ))}
+                        </div>
+                      </figure>
+                    ) : (
+                      <figure className="story-media story-photo">
+                        <img src="/projects/aykah.webp" alt={tr("The Aykah smart bin prototype")} width={792} height={800} loading="lazy" />
+                        <figcaption>
+                          <span>{tr("A solar panel powers it")}</span>
+                          <span>{tr("An ultrasonic sensor in the lid measures how full it is")}</span>
+                          <span>{tr("A Raspberry Pi shows the level on a screen")}</span>
+                        </figcaption>
+                      </figure>
+                    )}
+                    <h3>{tr(w.title)}</h3>
+                    <p className="story-text">{tr(w.text)}</p>
+                    <ul>
+                      {w.awards.map((x) => (
+                        <li key={x}>
+                          <PixelIcon name="trophy" size={16} /> <span>{tr(x)}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="story-links">
+                      {w.links.map((l) => (
+                        <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                          {tr(l.label)}
+                        </a>
+                      ))}
+                    </p>
+                  </article>
+                ))}
+                <a className="stories-all" href="#trophies">
                   {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
                 </a>
               </section>
