@@ -5,7 +5,7 @@ export const profile = {
   handle: "nelmkt",
   headline: "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Inventor - American Diploma - Mawhiba Alumna",
   tagline:
-    "Undergraduate researcher and developer working across software, hardware, data and AI/ML.",
+    "Undergraduate researcher who tests whether accurate AI models hold up in the real world, and builds the hardware when code isn’t enough.",
   about: [
     "I'm a computer science student at King Abdulaziz University and an undergraduate researcher in machine learning and remote sensing. I like problems that sit between code and the real world, and I build my projects end to end, from the data pipeline to the hardware.",
     "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.",

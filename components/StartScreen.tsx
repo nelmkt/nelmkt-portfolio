@@ -74,13 +74,13 @@ export default function StartScreen() {
           <img className="gate-pic" src="/photo.jpg" alt={tr("Photo of Nelly Almaktoum")} width={640} height={640} />
           <h1 className="gate-name">{profile.name}</h1>
           <p className="gate-ar" lang="ar" dir="rtl">{profile.nameAr}</p>
+          <p className="gate-role">{tr("ML researcher and inventor, King Abdulaziz University")}</p>
           <p className="gate-text">{tr("I measured a desert city cooling down and invented a bin that runs itself.")}</p>
           <button type="button" className="gate-go">{tr("Enter professional site")}</button>
         </div>
       </section>
 
       <section className="gate-side gate-arcade" onClick={() => start("arcade")}>
-        <div className="gate-sun" aria-hidden="true" />
         <div className="gate-floor" aria-hidden="true" />
         <div className="gate-inner">
           <p className="gate-kind">{tr("Arcade")}</p>
@@ -89,11 +89,15 @@ export default function StartScreen() {
           <p className="gate-ar" aria-hidden="true">
             <PixelText text={profile.nameAr} size={13} scale={2} shadow="#7c2450" />
           </p>
+          <p className="gate-role">{tr("ML researcher and inventor, King Abdulaziz University")}</p>
           <p className="gate-text">{tr("Same me, more pixels. Dodge bugs, collect languages, find the secrets.")}</p>
           <button type="button" className="gate-go">{tr("Enter arcade")}</button>
         </div>
         <Runner />
       </section>
+      <div className="gate-dawn" aria-hidden="true">
+        <i />
+      </div>
       <p className="gate-note">{tr("You can switch any time from the top bar")}</p>
     </div>
   );

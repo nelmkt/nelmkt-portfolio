@@ -5804,7 +5804,7 @@ html[data-started] .gate:not(.leaving) { display: none; }
 .gate-go { width: 260px; min-height: 52px; margin-top: 28px; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
 .gate-note { position: absolute; inset-inline: 0; bottom: 22px; z-index: 3; width: max-content; max-width: calc(100% - 32px); margin: 0 auto; padding: 6px 16px; border-radius: 999px !important; background: #1c1219; color: #f3e6ec; font-family: var(--font-pro), var(--font-ar), sans-serif; font-size: 14px; line-height: 22px; pointer-events: none; }
 
-.gate-pro { background: #fbf8f7; color: #262430; font-family: var(--font-pro), var(--font-ar), sans-serif; }
+.gate-pro { background: linear-gradient(#fbf8f7 0, #fbf8f7 48%, #fbe6dc 82%, #f6efec 82%); color: #262430; font-family: var(--font-pro), var(--font-ar), sans-serif; }
 .gate-pro .gate-kind { color: #a83a5e; }
 .gate-pro .gate-pic { border-radius: 50% !important; box-shadow: 0 0 0 5px #fff, 0 0 0 6px #ecd5dc; }
 .gate-pro .gate-name { font-size: 42px; font-weight: 700; letter-spacing: -0.01em; }
@@ -5820,7 +5820,6 @@ html[data-started] .gate:not(.leaving) { display: none; }
 .gate-arcade .gate-text { color: #dccad4; }
 .gate-arcade .gate-go { border: 2px solid #f49bbd; background: #1a0f18; color: #ffd9e6; font-family: var(--font-pixel), var(--font-ar), sans-serif; font-size: 13px; }
 .gate-arcade .gate-go:hover, .gate-arcade:hover .gate-go { background: #f49bbd; color: #1a0f18; }
-.gate-sun { position: absolute; inset-inline-end: 7%; bottom: 18%; width: clamp(56px, 9vw, 132px); aspect-ratio: 2; border-radius: 999px 999px 0 0 !important; background: linear-gradient(#e9a15e, #d0607f); opacity: 0.85; mask: repeating-linear-gradient(0deg, transparent 0 3px, #000 3px 13px); }
 .gate-floor { position: absolute; inset: 82% -40% -30%; border-top: 2px solid #b04a78; background: repeating-linear-gradient(90deg, transparent 0 62px, rgba(244, 155, 189, 0.2) 62px 64px), repeating-linear-gradient(0deg, transparent 0 46px, rgba(244, 155, 189, 0.2) 46px 48px); transform: perspective(300px) rotateX(52deg); transform-origin: top; }
 .gate-runner { position: absolute; z-index: 2; inset-inline-start: 200px; bottom: 26px; height: 68px; width: auto; image-rendering: pixelated; }
 .gate-go:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
@@ -5897,6 +5896,47 @@ html[lang="ar"] .gate-side :is(.gate-kind, .gate-go) { font-size: 16px; }
   .gate-note { display: none; }
   .gate-arcade { padding-bottom: 14px; }
 }
+
+/* one sunrise shared by both doors: soft daylight on the left, arcade stripes on the right */
+.gate-dawn { position: absolute; z-index: 1; left: 50%; bottom: 18%; width: clamp(120px, 19vw, 300px); aspect-ratio: 2; overflow: hidden; transform: translateX(-50%); pointer-events: none; }
+.gate-dawn i { position: absolute; inset: 0; border-radius: 999px 999px 0 0 !important; background: linear-gradient(#ffc83d, #ff7a59 60%, #f0568a); animation: dawn 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.gate-dawn i::before, .gate-dawn i::after { content: ""; position: absolute; inset-block: 0; width: 50%; }
+.gate-dawn i::before { left: 0; border-radius: 999px 0 0 0 !important; background: linear-gradient(#ffd79a, #f7a98f 60%, #eb8fa6); }
+.gate-dawn i::after { right: 0; background: repeating-linear-gradient(0deg, #2b1226 0 4px, transparent 4px 22px); }
+@keyframes dawn { from { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .gate-dawn i { animation: none; } }
+.gate-side .gate-role { margin-top: 6px; font-size: 15px; font-weight: 500; line-height: 24px; }
+.gate-pro .gate-role { color: #262430; }
+.gate-side .gate-text { margin-top: 10px; }
 @media (max-width: 700px) {
-  .gate-sun { display: none; }
+  /* stacked: it rises over the arcade horizon into the professional sky */
+  .gate-dawn { bottom: 50%; width: 124px; }
+  .gate-dawn i::after { background: repeating-linear-gradient(0deg, #fbe6dc 0 3px, transparent 3px 13px); }
+  .gate-pro { background: linear-gradient(#fbf8f7 40%, #fbe6dc); padding-bottom: 64px; }
+  .gate-side .gate-role { margin-top: 0; font-size: 14px; line-height: 20px; }
+  .gate-side .gate-text { margin-top: 4px; }
+  .gate-pic { width: 76px; height: 76px; margin: 4px 0 6px; }
+}
+@media (max-width: 700px) and (max-height: 760px) {
+  .gate-pro { padding-bottom: 46px; }
+  .gate-dawn { width: 80px; }
+  .gate-pic { width: 52px; height: 52px; }
+  .gate-side .gate-text { display: none; }
+  .gate-go { margin-top: 8px; }
+}
+@media (max-width: 700px) and (max-height: 620px) {
+  .gate-kind { display: none; }
+}
+
+/* the same sunrise around the photo in pro */
+html:root:root:root[data-mode="pro"] main #player .portrait-photo { box-sizing: border-box; border: 4px solid transparent !important; border-radius: 50% !important; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(#f9b567, #ef7f7a 55%, #c2487a) border-box; }
+.gate-dawn i { overflow: hidden; }
+@media (max-width: 700px) {
+  .gate-dawn i::before { display: none; }
+  .gate-dawn i::after { width: 100%; }
+}
+html:root:root:root[data-mode="pro"] main #player .player-portrait .portrait-frame { border-color: transparent !important; background: none !important; box-shadow: none !important; }
+html:root:root:root main #player .player-tag { max-width: none; text-wrap: balance; }
+@media (min-width: 701px) and (max-height: 760px) and (max-width: 1200px) {
+  .gate-dawn { width: 120px; }
 }
