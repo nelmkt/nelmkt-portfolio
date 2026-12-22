@@ -23,4 +23,5 @@ export function toggleTheme() {
   } catch {}
 }
 
-export const modeBootScript = `try{var d=document.documentElement;if(sessionStorage.getItem("nelmkt-started")&&localStorage.getItem("${MODE_KEY}")==="pro")d.dataset.mode="pro";d.dataset.theme=localStorage.getItem("${THEME_KEY}")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(localStorage.getItem("nelmkt-lang")==="ar"){d.lang="ar";d.dir="rtl";document.title="نيللي المكتوم"}}catch(e){}`;
+// nelmkt.com/?view=pro or ?view=arcade opens that version directly
+export const modeBootScript = `try{var d=document.documentElement,v=new URLSearchParams(location.search).get("view");if(v==="pro"||v==="arcade"){localStorage.setItem("${MODE_KEY}",v);sessionStorage.setItem("nelmkt-started","1")}if(sessionStorage.getItem("nelmkt-started"))d.dataset.started="1";if(sessionStorage.getItem("nelmkt-started")&&localStorage.getItem("${MODE_KEY}")==="pro")d.dataset.mode="pro";d.dataset.theme=localStorage.getItem("${THEME_KEY}")||"light";if(localStorage.getItem("nelmkt-lang")==="ar"){d.lang="ar";d.dir="rtl";document.title="نيللي المكتوم"}}catch(e){}`;
