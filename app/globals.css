@@ -6985,3 +6985,48 @@ html:root:root:root[data-mode="pro"]:not(#x) main .member .slot { font-size: 8.5
   html:root:root:root[data-mode="pro"]:not(#x)[lang="ar"] main .cta-row .btn { font-size: 14px !important; }
   html:root:root:root[data-mode="pro"]:not(#x)[lang="ar"] main :is(.quest-status, .quest-status *, .member-when, .trophy-meta > :not(.trophy-proof)) { font-size: 12.5px !important; line-height: 1.6 !important; }
 }
+
+/* ---- project cards on desktop: compact, links under the image and tags under the text, so both columns end level ---- */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y) main .quest { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr) !important; grid-template-rows: auto auto auto 1fr auto; align-items: start; column-gap: 30px; row-gap: 0; padding: 22px 26px 22px 22px !important; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-body { display: contents; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-body > * { grid-column: 2; min-width: 0; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-media { grid-column: 1; grid-row: 1 / 5; width: 100%; height: auto; margin: 0 !important; align-self: start; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-media img { width: 100%; height: auto; }
+  html:root:root:root:not(#x):not(#y) main .quest:nth-child(3) .quest-media img { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 30%; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-status { grid-row: 1; justify-self: start; }
+  html:root:root:root:not(#x):not(#y) main .quest h3 { grid-row: 2; margin: 0 0 6px; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-body > p:not(.quest-status) { grid-row: 3; font-size: 15px !important; line-height: 1.55 !important; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-details { grid-row: 4; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-details h4 { margin: 14px 0 8px; }
+  html:root:root:root:not(#x):not(#y) main .quest .objectives li { margin: 0 0 6px; font-size: 14.5px !important; line-height: 1.5 !important; }
+  html:root:root:root:not(#x):not(#y) main .quest .objectives li:last-child { margin-bottom: 0; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-body > h4 { display: none; }
+  html:root:root:root:not(#x):not(#y) main .quest .loot { grid-column: 1; grid-row: 5; align-self: end; margin: 14px 0 0; }
+  html:root:root:root:not(#x):not(#y) main .quest .loot a { font-size: 12.5px; }
+  html:root:root:root:not(#x):not(#y) main .quest .chips { grid-row: 5; align-self: end; margin: 14px 0 0; gap: 6px; }
+  html:root:root:root:not(#x):not(#y) main .quest .chips li { padding: 2px 10px; font-size: 12px; }
+
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .quest-status { margin: 0 0 4px; padding: 0 !important; border: 0 !important; background: none !important; color: var(--ink-soft) !important; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest h3 { font-size: 16px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .quest-ar .ar-plain { font-size: 23px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .quest-details h4 { font-size: 8.5px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .objectives li { padding-inline-start: 20px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .loot { gap: 6px; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .loot a { padding: 5px 11px; }
+}
+/* narrower screens: the text column runs longer, so the tags join the links under the image */
+@media (min-width: 701px) and (max-width: 960px) {
+  html:root:root:root:not(#x):not(#y) main .quest { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr) !important; grid-template-rows: auto auto auto 1fr auto auto; column-gap: 24px; }
+  html:root:root:root:not(#x):not(#y) main .quest .quest-details { grid-row: 4 / -1; }
+  html:root:root:root:not(#x):not(#y) main .quest .chips { grid-column: 1; grid-row: 6; margin-top: 10px; }
+}
+/* arabic: links stay on one line, dates use the arabic font */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y)[lang="ar"] main .quest :is(.quest-status, .quest-status *) { font-family: var(--font-ar), sans-serif !important; font-size: 12.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y)[lang="ar"] main .quest .loot a { font-size: 12px; }
+  html:root:root:root:not(#x):not(#y)[lang="ar"][data-mode="pro"] main .quest .loot a { padding-inline: 9px; }
+}
+@media (min-width: 1101px) {
+  html:root:root:root:not(#x):not(#y)[lang="ar"] main .quest { grid-template-columns: minmax(0, 420px) minmax(0, 1fr) !important; }
+}
