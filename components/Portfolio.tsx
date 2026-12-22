@@ -21,6 +21,14 @@ const STORE_KEY = "nelmkt-collected";
 
 const ramp = (i: number, n: number) => ({ ["--t" as string]: n > 1 ? i / (n - 1) : 0 });
 
+// the ones worth reading first, the full list lives in the trophy room
+const wins = [
+  { when: "2026", title: "Gold Medal for Best International Invention", why: "Wahaj, named best across the participating countries at the Seoul International Invention Fair by Thailand’s National Research Council" },
+  { when: "2026", title: "Three International Special Awards", why: "From Thailand, Taiwan and Hong Kong for Wahaj, with a special medal for breakthrough invention" },
+  { when: "2024", title: "UN Young Researchers Award, Modern Technologies", why: "Won at 16 for Aykah at UNCCD COP16, as the youngest of 209 researchers and professors from 36 countries" },
+  { when: "Patent", title: "Aykah Smart Bin, No. SA49506833", why: "Inventor of a solar-powered IoT waste management system" },
+];
+
 export default function Portfolio() {
   const [collected, setCollected] = useState<string[]>([]);
   const [active, setActive] = useState("player");
@@ -195,19 +203,25 @@ export default function Portfolio() {
                 <div>
                   <p className="highlight-title">{tr(profile.highlight)}</p>
                   <p className="highlight-detail">{tr(profile.highlightDetail)}</p>
-                  <ul className="award-count">
-                    {[
-                      [trophies.length, "in total"],
-                      [trophies.filter((t) => t.group === "award" && !/medal/i.test(t.title)).length, "awards"],
-                      [trophies.filter((t) => t.group === "award" && /medal/i.test(t.title)).length, "medals"],
-                      [trophies.filter((t) => t.group === "honour" && t.tier !== "patent").length, "honours"],
-                      [1, "patent"],
-                    ].map(([n, w]) => (
-                      <li key={w}><b>{n}</b> {tr(String(w))}</li>
-                    ))}
-                  </ul>
                 </div>
               </div>
+              <section className="box wins">
+                <h2>{tr("Selected recognition")}</h2>
+                <ol>
+                  {wins.map((w) => (
+                    <li key={w.title}>
+                      <span className="wins-when">{tr(w.when)}</span>
+                      <div>
+                        <h3>{tr(w.title)}</h3>
+                        <p>{tr(w.why)}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+                <a className="wins-all" href="#trophies">
+                  {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
+                </a>
+              </section>
               <dl className="box stats">
                 {profile.stats.map((s) => (
                   <div key={s.label}>
