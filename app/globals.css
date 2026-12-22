@@ -7126,3 +7126,33 @@ html:root:root:root:not(#x):not(#y) main .story-photo img { object-view-box: non
 .mail-note { position: fixed; z-index: 9999; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); padding: 11px 18px; transform: translate(-50%, 16px); background: #2a1420; border: 1px solid #ff9fb5; color: #fff; font-size: 14px; line-height: 1.4; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility .2s; }
 .mail-note.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 @media print { .mail-note { display: none; } }
+/* title card: text sits in the middle, same space above and below */
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; padding-block: 20px !important; }
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight > * { margin-block: 0 !important; padding-block: 0 !important; }
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight .highlight-title { margin: 0 0 5px !important; }
+html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .highlight .highlight-detail { margin: 0 !important; line-height: 1.4 !important; }
+/* ---- arcade on desktop: smaller intro, same steps as pro ---- */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .stage-label, html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .stage-label > span { font-size: 19px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .stage-code { padding: 6px 8px; font-size: 9px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-grid { grid-template-columns: 176px minmax(0, 1fr) !important; column-gap: 28px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-portrait { padding: 9px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .portrait-frame { width: 100% !important; height: auto !important; margin: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .portrait-img { width: 100% !important; height: auto !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-handle { margin: 9px 0 6px; font-size: 8.5px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .xp { font-size: 8px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .xp-bar { height: 11px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-name { margin-bottom: 9px; font-size: 27px !important; line-height: 1.25 !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-ar { margin-top: 9px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-ar canvas { width: 206px !important; height: auto !important; image-rendering: pixelated; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-headline { margin-bottom: 9px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .hl-school { margin-bottom: 6px; font-size: 13px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .hl-chip { padding: 5px 8px; font-size: 11px !important; border-width: 1px; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .player-tag { margin-bottom: 14px; font-size: 16px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .cta-row .btn { padding: 10px 14px !important; font-size: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight { padding: 14px 18px !important; align-items: center; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-icon { width: 19px !important; height: 19px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-icon svg { width: 10px !important; height: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-title { margin: 0 0 4px !important; font-size: 17px !important; line-height: 1.3 !important; }
+  html:root:root:root:not(#x):not(#y):not([data-mode="pro"]) main #player .highlight-detail { margin: 0 !important; font-size: 13.5px !important; line-height: 1.45 !important; }
+}
