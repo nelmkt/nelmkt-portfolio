@@ -7122,3 +7122,7 @@ html:root:root:root[data-mode="pro"]:not(#x) main .story li::before { width: 8px
 }
 /* the bin sits in the middle of its photo, so show it uncropped and centred */
 html:root:root:root:not(#x):not(#y) main .story-photo img { object-view-box: none !important; object-position: 50% 50% !important; }
+/* small note after an email link is clicked */
+.mail-note { position: fixed; z-index: 9999; left: 50%; bottom: 24px; max-width: calc(100vw - 32px); padding: 11px 18px; transform: translate(-50%, 16px); background: #2a1420; border: 1px solid #ff9fb5; color: #fff; font-size: 14px; line-height: 1.4; text-align: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s, transform .2s, visibility .2s; }
+.mail-note.is-on { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+@media print { .mail-note { display: none; } }
