@@ -76,7 +76,7 @@ export const AR: Record<string, string> = {
 
   "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF ’26 - UNCCD COP16 ’24 - IEEE ’25 - Inventor - American Diploma - Mawhiba Alumna":
     "طالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز (واعد 2026) - SIIF 2026 - UNCCD COP16 2024 - IEEE 2025 - حاصلة على براءة اختراع - الشهادة الثانوية الأمريكية - خريجة موهبة",
-  "Undergraduate researcher and developer working across software, hardware, data and AI/ML.": "باحثة ومطوّرة في مرحلة البكالوريوس، أعمل في البرمجيات والعتاد والبيانات والذكاء الاصطناعي وتعلّم الآلة.",
+  "Undergraduate researcher who tests whether accurate AI models hold up in the real world, and builds the hardware when code isn’t enough.": "باحثة في مرحلة البكالوريوس، أختبر إن كانت نماذج الذكاء الاصطناعي الدقيقة تصمد في الواقع، وأبني العتاد حين لا تكفي البرمجة.",
   "I'm a computer science student at King Abdulaziz University and an undergraduate researcher in machine learning and remote sensing. I like problems that sit between code and the real world, and I build my projects end to end, from the data pipeline to the hardware.": "أدرس علوم الحاسب في جامعة الملك عبدالعزيز، وأعمل باحثة في مرحلة البكالوريوس في تعلّم الآلة والاستشعار عن بُعد. تستهويني المشكلات التي تجمع البرمجة بالعالم الحقيقي، وأبني مشاريعي من البداية إلى النهاية، من معالجة البيانات حتى العتاد.",
   "This year that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah. It won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin, and Maeen, which catches pipeline leaks in real time.": "وهذا العام كان عام \"وهّاج\"، إطار يقيس من بيانات الأقمار الصناعية مقدار ما يبرّده التشجير الحضري في جدة فعليًا، وقد فاز بثلاث جوائز دولية وميداليتين في معرض سيؤول الدولي للاختراعات 2026. وقبله صممتُ وبنيتُ \"آيكة\"، حاوية نفايات ذكية تعمل بالطاقة الشمسية وحاصلة على براءة اختراع، و\"مَعين\" الذي يرصد تسريبات الأنابيب لحظيًا.",
   "I care about honest, reproducible results, even the ones that don't go my way. Next stop: a Ph.D. and a career in academia, with a growing interest in HPC. My projects are in the Quest Log below.": "يهمّني أن تكون النتائج صادقة وقابلة لإعادة الإنتاج، حتى تلك التي لا تأتي كما أتمنى. محطتي القادمة: الدكتوراه ومسيرة أكاديمية، مع اهتمام متزايد بالحوسبة عالية الأداء. تجد مشاريعي في سجل المشاريع بالأسفل.",
@@ -131,6 +131,7 @@ export const AR: Record<string, string> = {
   "You can switch any time from the top bar": "يمكنك التبديل في أي وقت من الشريط العلوي",
   "LANGUAGES & FRAMEWORKS": "اللغات وأطر العمل",
   "Read my research": "اقرأ أبحاثي",
+  "ML researcher and inventor, King Abdulaziz University": "باحثة في تعلّم الآلة ومخترعة، جامعة الملك عبدالعزيز",
   "Four systems in one bin": "أربعة أنظمة في حاوية واحدة",
   "View all 18 awards and honours": "عرض جميع الجوائز والتكريمات (18)",
   "Patent": "براءة اختراع",
