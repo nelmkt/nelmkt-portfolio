@@ -412,7 +412,7 @@ export const SCENES: Record<string, Scene> = {
     // the floating stage
     const p = Math.max(1, Math.round(Math.min(W, H) / 105));
     const wide = Math.min(W * 0.74, H * 0.95);
-    const [mx, my] = [W / 2 + Math.sin(t * 5) * W * 0.06, H * (small ? 0.62 : 0.72)];
+    const [mx, my] = [W / 2 + Math.sin(t * 5) * W * 0.06, H * (small && H > 380 ? 0.62 : 0.72)];
     const tilt = Math.sin(t * 8.5) * 0.2;
     poly(c, "rgba(255,150,70,.24)", [mx - wide * 0.42, my + 8], [mx + wide * 0.42, my + 8], [mx + wide * 0.85, H + 20], [mx - wide * 0.85, H + 20]);
     // the posts come faster and faster
@@ -489,7 +489,7 @@ export const SCENES: Record<string, Scene> = {
           box(k, "#e01e2b", 0, 0, 130, 13);
           word(k, "PRESIDENT OF THE LAB", 65, 4, 1, "#ffffff");
         });
-        const q = small ? 1.4 : 2;
+        const q = Math.min(small ? 1.4 : 2, (W * 0.92) / 130, H / 90);
         at(c, W / 2, top + lines.length * s * 3.3 + 10 * q, -0.05, () => stamp(c, strip, q * (1.4 - 0.4 * out(tape))));
       }
     }
