@@ -67,7 +67,7 @@ export default function CvDocument({ lang }: { lang: CvLang }) {
   return (
     <div className="cv-wrap" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
       <nav className="cv-bar" aria-label="CV">
-        <a href="/" dir="ltr">
+        <a href={lang === "ar" ? "/ar/" : "/"} dir="ltr">
           {t.back}
         </a>
         <span className="cv-bar-actions">

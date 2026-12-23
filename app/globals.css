@@ -6993,6 +6993,9 @@ html:root:root:root[data-mode="pro"]:not(#x) main .member .slot { font-size: 8.5
   html:root:root:root:not(#x):not(#y) main .quest .quest-body > * { grid-column: 2; min-width: 0; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-media { grid-column: 1; grid-row: 1 / 5; width: 100%; height: auto; margin: 0 !important; align-self: start; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-media img { width: 100%; height: auto; }
+  html:root:root:root:not(#x):not(#y) main .quest:nth-child(3) .quest-media { align-self: stretch; }
+  html:root:root:root:not(#x):not(#y) main .quest:nth-child(3) .quest-media img { height: 100%; object-fit: cover; }
+  html:root:root:root[data-mode="pro"]:not(#x) main .quest .quest-media { border: 1px solid var(--line); border-radius: 12px !important; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-status { grid-row: 1; justify-self: start; }
   html:root:root:root:not(#x):not(#y) main .quest h3 { grid-row: 2; margin: 0 0 6px; }
   html:root:root:root:not(#x):not(#y) main .quest .quest-body > p:not(.quest-status) { grid-row: 3; font-size: 15px !important; line-height: 1.55 !important; }
@@ -7246,4 +7249,150 @@ html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-text { text-
   html:root:root:root:not(#x):not(#y):not(#z) main .story-post { grid-template-columns: minmax(0, 1fr); margin: 0 0 20px; }
   html:root:root:root:not(#x):not(#y):not(#z) main .story-post > div { margin-inline: 16px; padding-block: 16px 18px; }
   html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 { font-size: 20px !important; }
+}
+
+/* pro: the chosen side of the view switch stays readable in dark mode and under the pointer */
+html[data-mode="pro"] .mode-switch :is(.ms-pro, .ms-pro:hover) { color: var(--on-accent); background: var(--accent); }
+
+/* pro on tablets: the menu fades at its end like on phones, so the hidden sections are not missed */
+@media (min-width: 701px) and (max-width: 1021px) {
+  html:root:root:root[data-mode="pro"]:not(#x) .hud .hud-nav { padding-inline-end: 28px; mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  html:root:root:root[data-mode="pro"]:not(#x)[dir="rtl"] .hud .hud-nav { mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+}
+
+/* intro cards: even space above and below the aykah list, no two-word last line over the chart */
+html:root:root:root .story-photo dl { gap: 5px; }
+@media (min-width: 701px) { html:root:root:root .story-chart figcaption { text-wrap: balance; } }
+/* tablet and phone: the same 20px between all of them, no line under the last row of facts */
+@media (max-width: 1000px) {
+  html:root:root:root main #player .stories { margin-top: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story-post { margin: 0; }
+  html:root:root:root main .stats > div:nth-last-child(-n + 2) { border-bottom: 0 !important; }
+}
+
+/* pro: text starts at the same inset in every card, like on phones */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.stats, .dialog, .school, .lang-panel, .save) { padding-inline: 20px !important; }
+}
+
+/* pro: the patent label gets the same outline as the date labels */
+html[data-mode="pro"] .trophy.patent .trophy-date { border-color: var(--ramp, var(--line)); }
+
+/* arabic arcade dates: the clear pixel digits, and the months in the arabic font */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main :is(.trophy-date, .member-when) { font-family: digits, arabicHeading, sans-serif !important; font-size: 10px !important; line-height: 1.6 !important; }
+
+/* award cards: in arabic the date column mirrors the english one, and on arcade tablets every title starts on the same line */
+@media (min-width: 681px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[dir="rtl"] main .trophy-meta { padding: 0 16px 0 0; border-left: 0; border-right: 1.5px dashed var(--surface-2); text-align: left; }
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophies > .trophy { grid-template-columns: 24px minmax(0, 1fr) minmax(180px, 24%) !important; }
+}
+
+/* arcade: dark letters on the pink and violet labels, the same as the active ARCADE switch */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) :is(.btn:not(.btn-alt), .cv-btn.primary, .cv-btn:hover, .dialog-name, .hud-p1) { color: #1a0612 !important; }
+
+/* arcade: menu, stage and team numbers use the clear pixel digits, so 2, 5 and 7 can be told apart */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) :is(.hud-nav .code, .stage-code, .member .slot) { font-family: digits, pixel, arabicHeading, monospace !important; }
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .member .slot { font-size: 9.7px !important; }
+}
+
+/* arcade in arabic: button icon, its gap and the line under headings follow the reading direction */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[dir="rtl"] main .btn .pixel-icon { margin: 0 0 0 6px; transform: scaleX(-1); }
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[dir="rtl"] main .stage-tag::after { -webkit-mask: linear-gradient(270deg, #000 30%, transparent); mask: linear-gradient(270deg, #000 30%, transparent); }
+/* project links: same gap after the gem in both languages, underline only under the words */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .loot a { display: inline-flex; align-items: center; gap: 6px; }
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .loot .pixel-icon { margin: 0; }
+
+/* no one-word last line in the gold title card or the arabic bio */
+html:root:root:root:not(#x):not(#y):not(#z) main #player .highlight-title { text-wrap: balance; }
+html:root:root:root:not(#x):not(#y):not(#z)[lang="ar"] main #player .player-tag { text-wrap: balance; }
+
+/* easter egg scenes: one full-screen pixel canvas, right under the message */
+.egg-fx {
+  position: fixed;
+  inset: 0;
+  z-index: 119;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* cheat box, only where there is no keyboard to type the words on */
+.cheat-box {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  html:not([data-mode="pro"]) .cheat-box {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 8px 10px;
+    background: var(--bar);
+    border: 2px solid var(--accent);
+  }
+  .cheat-box label,
+  .cheat-box button {
+    font-family: var(--pixel);
+  }
+  .cheat-box label {
+    color: #ffc7de;
+    font-size: 11px;
+  }
+  .cheat-box input {
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    color: #1a0612;
+    font-family: var(--body);
+    font-size: 16px; /* smaller makes iphones zoom in */
+  }
+  .cheat-box button {
+    height: 36px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 0;
+    background: var(--accent);
+    color: #1a0612;
+    font-size: 11px;
+  }
+}
+
+html[data-mode="pro"] .egg-toast {
+  display: none;
+}
+
+/* the phone level is shorter, so the box has its shape before the game loads */
+@media (max-width: 599px) {
+  .game-canvas {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* no blue flash on every tap, and long names stay inside their slot */
+.game-canvas {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 600px) {
+  html:root:root:root main .inventory .inv-name {
+    font-size: 8.5px;
+    letter-spacing: -0.4px;
+  }
+}
+
+/* who the page is about, in one plain sentence */
+html:root .footer .footer-about {
+  max-width: 720px;
+  margin: 0 auto 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  text-wrap: pretty;
+  opacity: 0.85;
 }

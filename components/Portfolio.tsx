@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import EasterEggs from "./EasterEggs";
+import { useCallback, useEffect, useRef, useState } from "react";
+import EasterEggs, { playFx } from "./EasterEggs";
 import BrandIcon from "./BrandIcon";
+import CheatBox from "./CheatBox";
 import ContactIcon from "./ContactIcon";
 import CursorFx from "./CursorFx";
 import EasterEgg from "./EasterEgg";
@@ -56,11 +57,11 @@ const stories = [
   },
 ];
 
-export default function Portfolio() {
+export default function Portfolio({ home = "en" }: { home?: Lang }) {
   const [collected, setCollected] = useState<string[]>([]);
   const [active, setActive] = useState("player");
-  const [lang, setLang] = useState<Lang>("en");
-  const tr = (s: string) => translate(lang, s);
+  const [lang, setLang] = useState<Lang>(home);
+  const tr = (s: string) => translate(lang, s).replace(/ (?=°)/g, "\u00a0").replace(/( an?) /g, "$1\u00a0");
   const ar = lang === "ar";
 
   // on phones, quest highlights start folded so one card never fills the screen
@@ -74,13 +75,44 @@ export default function Portfolio() {
   }, []);
 
   useEffect(() => {
+    // nelmkt.com/ar/ is always arabic, the main page follows the last choice
     try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "ar") {
-        setLang(saved);
-        applyLang(saved);
+      if (home === "ar" || localStorage.getItem(LANG_KEY) === "ar") {
+        setLang("ar");
+        applyLang("ar");
       }
     } catch {}
+  }, [home]);
+
+  useEffect(() => {
+    // the back button can return to /ar/ after a switch to english
+    const sync = () => {
+      if (!location.pathname.startsWith("/ar")) return;
+      setLang("ar");
+      applyLang("ar");
+    };
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  useEffect(() => {
+    // a link straight to a section: the page gets shorter once its fonts are in, so go there again
+    const target = document.getElementById(location.hash.slice(1));
+    if (!target) return;
+    let moved = false;
+    const stop = () => (moved = true);
+    const go = () => {
+      if (!moved) target.scrollIntoView({ behavior: "instant" });
+    };
+    const moves = ["wheel", "touchstart", "pointerdown", "keydown"];
+    moves.forEach((m) => window.addEventListener(m, stop, { passive: true }));
+    window.addEventListener("load", go);
+    document.fonts.ready.then(go);
+    return () => {
+      stop();
+      moves.forEach((m) => window.removeEventListener(m, stop));
+      window.removeEventListener("load", go);
+    };
   }, []);
 
   useEffect(() => {
@@ -94,6 +126,7 @@ export default function Portfolio() {
     const next = ar ? "en" : "ar";
     applyLang(next);
     setLang(next);
+    window.history.replaceState(null, "", (next === "ar" ? "/ar/" : "/") + location.search + location.hash);
   }
 
   useEffect(() => {
@@ -103,7 +136,9 @@ export default function Portfolio() {
     } catch {}
   }, []);
 
+  const justCollected = useRef(false);
   const onCollect = useCallback((name: string) => {
+    justCollected.current = true;
     setCollected((prev) => {
       if (prev.includes(name)) return prev;
       const next = [...prev, name];
@@ -136,6 +171,9 @@ export default function Portfolio() {
   }, []);
 
   const allUnlocked = collected.length === languages.length;
+  useEffect(() => {
+    if (allUnlocked && justCollected.current) playFx("gems");
+  }, [allUnlocked]);
 
   return (
     <LangContext.Provider value={lang}>
@@ -188,7 +226,7 @@ export default function Portfolio() {
           <div className="player-grid">
             <div className="box player-portrait">
               <div className="portrait-frame">
-                <img className="portrait-img" src="/portrait.jpg" alt="Pixel-art portrait of Nelly" width={433} height={412} />
+                <img className="portrait-img" src="/portrait.jpg" alt={tr("Pixel-art portrait of Nelly")} width={433} height={412} />
                 <img className="portrait-photo" src="/photo.jpg" alt={tr("Photo of Nelly Almaktoum")} width={640} height={640} loading="lazy" />
               </div>
               <p className="player-handle">@{profile.handle}</p>
@@ -224,7 +262,7 @@ export default function Portfolio() {
               })()}
               <p className="player-tag">{tr(profile.tagline)}</p>
               <div className="cta-row">
-                <a className="btn btn-solid pro-only" href={ar ? "/cv/ar" : "/cv"}>
+                <a className="btn btn-solid pro-only" href={cvPage[ar ? "ar" : "en"]}>
                   {tr("View CV")}
                 </a>
                 <a className="btn arcade-only" href="#bonus">
@@ -266,7 +304,7 @@ export default function Portfolio() {
                   </figure>
                 ) : (
                   <figure className="story-media story-photo">
-                    <img src="/projects/aykah-bin.webp" alt={tr("The Aykah smart bin: a metal body with a front opening, side vents and the blue leaf logo")} width={1280} height={720} loading="lazy" />
+                    <img src="/projects/aykah-bin.webp" alt={tr("The Aykah smart bin: a metal body with a screen opening on the front, round side lights and a blue leaf logo")} width={1280} height={720} loading="lazy" />
                     <figcaption>
                       <span>{tr("Four systems, one design")}</span>
                       <dl>
@@ -386,11 +424,12 @@ export default function Portfolio() {
               return (
                 <div key={l.name} className={`inv-slot${got ? " got" : ""}`} title={got ? l.name : tr("Locked")}>
                   <span className="gem" style={{ ["--gem" as string]: l.color }} />
-                  <span className="inv-name">{got ? l.name : "???"}</span>
+                  <span className="inv-name" dir="ltr">{got ? l.name : "???"}</span>
                 </div>
               );
             })}
           </div>
+          <CheatBox />
           {allUnlocked && <p className="all-unlocked"><PixelIcon name="star" /> {tr("ALL LANGUAGES UNLOCKED")} <PixelIcon name="star" /></p>}
         </section>
 
@@ -403,7 +442,7 @@ export default function Portfolio() {
                 <a className="quest-media" href={q.url} target="_blank" rel="noreferrer" aria-label={`${q.title} on GitHub`}>
                   <img
                     src={q.image}
-                    alt={q.imageAlt}
+                    alt={tr(q.imageAlt)}
                     width={q.imageSize[0]}
                     height={q.imageSize[1]}
                     loading="lazy"
@@ -631,6 +670,9 @@ export default function Portfolio() {
         <p className="thanks arcade-only">{tr("THANKS FOR PLAYING!")}</p>
         <p className="thanks thanks-pro pro-only">{tr("Thanks for stopping by.")}</p>
         <EasterEgg />
+        <p className="footer-about">
+          {tr("Nelly Almaktoum is the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}
+        </p>
         <p>{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS")}</p>
       </footer>
     </LangContext.Provider>
@@ -642,7 +684,7 @@ function StageTag({ code, label, pro }: { code: string; label: string; pro: stri
   return (
     <h2 className="stage-tag">
       <span className="stage-code arcade-only">
-        {t("STAGE")} {code}
+        {t("STAGE")} <bdi dir="ltr">{code}</bdi>
       </span>
       <span className="stage-label">
         <Dual a={label} p={pro} />

@@ -31,7 +31,7 @@ export const cv = {
   ] as { label: string; url?: string }[],
 
   profile:
-    "Computer Science student at King Abdulaziz University on the Waed Distinctive Excellence track, preparing for Ph.D. study and an academic research career in machine learning and AI. My work applies reproducible, interpretable ML to environmental and infrastructure problems: modeling urban heat in Wahaj, sensor-based leak detection in Maeen, and IoT prototyping in the patented Aykah smart bin (Patent No. SA49506833). I was the youngest of seven UNCCD Young Researchers Award winners at COP16, selected from 209 researchers across 36 countries.",
+    "Computer Science student at King Abdulaziz University on the Waed Distinctive Excellence track, preparing for Ph.D. study and an academic research career in machine learning and AI. My work applies reproducible, interpretable ML to environmental and infrastructure problems: modeling urban heat in Wahaj, sensor-based leak detection in Maeen, and IoT prototyping in the patented Aykah smart bin (Patent No. SA49506833). I hold the title of youngest UN-certified Saudi researcher, from UN Open Source Week 2025 in New York, and was the youngest of seven UNCCD Young Researchers Award winners at COP16, selected from 209 researchers across 36 countries.",
 
   researchInterests: [
     { lead: "Research interests", text: "Neural networks and deep learning; representation learning; trustworthy and explainable AI; model evaluation and generalization; high-performance computing (HPC); AI for environmental sustainability and resilient infrastructure." },
@@ -44,7 +44,7 @@ export const cv = {
       date: "2025 – Expected 2030",
       bullets: [
         "Waed Distinctive Excellence track for gifted students (Waed Scholar).",
-        "Academic Excellence Award 2025–2026 for a GPA of 4.5 or higher across two consecutive semesters.",
+        "Certificate of Excellence 2025–2026 for a GPA of 4.5 or higher across two consecutive semesters.",
       ],
     },
     {
@@ -142,7 +142,7 @@ export const cv = {
     { lead: "Bronze Medal, International Invention, Innovation & Entrepreneurship Idea Competition 2026 (i3EC’26)", text: "representing King Abdulaziz University with Aykah; recognized by the Malaysia Innovation, Invention & Creativity Association (MIICA)", date: "Nov 2026" },
     { lead: "Poster Finalist, Saudi HPC/AI Conference 2026", text: "KAUST, student poster session: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "Nov 2026" },
     { lead: "Certificate of Appreciation", text: "KAU, for distinguished participation in local and international competitions", date: "Sep 2026" },
-    { lead: "Academic Excellence Award 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
+    { lead: "Certificate of Excellence 2025–2026", text: "King Abdulaziz University", date: "Jun 2026" },
     { lead: "Youngest UN-Certified Saudi Researcher", text: "title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters (New York)", date: "Jun 2025" },
     { lead: "National Mathematics Olympiad", text: "final stage, representing the Western Region; National Science and Mathematics Olympiad (NSMO), Mawhiba", date: "Feb 2022" },
     { lead: "Hackathon winner", text: "multiple local hackathons" },
@@ -214,7 +214,7 @@ export const cvAr: typeof cv = {
   ],
 
   profile:
-    "طالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في تعلّم الآلة والذكاء الاصطناعي. أطبّق نماذج قابلة للتكرار والتفسير على تحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، والنموذج الأولي لحاوية آيكة الذكية الحاصلة على براءة اختراع رقم SA49506833. كنتُ الأصغر بين الفائزين السبعة بجائزة الباحثين الشباب من UNCCD في COP16، من بين 209 باحثين من 36 دولة.",
+    "طالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في تعلّم الآلة والذكاء الاصطناعي. أطبّق نماذج قابلة للتكرار والتفسير على تحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهّاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، والنموذج الأولي لحاوية آيكة الذكية الحاصلة على براءة اختراع رقم SA49506833. أحمل لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة، وقد نلتُه خلال أسبوع الأمم المتحدة للمصادر المفتوحة 2025 في نيويورك، وكنتُ الأصغر بين الفائزين السبعة بجائزة الباحثين الشباب من UNCCD في COP16، من بين 209 باحثين من 36 دولة.",
 
   researchInterests: [
     { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ الحوسبة عالية الأداء (HPC)؛ توظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية." },
@@ -227,7 +227,7 @@ export const cvAr: typeof cv = {
       date: "2025 – 2030 (متوقع)",
       bullets: [
         "مسار واعد للتميز النوعي للطلبة الموهوبين (منحة واعد).",
-        "شهادة التفوق الأكاديمي ل2025-2026 لتحقيق معدل 4.5 فأعلى في فصلين دراسيين متتاليين.",
+        "شهادة التفوق الأكاديمي 2025–2026 لتحقيق معدل 4.5 فأعلى في فصلين دراسيين متتاليين.",
       ],
     },
     {
@@ -235,7 +235,7 @@ export const cvAr: typeof cv = {
       role: "شهادة الثانوية الأمريكية",
       date: "2022 – 2025",
       bullets: [
-        "خريجة موهبة: برامج إثرائية متقدمة في العلوم والتقنية عبر مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع (2022 – 2025).",
+        "خريجة موهبة: برامج إثرائية متقدمة في العلوم والتقنية عبر مؤسسة الملك عبدالعزيز ورجاله للموهبة والإبداع (2022\u00a0–\u2060\u00a02025).",
       ],
     },
   ],
@@ -254,7 +254,7 @@ export const cvAr: typeof cv = {
       ],
     },
     {
-      title: "إطار وهاج: الموازنة بين التشجير الحضري والطاقة",
+      title: "إطار وهّاج: الموازنة بين التشجير الحضري والطاقة",
       role: "باحثة ومطوّرة",
       date: "يونيو – أكتوبر 2026",
       link: { label: "DOI 10.5281/zenodo.23168529", url: "https://doi.org/10.5281/zenodo.23168529" },
@@ -282,7 +282,7 @@ export const cvAr: typeof cv = {
     { lead: "ورقة بحثية", text: "المؤتمر الثاني للاستدامة وجودة الحياة، جامعة الملك عبدالعزيز.", date: "2026" },
     {
       lead: "إصدار برمجي",
-      text: "إطار وهاج، Zenodo، DOI 10.5281/zenodo.23168529.",
+      text: "إطار وهّاج، Zenodo، DOI 10.5281/zenodo.23168529.",
       date: "2026",
       url: "https://doi.org/10.5281/zenodo.23168529",
     },
@@ -323,9 +323,9 @@ export const cvAr: typeof cv = {
     { lead: "الميدالية الذهبية لأفضل اختراع دولي، SIIF 2026", text: "المجلس الوطني للبحوث في تايلند، عن وهّاج", date: "ديسمبر 2026" },
     { lead: "الميدالية الخاصة للاختراع الثوري، SIIF 2026", text: "تايوان، عن وهّاج", date: "ديسمبر 2026" },
     { lead: "الميدالية البرونزية، i3EC’26 (ماليزيا)", text: "ممثلةً جامعة الملك عبدالعزيز بآيكة، مع تكريم من MIICA", date: "نوفمبر 2026" },
-    { lead: "متأهلة للنهائيات في جلسة الملصقات، مؤتمر الحوسبة عالية الأداء والذكاء الاصطناعي السعودي 2026", text: "كاوست: “When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah”", date: "نوفمبر 2026" },
+    { lead: "متأهلة للنهائيات في جلسة الملصقات، مؤتمر الحوسبة عالية الأداء والذكاء الاصطناعي السعودي 2026", text: "كاوست: «When an Accurate Urban Heat Model Cannot Forecast Greening Effects in Jeddah»", date: "نوفمبر 2026" },
     { lead: "شهادة شكر وتقدير", text: "جامعة الملك عبدالعزيز، للمشاركة المتميزة في المسابقات المحلية والدولية", date: "سبتمبر 2026" },
-    { lead: "شهادة التفوق الأكاديمي ل2025-2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
+    { lead: "شهادة التفوق الأكاديمي 2025–2026", text: "جامعة الملك عبدالعزيز", date: "يونيو 2026" },
     { lead: "أصغر باحثة سعودية معتمدة من الأمم المتحدة", text: "لقب التميّز في البحث العلمي في قطاع التقنية، أسبوع الأمم المتحدة للمصادر المفتوحة، مقر الأمم المتحدة (نيويورك)", date: "يونيو 2025" },
     { lead: "أولمبياد الرياضيات الوطني", text: "المرحلة النهائية، ممثلةً للمنطقة الغربية؛ الأولمبياد الوطني للعلوم والرياضيات (NSMO) مع موهبة", date: "فبراير 2022" },
     { lead: "الفوز في هاكاثونات", text: "عدة هاكاثونات محلية" },
@@ -337,8 +337,8 @@ export const cvAr: typeof cv = {
     { lead: "مختصة التنسيق والتصميم", text: "لجنة التخطيط ليوم الهندسة 2027", date: "أغسطس 2026 – الآن" },
     { lead: "Webmaster", text: "مجتمع البحث العلمي، فرع IEEE الطلابي بجامعة الملك عبدالعزيز - طالبات (دورة 2027)", date: "نوفمبر 2026 – الآن" },
     { lead: "عضو في القسم التقني", text: "IEEE (دورة 2027)", date: "أكتوبر 2026 – الآن" },
-    { lead: "نائب قائد القسم التقني", text: "نادي البرمجة (دورة 2027)", date: "أكتوبر 2026 – الآن" },
-    { lead: "نائب قائد القسم التقني", text: "نادي سفراء مايكروسوفت للطلاب (LSAC)، جامعة الملك عبدالعزيز", date: "أكتوبر 2026 – الآن" },
+    { lead: "نائبة قائد القسم التقني", text: "نادي البرمجة (دورة 2027)", date: "أكتوبر 2026 – الآن" },
+    { lead: "نائبة قائد القسم التقني", text: "نادي سفراء مايكروسوفت للطلاب (LSAC)، جامعة الملك عبدالعزيز", date: "أكتوبر 2026 – الآن" },
     { lead: "عضو في فريق تجربة المجتمع", text: "مجموعات مطوري Google، جامعة الملك عبدالعزيز", date: "أكتوبر 2026 – الآن" },
     { lead: "منظِّمة ومنسّقة فعاليات", text: "أولمبياد اللغة الإنجليزية (ELO)، جامعة الملك عبدالعزيز", date: "أكتوبر 2026" },
     { lead: "منسّقة", text: "اللقاء التعريفي والورشة السنوية لواعد 2027", date: "أغسطس – سبتمبر 2026" },
@@ -358,7 +358,7 @@ export const cvAr: typeof cv = {
     { lead: "تحدي الاستدامة العالمي 2026–27 (كلية دور للاستدامة بجامعة ستانفورد وجامعات شريكة)", text: "تم التقديم (الفريق 1330)", date: "أكتوبر 2026" },
     { lead: "تخصص الذكاء الاصطناعي في أكاديمية كاوست 2026/27", text: "تم التقديم، قيد المراجعة", date: "أكتوبر 2026" },
     { lead: "المؤتمر الدولي الثاني الإلكتروني للبيئات (IOCE 2027)، MDPI", text: "تم تقديم الملخص (Sciforum-215772)", date: "أكتوبر 2026" },
-    { lead: "مسابقة WAW العالمية للاستدامة 2026", text: "تم إرسال ورقة وهج البحثية", date: "أكتوبر 2026" },
+    { lead: "مسابقة WAW العالمية للاستدامة 2026", text: "تم إرسال ورقة وهّاج البحثية", date: "أكتوبر 2026" },
     { lead: "جائزة ويلكس لابتكار المناخ 2027، مركز ويلكس لعلوم وسياسات المناخ بجامعة يوتا", text: "تم التقديم", date: "أكتوبر 2026" },
     { lead: "المعرض الدولي الكبير للاختراع والابتكار والتصميم (IGIIDeation 2027)، الجامعة الإسلامية العالمية بماليزيا", text: "تم تقديم الملخص والورقة", date: "أكتوبر 2026" },
   ],
