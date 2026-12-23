@@ -96,7 +96,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
   }, []);
 
   useEffect(() => {
-    // a link straight to a section: the page gets shorter once its fonts are in, so go there again
+    // a link straight to a section: the page gets shorter while its fonts come in, so go there again
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
     let moved = false;
@@ -108,8 +108,12 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
     moves.forEach((m) => window.addEventListener(m, stop, { passive: true }));
     window.addEventListener("load", go);
     document.fonts.ready.then(go);
+    document.fonts.addEventListener("loadingdone", go);
+    const end = setTimeout(stop, 8000);
     return () => {
       stop();
+      clearTimeout(end);
+      document.fonts.removeEventListener("loadingdone", go);
       moves.forEach((m) => window.removeEventListener(m, stop));
       window.removeEventListener("load", go);
     };

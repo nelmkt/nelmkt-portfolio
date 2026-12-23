@@ -32,10 +32,12 @@ const TAPS: [string, number, string][] = [
 
 const isPro = () => document.documentElement.dataset.mode === "pro";
 
+const scenes = () => import("./eggFx");
+
 /** plays the full-screen scene of an egg. arcade only, pro stays calm */
 export function playFx(name: string) {
   if (isPro()) return;
-  import("./eggFx").then((m) => m.playEgg(name)).catch(() => {});
+  scenes().then((m) => m.playEgg(name)).catch(() => {});
 }
 
 export default function EasterEggs() {
@@ -98,10 +100,19 @@ export default function EasterEggs() {
       }
     };
 
+    // the first tap or key fetches the scenes, so none of them starts late
+    const warm = () => {
+      if (!isPro()) scenes().catch(() => {});
+    };
+
+    window.addEventListener("pointerdown", warm, { once: true });
+    window.addEventListener("keydown", warm, { once: true });
     window.addEventListener("keydown", onKey);
     window.addEventListener("nelmkt-cheat", onCheat);
     document.addEventListener("click", onClick);
     return () => {
+      window.removeEventListener("pointerdown", warm);
+      window.removeEventListener("keydown", warm);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("nelmkt-cheat", onCheat);
       document.removeEventListener("click", onClick);
