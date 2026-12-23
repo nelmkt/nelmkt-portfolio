@@ -30,7 +30,7 @@ html:root:root:root .cp {
   font-family: var(--font-pixel), monospace;
   font-size: 12px;
   letter-spacing: 3px;
-  color: #8f6b80;
+  color: #946f85;
 }
 .cp-name {
   margin: 8px 0 0;
@@ -74,7 +74,7 @@ html:root:root:root .cp {
   font-family: var(--font-pixel), monospace;
   font-size: 15px;
   letter-spacing: 1.5px;
-  color: #fff;
+  color: #1a0612;
   background: #f2669f;
   text-decoration: none;
   box-shadow: 0 4px 0 #9c2c5c;
@@ -155,7 +155,7 @@ html:root:root:root .cp {
   letter-spacing: 2px;
 }
 .cp-foot a {
-  color: #8f6b80;
+  color: #946f85;
   text-decoration: none;
 }
 .cp-foot a:hover {
@@ -191,4 +191,28 @@ html:root:root:root .cp {
   box-shadow: 0 1px 0 #3d0a25;
 }
 
+/* phones: both buttons in one size, more room to tap the address below */
+@media (max-width: 600px) {
+  .cp-save,
+  .cp-share {
+    gap: 8px;
+    font-size: 14px;
+    letter-spacing: 1.2px;
+  }
+  .cp-foot a {
+    display: inline-block;
+    padding: 10px 14px;
+  }
+  .cp-foot {
+    margin-top: 12px;
+  }
+}
 
+/* very narrow phones */
+@media (max-width: 345px) {
+  .cp-save,
+  .cp-share {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+  }
+}

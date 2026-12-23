@@ -16,7 +16,7 @@ const EGGS: Record<string, { words: string[]; say: [string, string] }> = {
   yeezy: { words: ["yeezy"], say: ["In 2030, Nelly has decided", "TO RUN FOR PRESIDENT… OF THE LAB"] },
   yugioh: { words: ["yugioh", "يوغي"], say: ["You activated my trap card!", "IT'S TIME TO D-D-D-DEPLOY!"] },
   bloodborne: { words: ["bloodborne"], say: ["A hunter must hunt… for bugs.", "FEAR THE OLD CODE"] },
-  hollowknight: { words: ["hollowknight", "silksong"], say: ["You rested at a bench.", "GEO SAVED: 18 AWARDS & HONOURS"] },
+  hollowknight: { words: ["hollowknight", "silksong"], say: ["You rested at a bench.", "GEO SAVED: 18 AWARDS & HONORS"] },
   persona: { words: ["persona", "بيرسونا"], say: ["I am thou, thou art I…", "NEW CONFIDANT: RESEARCH (RANK MAX)"] },
   danganronpa: { words: ["danganronpa"], say: ["Wrong results are worthless?", "NO, THAT'S WRONG!"] },
   pokemon: { words: ["pokemon", "بوكيمون"], say: ["A wild RESEARCHER appeared!", "NELLY USED MACHINE LEARNING. IT'S SUPER EFFECTIVE!"] },
@@ -29,6 +29,10 @@ const TAPS: [string, number, string][] = [
   [".player-portrait", 7, "pokemon"],
   [".hud-hearts", 3, "determination"],
 ];
+
+// safari on iphones only sends a click for elements with a click handler of their own,
+// so the tap targets get an empty one and the listener on the page does the counting
+export const tappable = () => {};
 
 const isPro = () => document.documentElement.dataset.mode === "pro";
 

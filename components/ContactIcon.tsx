@@ -60,21 +60,6 @@ const ICONS: Record<string, { bg: string; fg?: string; rows: string[] }> = {
       "...XX..X..",
     ],
   },
-  Medium: {
-    bg: "#000000",
-    rows: [
-      "..........",
-      "..........",
-      ".XXX..X...",
-      "XXXXX.X.X.",
-      "XXXXX.X.X.",
-      "XXXXX.X.X.",
-      "XXXXX.X.X.",
-      ".XXX..X...",
-      "..........",
-      "..........",
-    ],
-  },
   ORCID: {
     bg: "#A6CE39",
     rows: [

@@ -584,21 +584,6 @@ export const SCENES: Record<string, Scene> = {
     range(12).forEach((i) => box(c, "#0b0b12", i % 2 ? W * open : -W * open, i * bar, open < 1 ? W : 0, bar));
   }],
 
-  // the footer: falling ones and zeros
-  binary: [1.6, (c, W, H, t) => {
-    box(c, "rgba(26,6,18,.78)", 0, 0, W, H);
-    range(Math.ceil(W / 9)).forEach((i) => {
-      const head = (t * (0.7 + rnd(i) * 0.5) + rnd(i + 20) * 0.9 - 0.3) * H;
-      range(18).forEach((k) => {
-        const y = Math.floor(head / 8) * 8 - k * 8;
-        if (y < -8 || y > H) return;
-        c.globalAlpha = 1 - k / 18;
-        art(c, LETTERS[rnd(i * 31 + y) > 0.5 ? "1" : "0"], i * 9 + 2, y, 1, { X: k ? "#ff5fa2" : "#ffffff" });
-      });
-    });
-    c.globalAlpha = 1;
-  }],
-
   // every language collected: fireworks in their own colours
   gems: [2.6, (c, W, H, t) => {
     box(c, "rgba(20,5,26,.86)", 0, 0, W, H);

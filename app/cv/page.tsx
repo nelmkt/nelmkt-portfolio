@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import CvDocument from "../../components/CvDocument";
 import { share } from "../../components/share";
 
-const title = "CV - Nelly Almaktoum";
+const title = "Nelly Almaktoum | CV";
 const description =
-  "The CV of Nelly Almaktoum, the youngest UN-certified Saudi researcher: ML researcher and inventor at King Abdulaziz University, UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.";
+  "The CV of Nelly Almaktoum, AI/ML and green tech researcher and engineer at King Abdulaziz University and the youngest UN-certified Saudi researcher: UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.";
 
 export const metadata: Metadata = {
   title,

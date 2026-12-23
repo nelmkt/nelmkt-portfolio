@@ -47,7 +47,7 @@ export default function PageFx() {
       <div className="scroll-progress" aria-hidden="true">
         <i style={{ transform: `scaleX(${progress})` }} />
       </div>
-      <a href="#player" className={`to-top${showTop ? " show" : ""}`} aria-label="Back to top">
+      <a href="#player" className={`to-top${showTop ? " show" : ""}`} aria-label={t("Back to top")}>
         <svg width="12" height="10" viewBox="0 0 6 5" shapeRendering="crispEdges" aria-hidden="true">
           <path d="M2 0h2v1h1v1h1v1H4v2H2V3H0V2h1V1h1z" fill="currentColor" />
         </svg>

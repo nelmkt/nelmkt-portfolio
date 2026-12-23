@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import EasterEggs, { playFx } from "./EasterEggs";
+import EasterEggs, { playFx, tappable } from "./EasterEggs";
 import BrandIcon from "./BrandIcon";
 import CheatBox from "./CheatBox";
 import ContactIcon from "./ContactIcon";
@@ -16,7 +16,7 @@ import StartScreen from "./StartScreen";
 import { type Lang, LangContext, LANG_KEY, TITLE_AR, TITLE_EN, applyLang, translate, useT } from "./lang";
 import { setMode, toggleTheme } from "./mode";
 import { cvPage, cvPdfs } from "./cv";
-import { academy, article, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
+import { abroad, academy, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
 
 const STORE_KEY = "nelmkt-collected";
 
@@ -36,8 +36,8 @@ const stories = [
   {
     id: "wahaj",
     title: "Does greenery really cool a desert city?",
-    text: "Wahaj, my satellite study of Jeddah, says yes. The ground cooled by about 1.18 °C for every 30-metre patch that turned green outside the built-up area. It also caught an accurate AI model getting that cooling wrong by up to 7.2 °C.",
-    awards: ["Gold Medal for Best International Invention, Seoul 2026", "Special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention", "Poster finalist, Saudi HPC/AI Conference 2026, KAUST"],
+    text: "Wahaj, my satellite study of Jeddah, says yes. The ground cooled by about 1.18 °C for every 30-meter patch that turned green outside the built-up area. It also caught an accurate AI model getting that cooling wrong by up to 7.2 °C.",
+    awards: ["Gold medal for best international invention, Seoul 2026", "Special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention", "Poster finalist, Saudi HPC/AI Conference 2026, KAUST"],
     links: [
       { label: "Read the research", url: "https://doi.org/10.5281/zenodo.23168529" },
       { label: "See the awards", url: "https://x.com/nelmkt/status/2130191466756493548" },
@@ -47,8 +47,8 @@ const stories = [
   {
     id: "aykah",
     title: "What if the bin did the explaining?",
-    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do. It runs on solar power, senses how full it is and filters odours. I built the first one in high school with about 504 SAR of electronics.",
-    awards: ["Patent No. SA49506833", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
+    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do. It runs on solar power, senses how full it is and filters odors. I built the first one in high school with about 504 SAR of electronics.",
+    awards: ["Patent No. SA495068330", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
       { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
       { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
@@ -61,7 +61,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
   const [collected, setCollected] = useState<string[]>([]);
   const [active, setActive] = useState("player");
   const [lang, setLang] = useState<Lang>(home);
-  const tr = (s: string) => translate(lang, s).replace(/ (?=°)/g, "\u00a0").replace(/( an?) /g, "$1\u00a0");
+  const tr = (s: string) => translate(lang, s).replace(/ (?=°)/g, "\u00a0").replace(/ (?=[\d.]+\u00a0°)/g, "\u00a0").replace(/(\d-)(?=meter)/g, "$1\u2060").replace(/( an?) /g, "$1\u00a0").replace(/(SIIF|i3EC|COP16) (?=20\d\d)/g, "$1\u00a0").replace(/(\d{4}) – (\d{4})/g, "$1\u00a0–\u00a0$2").replace(/(\d) (m|km)\b/g, "$1\u00a0$2").replace(/هونغ كونغ/g, "هونغ\u00a0كونغ");
   const ar = lang === "ar";
 
   // on phones, quest highlights start folded so one card never fills the screen
@@ -96,27 +96,31 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
   }, []);
 
   useEffect(() => {
-    // a link straight to a section: the page gets shorter while its fonts come in, so go there again
+    // a link straight to a section: the page changes height while its fonts come in, the phone layout folds
+    // and a view gets chosen on the enter page, so stay with the section until the visitor moves
     const target = document.getElementById(location.hash.slice(1));
     if (!target) return;
-    let moved = false;
-    const stop = () => (moved = true);
-    const go = () => {
-      if (!moved) target.scrollIntoView({ behavior: "instant" });
-    };
-    const moves = ["wheel", "touchstart", "pointerdown", "keydown"];
-    moves.forEach((m) => window.addEventListener(m, stop, { passive: true }));
+    const go = () => target.scrollIntoView({ behavior: "instant" });
+    const size = new ResizeObserver(go);
+    size.observe(document.body);
     window.addEventListener("load", go);
-    document.fonts.ready.then(go);
-    document.fonts.addEventListener("loadingdone", go);
-    const end = setTimeout(stop, 8000);
-    return () => {
-      stop();
+    const entering = () => !!document.querySelector(".start-screen")?.getClientRects().length;
+    const moves = ["wheel", "touchstart", "pointerdown", "keydown"];
+    let end: ReturnType<typeof setTimeout>;
+    const moved = () => (entering() ? wait() : stop());
+    const wait = () => {
       clearTimeout(end);
-      document.fonts.removeEventListener("loadingdone", go);
-      moves.forEach((m) => window.removeEventListener(m, stop));
-      window.removeEventListener("load", go);
+      end = setTimeout(moved, 8000);
     };
+    const stop = () => {
+      clearTimeout(end);
+      size.disconnect();
+      window.removeEventListener("load", go);
+      moves.forEach((m) => window.removeEventListener(m, moved));
+    };
+    moves.forEach((m) => window.addEventListener(m, moved, { passive: true }));
+    wait();
+    return stop;
   }, []);
 
   useEffect(() => {
@@ -174,6 +178,16 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
     };
   }, []);
 
+  // the menu scrolls sideways on phones, so it follows the page and keeps the current section in view
+  useEffect(() => {
+    const nav = document.querySelector(".hud-nav");
+    const on = nav?.querySelector("a.on");
+    if (!nav || !on || nav.scrollWidth <= nav.clientWidth) return;
+    const [n, b] = [nav.getBoundingClientRect(), on.getBoundingClientRect()];
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    nav.scrollBy({ left: b.left + b.width / 2 - n.left - n.width / 2, behavior: calm ? "auto" : "smooth" });
+  }, [active, lang]);
+
   const allUnlocked = collected.length === languages.length;
   useEffect(() => {
     if (allUnlocked && justCollected.current) playFx("gems");
@@ -187,17 +201,17 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
       <PageFx />
 
       <header className="hud">
-        <a className="hud-logo" href="#player" aria-label="Back to top">
+        <a className="hud-logo" href="#player" aria-label={tr("Back to top")}>
           <span className="hud-p1">P1</span> <Dual a="NELMKT" p="Nelly Almaktoum" />
         </a>
-        <nav className="hud-nav" aria-label="Stages">
+        <nav className="hud-nav" aria-label={tr("Sections")}>
           {stages.map((s) => (
             <a key={s.id} href={`#${s.id}`} className={`${active === s.id ? "on" : ""}${s.pro ? "" : " arcade-only"}`}>
               <span className="code">{s.code}</span> <Dual a={s.label} p={s.pro} />
             </a>
           ))}
         </nav>
-        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label="Switch light or dark theme">
+        <button type="button" className="theme-toggle" onClick={toggleTheme} aria-label={tr("Switch light or dark theme")}>
           <svg className="theme-moon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
           </svg>
@@ -209,7 +223,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <button type="button" className="lang-toggle" onClick={switchLang} lang={ar ? "en" : "ar"} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>
           {ar ? "EN" : "ع"}
         </button>
-        <div className="mode-switch" role="group" aria-label="Choose view">
+        <div className="mode-switch" role="group" aria-label={tr("Choose view")}>
           <button type="button" className="ms-arcade" onClick={() => setMode("arcade")}>
             {tr("ARCADE")}
           </button>
@@ -217,7 +231,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             {tr("PRO")}
           </button>
         </div>
-        <div className="hud-hearts" aria-hidden="true">
+        <div className="hud-hearts" aria-hidden="true" onClick={tappable}>
           <PixelHeart />
           <PixelHeart />
           <PixelHeart />
@@ -228,13 +242,13 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <section id="player" className="stage">
           <StageTag code="1-1" label="PLAYER SELECT" pro="About" />
           <div className="player-grid">
-            <div className="box player-portrait">
+            <div className="box player-portrait" onClick={tappable}>
               <div className="portrait-frame">
                 <img className="portrait-img" src="/portrait.jpg" alt={tr("Pixel-art portrait of Nelly")} width={433} height={412} />
                 <img className="portrait-photo" src="/photo.jpg" alt={tr("Photo of Nelly Almaktoum")} width={640} height={640} loading="lazy" />
               </div>
               <p className="player-handle">@{profile.handle}</p>
-              <p className="player-role">{tr("ML Researcher & Inventor")}</p>
+              <p className="player-role">{tr("AI/ML & Green Tech Researcher & Engineer")}</p>
               <div className="xp arcade-only">
                 <span>LV</span>
                 <div className="xp-bar">
@@ -326,7 +340,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                         </div>
                         <div>
                           <dt>{tr("Air filter")}</dt>
-                          <dd>{tr("cuts the odours")}</dd>
+                          <dd>{tr("cuts the odors")}</dd>
                         </div>
                       </dl>
                     </figcaption>
@@ -352,31 +366,29 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             ))}
             <article className="box story story-post">
               <figure className="story-media">
-                <a href={article.url} target="_blank" rel="noopener">
-                  <img src={article.photo} alt={tr(article.photoAlt)} width={article.photoSize[0]} height={article.photoSize[1]} loading="lazy" decoding="async" />
+                <a href={ar ? "/photos/ar/" : "/photos/"}>
+                  <img src={abroad.photo} alt={tr(abroad.photoAlt)} width={abroad.photoSize[0]} height={abroad.photoSize[1]} loading="lazy" decoding="async" />
                 </a>
-                <figcaption>{tr(article.caption)}</figcaption>
+                <figcaption>{tr(abroad.caption)}</figcaption>
               </figure>
               <div>
-                <p className="story-kicker">{tr("My latest article, December 2026")}</p>
-                <h3>
-                  <a href={article.url} target="_blank" rel="noopener">
-                    {tr(article.title)}
-                  </a>
-                </h3>
-                <p className="story-text">{tr(article.text)}</p>
+                <p className="story-kicker"><Dual a="WORLD MAP" p="My work abroad" /></p>
+                <h3>{tr(abroad.title)}</h3>
+                <dl className="places">
+                  {abroad.places.map((x) => (
+                    <div key={x.place}>
+                      <dt>{tr(x.place)}</dt>
+                      <dd>{tr(x.what)}</dd>
+                    </div>
+                  ))}
+                </dl>
                 <p className="story-links">
-                  <a href={article.url} target="_blank" rel="noopener">
-                    {tr("Read the article")}
-                  </a>
-                  <a href="https://medium.com/@scifinel" target="_blank" rel="me noopener">
-                    {tr("All my articles")}
-                  </a>
+                  <a href={ar ? "/photos/ar/" : "/photos/"}>{tr("See the photos")}</a>
                 </p>
               </div>
             </article>
             <a className="stories-all" href="#trophies">
-              {tr("View all 18 awards and honours").replace("18", String(trophies.length))}
+              {tr("View all 18 awards and honors").replace("18", String(trophies.length))}
             </a>
           </section>
           <dl className="box stats">
@@ -385,7 +397,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 <dt>
                   <Dual a={s.label} p={s.pro} />
                 </dt>
-                <dd>{tr(s.value)}</dd>
+                <dd>{tr(s.value).replace(/ - /g, "\u00a0- ")}</dd>
               </div>
             ))}
           </dl>
@@ -422,7 +434,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
           <div className="box game-box">
             <RunnerGame collected={collected} onCollect={onCollect} />
           </div>
-          <div className="inventory" aria-label="Collected languages">
+          <div className="inventory" aria-label={tr("Collected languages")}>
             {languages.map((l) => {
               const got = collected.includes(l.name);
               return (
@@ -443,7 +455,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
           <div className="quests">
             {quests.map((q, i) => (
               <article key={q.id} className="box quest ramp" style={ramp(i, quests.length)}>
-                <a className="quest-media" href={q.url} target="_blank" rel="noreferrer" aria-label={`${q.title} on GitHub`}>
+                <a className="quest-media" href={q.url} target="_blank" rel="noreferrer" aria-label={tr(`${q.title} on GitHub`)}>
                   <img
                     src={q.image}
                     alt={tr(q.imageAlt)}
@@ -487,7 +499,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                   <ul className="loot">
                     {q.loot.map((l) => (
                       <li key={l.label}>
-                        <a href={l.url} target="_blank" rel="noreferrer">
+                        <a href={l.url} {...(l.url?.startsWith("mailto:") ? {} : { target: "_blank", rel: "noreferrer" })}>
                           <PixelIcon name="gem" size={10} /> {tr(l.label)}
                         </a>
                       </li>
@@ -513,12 +525,12 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
           <StageTag code="1-4" label="TROPHY ROOM" pro="Recognition" />
           {([
             ["award", "AWARDS & MEDALS", "Awards & medals"],
-            ["honour", "HONOURS", "Honours & recognition"],
+            ["honour", "HONORS", "Honors & recognition"],
           ] as const).map(([g, a, p]) => {
             const list = trophies.filter((t) => t.group === g);
             return (
               <div key={g} className="trophy-group">
-                <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count">{list.length}</span></h3>
+                <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count" onClick={tappable}>{list.length}</span></h3>
                 <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
                 <ol className="trophies">
                   {list.map((t, i) => (
@@ -527,7 +539,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                         <PixelIcon name={t.tier === "legendary" ? "star" : t.tier === "patent" ? "scroll" : "trophy"} size={26} />
                       </span>
                       <div className="trophy-body">
-                        <h3>{tr(t.title).replace(/ - (?=\S+$)/, "\u00a0-\u00a0").replace("Hong Kong", "Hong\u00a0Kong")}</h3>
+                        <h3>{tr(t.title).replace(/ (?=\d{4}$)/, "\u00a0").replace(/ - (?=\S+(?:\u00a0\d{4})?$)/, "\u00a0-\u00a0").replace(/ - /g, "\u00a0- ").replace("Hong Kong", "Hong\u00a0Kong")}</h3>
                         {t.medal && (
                           <p className="trophy-medal">
                             <PixelIcon name="star" size={10} /> {tr(t.medal)}
@@ -540,7 +552,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                         <span className="trophy-by">{tr(t.by)}</span>
                         {t.proof && (
                           <a className="trophy-proof" href={t.proof} target="_blank" rel="noopener noreferrer">
-                            {tr("View proof")} ↗
+                            {tr("View proof")} {ar ? "↖" : "↗"}
                           </a>
                         )}
                       </div>
@@ -572,7 +584,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             <h3>{tr("LANGUAGES & FRAMEWORKS")}</h3>
             <ul className="lang-list">
               {languages.map((l) => (
-                <li key={l.name} className={collected.includes(l.name) ? "got" : ""}>
+                <li key={l.name} className={l.name === "Python" ? "star" : undefined}>
                   <span className="gem" style={{ ["--gem" as string]: l.color }} />
                   <span className="lang-name"><bdi dir="ltr">{l.name}</bdi></span>
                   <span className="lang-meter" aria-label={tr(l.tier === "MAIN" ? "Main language" : "Working knowledge")}>
@@ -625,7 +637,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             </a>
             <div className="cv-card-body">
               <h3>
-                <Dual a="MY FULL CV" p="Full CV" />
+                <Dual a="MY FULL CV" p="My full CV" />
               </h3>
               <p>{tr("Education, research, patent, awards, leadership and activities, all in one place.")}</p>
               <div className="cv-actions">
@@ -644,7 +656,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
           <StageTag code="1-9" label="SAVE POINT" pro="Contact" />
           <div className="box save">
             <div>
-              <h3>{tr("OPEN TO RESEARCH COLLABORATION")}</h3>
+              <h3><Dual a="OPEN TO RESEARCH COLLABORATION" p="Open to research collaboration" /></h3>
               <p>{tr("The quickest way to reach me is LinkedIn or email. I work in Arabic and English.")}</p>
             </div>
           </div>
@@ -674,10 +686,13 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <p className="thanks arcade-only">{tr("THANKS FOR PLAYING!")}</p>
         <p className="thanks thanks-pro pro-only">{tr("Thanks for stopping by.")}</p>
         <EasterEgg />
-        <p className="footer-about">
-          {tr("Nelly Almaktoum is the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}
+        <p className="footer-links">
+          <a href={ar ? "/photos/ar/" : "/photos/"}>{tr("Photos")}</a>
         </p>
-        <p>{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS")}</p>
+        <p className="footer-copy">{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS").replace(/ - /g, "\u00a0- ")}</p>
+        <p className="footer-about">
+          {tr("Nelly Almaktoum is an AI/ML and green tech researcher and engineer and the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}
+        </p>
       </footer>
     </LangContext.Provider>
   );
@@ -685,13 +700,18 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
 function StageTag({ code, label, pro }: { code: string; label: string; pro: string }) {
   const t = useT();
+  const [head, tail] = t(label).split(" - ");
   return (
     <h2 className="stage-tag">
       <span className="stage-code arcade-only">
         {t("STAGE")} <bdi dir="ltr">{code}</bdi>
       </span>
       <span className="stage-label">
-        <Dual a={label} p={pro} />
+        <span className="arcade-only">
+          {head}
+          {tail && <span className="stage-tail"> - {tail}</span>}
+        </span>
+        <span className="pro-only">{t(pro)}</span>
       </span>
     </h2>
   );
@@ -699,10 +719,11 @@ function StageTag({ code, label, pro }: { code: string; label: string; pro: stri
 
 function Dual({ a, p }: { a: string; p: string }) {
   const t = useT();
+  const line = (s: string) => t(s).replace(/ - /g, "\u00a0- "); // a line never starts with the dash
   return (
     <>
-      <span className="arcade-only">{t(a)}</span>
-      <span className="pro-only">{t(p)}</span>
+      <span className="arcade-only">{line(a)}</span>
+      <span className="pro-only">{line(p)}</span>
     </>
   );
 }
