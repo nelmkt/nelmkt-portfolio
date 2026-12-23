@@ -114,11 +114,60 @@ const LETTERS: Record<string, string[]> = {
   T: ["XXXXX", "..X..", "..X..", "..X..", "..X.."],
   U: ["X...X", "X...X", "X...X", "X...X", ".XXX."],
   W: ["X...X", "X...X", "X.X.X", "XX.XX", "X...X"],
+  B: ["XXXX.", "X...X", "XXXX.", "X...X", "XXXX."],
+  C: [".XXXX", "X....", "X....", "X....", ".XXXX"],
+  D: ["XXXX.", "X...X", "X...X", "X...X", "XXXX."],
+  F: ["XXXXX", "X....", "XXXX.", "X....", "X...."],
+  I: ["XXXXX", "..X..", "..X..", "..X..", "XXXXX"],
+  K: ["X...X", "X..X.", "XXX..", "X..X.", "X...X"],
+  M: ["X...X", "XX.XX", "X.X.X", "X...X", "X...X"],
+  P: ["XXXX.", "X...X", "XXXX.", "X....", "X...."],
+  V: ["X...X", "X...X", "X...X", ".X.X.", "..X.."],
+  X: ["X...X", ".X.X.", "..X..", ".X.X.", "X...X"],
   "!": ["..X..", "..X..", "..X..", ".....", "..X.."],
+  "?": ["XXXX.", "....X", "..XX.", ".....", "..X.."],
   " ": [],
 };
 const word = (c: C, text: string, x: number, y: number, s: number, color: string) =>
   [...text].forEach((l, i) => art(c, LETTERS[l], x + (i * 6 - text.length * 3 + 0.5) * s, y, s, { X: color }));
+
+/** a line of pixel text as a picture, so it can be stretched, turned and thrown around */
+const print = (text: string, color: string) =>
+  bake(`${text} ${color}`, text.length * 6, 5, (k) => word(k, text, text.length * 3 - 0.5, 0, 1, color));
+
+// what gets posted at three in the morning in the lab, last one first
+const RANTS: [string, string][] = [
+  ["2030!!! 2030!!!", "2030!!! 2030!!!"],
+  ["THIS IS NOT", "A RANT!!!!!!"],
+  ["WRONG RESULTS", "OUT OF MY LAB"],
+  ["GPU IS ON FIRE", "THIS IS FINE!!"],
+  ["LAB COATS DROP", "AT MIDNIGHT!"],
+  ["COFFEE IS A", "HYPERPARAMETER"],
+  ["REVIEWER 2", "CALL ME!!!"],
+  ["MY R2 IS HIGHER", "THAN YOUR R2"],
+  ["WHO DELETED", "MY CHECKPOINT"],
+  ["DEPLOY FRIDAY", "FEAR NOTHING!"],
+  ["I AM MY OWN", "BASELINE"],
+  ["NEW DATASET", "NO FEATURES!!!"],
+  ["LET ME FINISH", "MY EPOCHS"],
+  ["NO SLEEP", "ONLY DATA"],
+  ["NEW MODEL", "TONIGHT!!!"],
+  ["XGBOOST IS THE", "BEST OF ALL TIME!"],
+  ["ALL CAPS IS", "AN ALGORITHM"],
+];
+const post = ([a, b]: [string, string]) =>
+  bake(a, 21 + Math.max(a.length, b.length) * 6, 21, (k) => {
+    box(k, "#1a0612", 0, 0, k.canvas.width, 21);
+    box(k, "#ffffff", 1, 1, k.canvas.width - 2, 19);
+    box(k, "#ff9a5c", 3, 3, 13, 14);
+    k.save();
+    k.beginPath();
+    k.rect(3, 3, 13, 14);
+    k.clip();
+    drawSprite(k, FRAMES[1], 2, 4, 1);
+    k.restore();
+    [a, b].forEach((l, i) => word(k, l, 19 + l.length * 3 - 0.5, 4 + i * 8, 1, i ? "#d4144f" : "#1a0612"));
+  });
 
 export const SCENES: Record<string, Scene> = {
   // undertale: the heart breaks, refuses, and comes back
@@ -311,33 +360,146 @@ export const SCENES: Record<string, Scene> = {
     }
   }],
 
-  // yeezy: the campaign trail, lab edition
+  // yeezy: a wall of capitals, a storm of posts, a stage that will not hold still, and then the campaign.
+  // every big jump lands on one beat, about five a second, so it stays wild without turning into a strobe light
   yeezy: [3, (c, W, H, t) => {
-    sky(c, W, H, "rgba(14,12,44,.93)", "rgba(60,22,84,.9)");
-    [[0.06, 1], [0.94, -1]].forEach(([x, d]) => {
-      const a = Math.sin(t * 1.7) * 0.3 * d;
-      poly(c, "rgba(255,255,255,.12)", [W * x - 4, H], [W * x + 4, H], [W * (0.5 + a) + 34, 0], [W * (0.5 + a) - 34, 0]);
+    const hit = Math.floor(t / 0.19 + 1e-6);
+    const jolt = (n: number, k: number) => Math.round((rnd((hit === 10 ? 9 : hit) * 7.3 + n) - 0.5) * k);
+    const small = W < 260;
+    const cover = "#f2935c";
+    const ink = "#1a0612";
+    if (hit < 5) {
+      // the cover: the same line over and over, stamped faster than anyone can read it
+      box(c, cover, 0, 0, W, H);
+      const s = small ? 2 : 3;
+      const rows = Math.ceil(H / (8 * s)) + 1;
+      range(Math.ceil(rows * seg(t, 0, 0.36))).forEach((i) => {
+        const line = print(i % 4 === 2 ? "WHICH MODEL? " : "THE LAB OF NELLY ", ink);
+        const w = line.width * s;
+        const slip = (rnd(i + hit * 13) * w) | 0;
+        c.imageSmoothingEnabled = false;
+        for (let x = -slip; x < W; x += w) c.drawImage(line, x, i * 8 * s, w, 5 * s);
+      });
+      [[0.24, 0.3, -0.14], [0.68, 0.62, 0.12], [0.36, 0.76, -0.07], [0.66, 0.24, 0.2]].forEach(([x, y, turn], i) => {
+        if (hit <= i) return;
+        const photo = bake(`photo ${i}`, 24, 28, (k) => {
+          box(k, "#fff6ea", 0, 0, 24, 28);
+          box(k, ["#7d2ae8", "#e01e2b", "#1d7f8c", "#ffd000"][i], 2, 2, 20, 20);
+          k.save();
+          k.beginPath();
+          k.rect(2, 2, 20, 20);
+          k.clip();
+          drawSprite(k, FRAMES[i % 3], 4, 4, 1);
+          k.restore();
+        });
+        at(c, W * x + jolt(i + 20, 9), H * y + jolt(i + 30, 9), turn + jolt(i + 40, 8) * 0.03, () => stamp(c, photo, (small ? 3 : 4) * (hit === i + 1 ? 1.12 : 1)));
+      });
+      return;
+    }
+    if (hit === 7) {
+      box(c, cover, 0, 0, W, H);
+      const s = Math.floor((W * 0.98) / 24);
+      range(Math.ceil(H / (s * 6.4)) + 1).forEach((i) => at(c, W / 2 + s / 2 + jolt(i, 12), (i + 0.35) * s * 6.4, 0, () => stamp(c, print(i % 3 === 1 ? "WHAT" : "WAIT", i % 3 === 1 ? "#fff6ea" : ink), s)));
+      return;
+    }
+    sky(c, W, H, "#0b0408", "#210a0e", "#7a2f12");
+    const calm = hit < 12 ? 1 : hit < 14 ? 0.6 : 0.4;
+    const punch = hit % 2 || hit === 10 ? 1 + 0.07 * calm : 1;
+    c.save();
+    c.translate(W / 2 + jolt(1, 10 * calm), H / 2 + jolt(2, 10 * calm));
+    c.scale(punch, punch);
+    c.translate(-W / 2, -H / 2);
+    // the floating stage
+    const p = Math.max(1, Math.round(Math.min(W, H) / 105));
+    const wide = Math.min(W * 0.74, H * 0.95);
+    const [mx, my] = [W / 2 + Math.sin(t * 5) * W * 0.06, H * (small ? 0.62 : 0.72)];
+    const tilt = Math.sin(t * 8.5) * 0.2;
+    poly(c, "rgba(255,150,70,.24)", [mx - wide * 0.42, my + 8], [mx + wide * 0.42, my + 8], [mx + wide * 0.85, H + 20], [mx - wide * 0.85, H + 20]);
+    // the posts come faster and faster
+    const n = small ? 15 : 17;
+    const card = (i: number) => post(RANTS[n - 1 - i]);
+    const spot = (i: number) => {
+      const edge = card(i).width / 2 + 9;
+      return [Math.min(W - edge, Math.max(edge, W * (0.07 + ((i * 0.7549 + 0.62) % 1) * 0.86))), H * (0.08 + ((i * 0.5698 + 0.1) % 1) * 0.76)];
+    };
+    if (hit < 11)
+      range(n).forEach((i) => {
+        if (t < 0.95 + 1.05 * (i / n) ** 0.62) return;
+        const [x, y] = spot(i);
+        at(c, x, y, (rnd(i + 40) - 0.5) * 0.5, () => stamp(c, card(i), 1));
+      });
+    [-0.46, 0.46].forEach((k) => box(c, "#8a5a48", mx + wide * k, -20, 1, my + tilt * wide * k + 20));
+    range(Math.ceil(wide / 3)).forEach((i) => {
+      const x = i * 3 - wide / 2;
+      box(c, "#ffb878", mx + x, my + tilt * x, 3, p);
+      box(c, "#2a1410", mx + x, my + tilt * x + p, 3, 3 * p);
+      if (i % 5 === 2) box(c, (i + hit) % 2 ? "#ffe9b8" : "#ff7a2e", mx + x, my + tilt * x + 4 * p, 4, 2);
     });
-    range(18).forEach((i) => {
-      const s = 1 + (i % 2);
-      const y = H * 1.1 - ((t * (0.32 + rnd(i + 2) * 0.24) + rnd(i) * 0.5) % 1.4) * H * 1.15;
-      art(c, BALLOON, rnd(i + 60) * W + Math.sin(t * 2 + i) * 5, y, s + (H > 300 ? 1 : 0), { X: ["#ff4f8f", "#7d5cff", "#ffd000", "#36c5f0"][i % 4], W: "#fff", s: "#d8cfe8" });
+    const nx = Math.sin(t * 7) * wide * 0.3;
+    const feet = my + tilt * nx - Math.abs(Math.sin(t * 13)) * 7 * p;
+    disc(c, "rgba(255,190,120,.2)", mx + nx, feet - 10 * p, 17 * p);
+    nelly(c, mx + nx, feet, p, Math.floor(t * 12) % 3);
+    box(c, "#c9c4d4", mx + nx + 4 * p, feet - 11 * p, 2 * p, 2 * p);
+    box(c, "#5b5568", mx + nx + 5 * p, feet - 9 * p, p, 4 * p);
+    // the crowd
+    const r = small ? 7 : 8;
+    [0, 1].forEach((row) =>
+      range(Math.ceil(W / (r * 1.9)) + 2).forEach((i) => {
+        const x = (i - 0.5 + row * 0.5) * r * 1.9;
+        const y = H - (1 - row) * r * 1.5 - Math.abs(Math.sin(t * (10 + rnd(i + row * 40) * 4) + i * 1.7)) * r * 1.3 + 4;
+        const color = row ? "#0d0509" : "#2e1016";
+        if (rnd(i * 3 + row) > 0.45) {
+          box(c, color, x - r, y - r * 2.1, 3, r * 2.4);
+          if (rnd(i * 5 + row) > 0.6) box(c, "#cfe9ff", x - r - 1, y - r * 2.1 - 6, 5, 7);
+          else box(c, color, x + r - 3, y - r * 2.1, 3, r * 2.4);
+        }
+        disc(c, color, x, y, r);
+        box(c, color, x - r, y + r * 0.6, r * 2, r * 3);
+      }),
+    );
+    // cameras in the dark
+    range(7).forEach((i) => {
+      const n = Math.floor(t * 14) * 3.1 + i;
+      const [x, y] = [rnd(n) * W, H * (0.72 + rnd(n * 1.7 + 9) * 0.26)];
+      box(c, "#fff", x - 5, y, 11, 1);
+      box(c, "#fff", x, y - 5, 1, 11);
+      box(c, "#fff", x - 1, y - 1, 3, 3);
     });
-    const drop = out(seg(t, 0.1, 0.6));
-    const s = Math.max(2, Math.min(5, Math.floor(W / 74)));
-    const [bw, bh, by] = [62 * s, 13 * s, H * 0.17 * drop - (1 - drop) * 60];
-    poly(c, "#c2185b", [W / 2 - bw / 2 - 5 * s, by + 3 * s], [W / 2 + bw / 2 + 5 * s, by + 3 * s], [W / 2 + bw / 2 + 2 * s, by + bh / 2 + 3 * s], [W / 2 + bw / 2 + 5 * s, by + bh + 3 * s], [W / 2 - bw / 2 - 5 * s, by + bh + 3 * s], [W / 2 - bw / 2 - 2 * s, by + bh / 2 + 3 * s]);
-    box(c, "#ff4f8f", W / 2 - bw / 2, by, bw, bh);
-    word(c, "NELLY 2030", W / 2, by + 4 * s, s, "#ffffff");
-    const p = Math.max(2, Math.round(Math.min(W, H) / 70));
-    const wave = Math.sin(t * 9) > 0 ? 1 : 0;
-    nelly(c, W / 2, H - 9 * p, p);
-    box(c, PALETTE.k, W / 2 + 6 * p, H - (22 + wave) * p, 3 * p, 8 * p);
-    box(c, PALETTE.B, W / 2 + 7 * p, H - (21 + wave) * p, p, 6 * p);
-    box(c, PALETTE.S, W / 2 + 7 * p, H - (22 + wave) * p, p, p);
-    box(c, "#5a3320", W / 2 - 13 * p, H - 13 * p, 26 * p, 3 * p);
-    box(c, "#7a4a2c", W / 2 - 11 * p, H - 10 * p, 22 * p, 10 * p);
-    art(c, FLASK, W / 2 - 3.5 * p, H - 9 * p, p, { X: "#ffe9c9", o: "#39c5bb" });
+    // and the point of all this: every post bursts into paper
+    if (hit > 10) {
+      const k = t - 2.09;
+      range(small ? 150 : 200).forEach((i) => {
+        const [x, y] = spot(i % n);
+        const a = rnd(i + 11) * TAU;
+        const v = (0.15 + rnd(i + 70) * 0.75) * W;
+        const s = 2 + (i % 3);
+        box(c, ["#ffffff", "#ffffff", "#ff7a2e", "#ffd000", "#b79bff"][i % 5], x + Math.cos(a) * v * out(Math.min(1, k * 1.4)) + Math.sin(t * 9 + i) * 3, y + Math.sin(a) * v * 0.6 * out(Math.min(1, k * 1.4)) + H * 0.5 * k * k, s, Math.sin(t * 20 + i) > 0 ? s : 1);
+      });
+      const lines = small ? ["NELLY", "2030"] : ["NELLY 2030"];
+      const s = Math.floor((W * 0.9) / (lines[0].length * 6));
+      const top = H * (small ? 0.27 : 0.2);
+      lines.forEach((l, i) => {
+        const y = top + (i - (lines.length - 1) / 2) * s * 6.6;
+        [["#7a1fd6", 14], ["#ff3d1f", 9]].forEach(([color, k], q) => at(c, W / 2 + s / 2 + jolt(i + q * 9 + 5, (k as number) * calm) + (q ? 1 : -1) * s * 0.5, y + jolt(i + q * 9 + 6, (k as number) * calm * 0.6) + s * 0.5, 0, () => stamp(c, print(l, color as string), s)));
+        at(c, W / 2 + s / 2, y, 0, () => stamp(c, print(l, "#ffffff"), s));
+      });
+      const tape = seg(t, 2.28, 2.36);
+      if (tape > 0) {
+        const strip = bake("tape", 130, 13, (k) => {
+          box(k, "#e01e2b", 0, 0, 130, 13);
+          word(k, "PRESIDENT OF THE LAB", 65, 4, 1, "#ffffff");
+        });
+        const q = small ? 1.4 : 2;
+        at(c, W / 2, top + lines.length * s * 3.3 + 10 * q, -0.05, () => stamp(c, strip, q * (1.4 - 0.4 * out(tape))));
+      }
+    }
+    c.restore();
+    // torn picture: a few strips slip sideways for one beat
+    if ([5, 8, 11].includes(hit))
+      range(6).forEach((i) => {
+        const [y, h] = [Math.floor(rnd(hit * 2.3 + i) * H), 4 + Math.floor(rnd(hit + i * 3) * 14)];
+        c.drawImage(c.canvas, 0, y, W, h, jolt(i + 60, 44), y, W, h);
+      });
   }],
 
   // yu-gi-oh: face down, face up
@@ -619,9 +781,16 @@ export function playEgg(name: string) {
   if (!c) return;
   document.body.append(canvas);
   const [seconds, draw] = scene;
-  const start = performance.now();
-  setTimeout(() => canvas.remove(), seconds * 1000 + 300); // in case the tab is in the background
+  setTimeout(() => canvas.remove(), seconds * 1000 + 1200); // in case the tab is in the background
+  let warm = 3; // a few unseen frames first, the very first scene of a visit stutters without them
+  let start = 0;
+  canvas.style.opacity = "0";
   const frame = (now: number) => {
+    if (warm-- > 0) {
+      draw(c, canvas.width, canvas.height, seconds * 0.2 * (warm + 1));
+      return requestAnimationFrame(frame);
+    }
+    start ||= now;
     const t = Math.max(0, now - start) / 1000;
     if (t >= seconds || !canvas.isConnected || document.documentElement.dataset.mode === "pro") return canvas.remove();
     canvas.style.opacity = String(Math.min(1, t / 0.12, (seconds - t) / 0.3));

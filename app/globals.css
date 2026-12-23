@@ -7433,6 +7433,11 @@ html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophy-
 .mail-menu p { margin: 0 0 4px; padding: 6px 10px 9px; border-bottom: 1px solid rgba(255, 159, 181, 0.35); font-weight: 600; color: #ffc9d6; }
 .mail-menu :is(a, button) { display: block; width: 100%; margin: 0; padding: 9px 10px; border: 0; background: none; box-shadow: none; color: #fff !important; font: inherit; text-align: start; text-decoration: none !important; cursor: pointer; }
 .mail-menu :is(a, button):is(:hover, :focus-visible) { background: rgba(255, 159, 181, 0.18); outline: none; }
+.mail-menu :is(a, button):focus-visible { outline: 2px solid #ff9fb5; outline-offset: -2px; }
+
+/* a phone on its side: the name needs the room of the score line */
+@media (max-height: 420px) { .start-screen .start-arcade { display: none !important; } }
+
 .mail-menu[dir="rtl"] { font-family: var(--font-ar), sans-serif; line-height: 1.6; }
 @media print { .mail-menu { display: none; } }
 

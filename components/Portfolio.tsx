@@ -125,9 +125,14 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
   useEffect(() => {
     const title = ar ? TITLE_AR : TITLE_EN;
-    document.title = title;
-    const id = setTimeout(() => (document.title = title), 50);
-    return () => clearTimeout(id);
+    const keep = () => {
+      if (document.title !== title) document.title = title;
+    };
+    keep();
+    // the title that came with the page can arrive late, the chosen language wins
+    const watch = new MutationObserver(keep);
+    watch.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => watch.disconnect();
   }, [ar]);
 
   function switchLang() {
@@ -159,7 +164,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
   useEffect(() => {
     const update = () => {
-      const line = window.innerHeight * 0.4;
+      const line = Math.min(window.innerHeight * 0.4, 200); // short sections would mark the next one otherwise
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
       let current = "player";
       for (const s of stages) {
@@ -172,7 +177,10 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
     update();
     window.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
+    const size = new ResizeObserver(update); // switching version or language changes the page height
+    size.observe(document.body);
     return () => {
+      size.disconnect();
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
@@ -346,7 +354,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                     </figcaption>
                   </figure>
                 )}
-                <h3>{tr(w.title)}</h3>
+                <h3 aria-level={2}>{tr(w.title)}</h3>
                 <p className="story-text">{tr(w.text)}</p>
                 <ul>
                   {w.awards.map((x) => (
@@ -373,7 +381,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
               </figure>
               <div>
                 <p className="story-kicker"><Dual a="WORLD MAP" p="My work abroad" /></p>
-                <h3>{tr(abroad.title)}</h3>
+                <h3 aria-level={2}>{tr(abroad.title)}</h3>
                 <dl className="places">
                   {abroad.places.map((x) => (
                     <div key={x.place}>
@@ -702,7 +710,8 @@ function StageTag({ code, label, pro }: { code: string; label: string; pro: stri
   const t = useT();
   const [head, tail] = t(label).split(" - ");
   return (
-    <h2 className="stage-tag">
+    // the first one sits above the name, which is the real heading there
+    <h2 className="stage-tag" role={code === "1-1" ? "presentation" : undefined}>
       <span className="stage-code arcade-only">
         {t("STAGE")} <bdi dir="ltr">{code}</bdi>
       </span>
