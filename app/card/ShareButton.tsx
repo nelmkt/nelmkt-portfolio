@@ -9,7 +9,7 @@ export default function ShareButton() {
     const url = "https://nelmkt.com/card";
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Nelly Almaktoum", text: "Nelly Almaktoum - ML researcher & inventor", url });
+        await navigator.share({ title: "Nelly Almaktoum", text: "Nelly Almaktoum - AI/ML & green tech researcher & engineer", url });
         return;
       }
       await navigator.clipboard.writeText(url);

@@ -11,6 +11,9 @@
 /nelly-almaktoum-siif-2026-awards.jpg
   Cache-Control: public,max-age=604800
 
+/photos/nelly-almaktoum-*
+  Cache-Control: public,max-age=604800
+
 /portrait.jpg
   Cache-Control: public,max-age=604800
 

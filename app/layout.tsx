@@ -42,19 +42,19 @@ const arabicHeading = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Nelly Almaktoum | نيللي المكتوم",
+  title: "Nelly Almaktoum (نيللي المكتوم) | AI/ML Researcher & Engineer",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) is the youngest United Nations-certified Saudi researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York in June 2025, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. She has 18 awards and honours in total, including 9 national and international awards such as the UNCCD COP16 Young Researchers Award at 16, three special awards and two medals at SIIF 2026, i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
+    "Nelly Almaktoum (نيللي المكتوم), the youngest United Nations-certified Saudi researcher, is an AI/ML and green tech researcher and engineer at King Abdulaziz University. Projects: Wahaj, Maeen and Aykah, a patented smart bin, with 18 awards and honors.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   verification: { google: "0otI6-kde7ILOqKUtlE-i820y1zF7wYaeaEFJMN8U8I" },
   // lets google show the photos at full size
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],
-  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest UN-certified Saudi researcher", "youngest United Nations-certified Saudi researcher", "أصغر باحثة سعودية معتمدة من الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "machine learning", "React", "Next.js", "high-performance computing", "HPC", "Saudi researcher", "باحثة سعودية", "جائزة الباحثين الشباب", "الميدالية الذهبية لأفضل اختراع دولي", "معرض سيول الدولي للاختراعات", "وهّاج", "آيكة", "مَعين", "Maeen", "جامعة الملك عبدالعزيز"],
+  keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest UN-certified Saudi researcher", "youngest United Nations-certified Saudi researcher", "أصغر باحثة سعودية معتمدة من الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "AI/ML researcher", "machine learning engineer", "green tech", "green technology", "machine learning", "artificial intelligence", "React", "Next.js", "high-performance computing", "HPC", "Saudi researcher", "باحثة سعودية", "التقنيات الخضراء", "جائزة الباحثين الشباب", "الميدالية الذهبية لأفضل اختراع دولي", "معرض سيول الدولي للاختراعات", "وهّاج", "آيكة", "مَعين", "Maeen", "جامعة الملك عبدالعزيز"],
   openGraph: {
     title: "Nelly Almaktoum",
-    description: "Youngest UN-Certified Saudi Researcher with 18 awards and honours. Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
+    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026. Press start.",
     url: "https://nelmkt.com",
     siteName: "Nelly Almaktoum",
     type: "website",
@@ -70,7 +70,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nelly Almaktoum",
-    description: "Youngest UN-Certified Saudi Researcher with 18 awards and honours. Title for excellence in research in the technology sector, UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026, ML researcher and inventor at King Abdulaziz University. Press start.",
+    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026. Press start.",
     images: ["/og.png"],
   },
   icons: { icon: "/favicon.svg" },

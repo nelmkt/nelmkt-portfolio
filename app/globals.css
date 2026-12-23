@@ -811,7 +811,7 @@ main {
   height: 14px;
   border-width: 2px;
 }
-.lang-list li.got .lang-name::after {
+.lang-list li.star .lang-name::after {
   content: "";
   display: inline-block;
   width: 12px;
@@ -4036,11 +4036,11 @@ html[data-mode="pro"] .quest h3 {
   margin-bottom: 14px;
 }
 
-.lang-list li.got .lang-name::after {
+.lang-list li.star .lang-name::after {
   margin-left: 0;
   margin-inline-start: 10px;
 }
-html[dir="rtl"] .lang-list li.got .lang-name::after {
+html[dir="rtl"] .lang-list li.star .lang-name::after {
   margin-inline-start: 12px;
 }
 html[lang="ar"] #bonus .stage-label {
@@ -5378,11 +5378,11 @@ html[data-mode="pro"] .footer .egg,
 html:not([data-mode="pro"]) .footer .egg {
   margin-bottom: 16px !important;
 }
-.footer > p:last-child {
+.footer > p.footer-copy {
   margin-top: 0 !important;
 }
 @media (max-width: 900px) {
-  .footer > p:last-child {
+  .footer > p.footer-copy {
     padding-inline: 72px;
   }
   html[data-mode="pro"] .stage {
@@ -5919,7 +5919,7 @@ html[data-mode="pro"] main .link:focus-visible .pixel-icon {
   html[data-mode="pro"] .links > li:last-child:nth-child(odd) {
     grid-column: 1 / -1;
     justify-self: center;
-    width: calc(50% - 6px);
+    width: calc(50% - 10px);
   }
 }
 
@@ -5948,7 +5948,6 @@ html[data-mode="pro"] main .link .link-label {
   font-size: 11px !important;
   font-weight: 500;
   letter-spacing: 0.07em !important;
-  opacity: 0.85;
 }
 html[data-mode="pro"] main .link .link-value {
   font-size: 16px !important;
@@ -6188,7 +6187,7 @@ html[data-mode="pro"][lang="ar"] main .link .link-label {
   .footer .egg[data-hint] {
     margin-bottom: 34px !important;
   }
-  .footer > p:last-child {
+  .footer > p.footer-copy {
     font-size: 12px !important;
     line-height: 1.6 !important;
     text-wrap: balance;
@@ -6302,7 +6301,7 @@ html[lang="ar"] { --hk: 1.4; }
   }
   /* small text */
   html:root:root:root main :is(.chips li, .hl-chip, .trophy .trophy-by, .swipe-hint),
-  html:root:root:root .footer > p:last-child {
+  html:root:root:root .footer > p.footer-copy {
     font-size: 12.5px !important;
   }
   html:root:root:root main .loot a {
@@ -6405,7 +6404,7 @@ html[lang="ar"] { --hk: 1.4; }
     justify-content: center;
     text-align: center;
   }
-  html:root:root:root .footer > p:last-child {
+  html:root:root:root .footer > p.footer-copy {
     font-size: 12px !important;
     padding-inline: 60px !important;
   }
@@ -6737,7 +6736,7 @@ html:root:root.reveal-ready main .stage.in { transform: none; }
   html:root:root:root[data-mode="pro"] main ol.trophies > .trophy:not(:first-child) .trophy-meta { grid-column: 1; }
   /* arcade contact list, two by two like pro */
   html:root:root:root:not([data-mode="pro"]) main .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  html:root:root:root:not([data-mode="pro"]) main .links > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  html:root:root:root:not([data-mode="pro"]) main .links > li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 10px); }
 }
 html:root:root:root main .trophy .trophy-proof { font-family: var(--body) !important; font-size: 13.5px !important; font-weight: 600; white-space: nowrap; }
 
@@ -7387,12 +7386,219 @@ html[data-mode="pro"] .egg-toast {
   }
 }
 
-/* who the page is about, in one plain sentence */
-html:root .footer .footer-about {
-  max-width: 720px;
-  margin: 0 auto 18px;
-  font-size: 13px;
-  line-height: 1.7;
-  text-wrap: pretty;
-  opacity: 0.85;
+/* who the page is about, in one plain sentence: quiet fine print, the very last line */
+html:root:root:root:not(#x):not(#y):not(#z) .footer > p.footer-about {
+  max-width: 1000px;
+  margin: 14px auto 0 !important;
+  font-size: 11px !important;
+  font-weight: 400;
+  line-height: 1.55 !important;
+  text-wrap: balance;
+  color: #87717d !important;
+}
+html:root:root:root:not(#x):not(#y):not(#z)[lang="ar"] .footer > p.footer-about { font-size: 11.5px !important; line-height: 1.7 !important; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([data-theme="dark"]) .footer > p.footer-about { color: #786a71 !important; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] .footer > p.footer-about { color: #918c8f !important; }
+/* the back to top button sits below it, not on it */
+@media (max-width: 1140px) {
+  html:root:root:root:not(#x):not(#y):not(#z) .footer { padding-bottom: 68px !important; }
+}
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y):not(#z) .footer { padding-bottom: 54px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .footer { padding-bottom: 46px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([data-theme="dark"]) .footer > p.footer-about { color: #71636a !important; }
+}
+
+/* work abroad: new york first and a little stronger, the other places below it */
+html:root:root:root:not(#x):not(#y):not(#z) main .places { display: grid; gap: 9px; margin: 12px 0 0; }
+html:root:root:root:not(#x):not(#y):not(#z) main .places > div { display: grid; grid-template-columns: 166px minmax(0, 1fr); gap: 2px 14px; align-items: baseline; }
+html:root:root:root:not(#x):not(#y):not(#z) main .places dt { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; color: var(--ink); }
+html:root:root:root:not(#x):not(#y):not(#z) main .places dd { margin: 0; font-size: 14px; line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; }
+html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child { padding-bottom: 11px; border-bottom: 1px solid var(--line); }
+html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dt { color: var(--accent); }
+html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dd { color: var(--ink); }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-links { margin-top: 14px; }
+@media (min-width: 861px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[lang="ar"] main .places > div { grid-template-columns: 178px minmax(0, 1fr); column-gap: 8px; }
+}
+@media (max-width: 860px) {
+  html:root:root:root:not(#x):not(#y):not(#z) main .places > div { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* dates stay in capitals in arcade */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .trophy-date { text-transform: uppercase; }
+
+/* email links on a computer: a small menu with ways to write */
+.mail-menu { position: fixed; z-index: 9998; display: grid; gap: 2px; padding: 8px; background: #2a1420; border: 1px solid #ff9fb5; box-shadow: 0 12px 30px rgba(10, 2, 8, 0.45); color: #fff; font-family: var(--font-pro), sans-serif; font-size: 14px; line-height: 1.4; text-align: start; }
+.mail-menu p { margin: 0 0 4px; padding: 6px 10px 9px; border-bottom: 1px solid rgba(255, 159, 181, 0.35); font-weight: 600; color: #ffc9d6; }
+.mail-menu :is(a, button) { display: block; width: 100%; margin: 0; padding: 9px 10px; border: 0; background: none; box-shadow: none; color: #fff !important; font: inherit; text-align: start; text-decoration: none !important; cursor: pointer; }
+.mail-menu :is(a, button):is(:hover, :focus-visible) { background: rgba(255, 159, 181, 0.18); outline: none; }
+.mail-menu[dir="rtl"] { font-family: var(--font-ar), sans-serif; line-height: 1.6; }
+@media print { .mail-menu { display: none; } }
+
+/* the photo on a computer is a circle, not an oval */
+@media (min-width: 701px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .portrait-frame { padding: 0 !important; }
+}
+
+/* back to top button stays hidden at the top of the page, also in pro on phones, and the tab key skips it there */
+html:root:root:root:not(#x):not(#y):not(#z) .to-top { transition: opacity 0.2s steps(3), transform 0.2s steps(3), visibility 0.2s; }
+html:root:root:root:not(#x):not(#y):not(#z) .to-top:not(.show) { opacity: 0 !important; visibility: hidden; }
+
+/* no single word alone on the last line */
+html:root:root:root:not(#x):not(#y):not(#z) main .stats dd { text-wrap: balance; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .player-role { text-wrap: balance; }
+
+/* enter page on the arabic page */
+html:root:root:root[lang="ar"] .start-screen .start-choice.choice-pro { font-family: var(--font-ar), sans-serif; }
+@media (max-width: 700px) {
+  html:root:root:root .start-screen .start-inner .start-sub { font-size: 14px; white-space: normal; text-wrap: balance; }
+  html:root:root:root .start-screen .start-inner .start-sub span { white-space: normal; }
+}
+
+/* small link to the photos under the text at the end */
+html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links { margin: 0 0 6px; font-size: 13.5px; }
+html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links a { display: inline-block; padding: 6px 12px; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---- phones: one set of sizes, insets and gaps in every section, both versions ---- */
+@media (max-width: 600px) {
+  html:root:root:root:not(#x):not(#y):not(#z) .hud { padding-inline: 16px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .stage-tail { display: none; }
+  html:root:root:root:not(#x):not(#y):not(#z) main :is(.quests > .quest, .party > .member, .trophies > .trophy) { flex-basis: 88% !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest .quest-media { flex: 0 0 auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: 16 / 9; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest .quest-body { flex: 1 1 auto !important; display: flex; flex-direction: column; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .quest .quest-body > .chips { margin-top: auto !important; padding-top: 12px; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .lang-list li:nth-last-child(-n + 2) { border-bottom: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .lang-panel h3 { font-size: calc(17px / var(--hk, 1.5)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 { font-size: 19px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main :is(.story-chart figcaption, .story-photo figcaption > span, .stats dd, .trophy h3, .member h3, .school h3) { text-wrap: balance; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .places { gap: 10px; margin-top: 10px; }
+  html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links { font-size: 13px; }
+  html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links a { padding: 10px 12px; }
+  html:root:root:root:not(#x):not(#y):not(#z) .hud .mode-switch { height: 28px !important; }
+  /* larger areas to tap, same look */
+  html:root:root:root:not(#x):not(#y):not(#z) .hud .hud-logo { padding-block: 11px !important; margin-block: -11px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .stories-all { position: relative; }
+  html:root:root:root:not(#x):not(#y):not(#z) main .stories-all::after { content: ""; position: absolute; inset: -8px 0; }
+}
+
+@media (max-width: 345px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-list .lang-meter { gap: 3px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-list .lang-meter i { width: 6px !important; height: 6px !important; }
+}
+
+/* ---- phones, arcade ---- */
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) .hud .hud-nav { padding-inline-end: 28px; mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] .hud .hud-nav { mask-image: linear-gradient(to left, #000 calc(100% - 40px), transparent); }
+}
+@media (max-width: 600px) {
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main :is(.quests, .trophies, .party, .branches) { margin-inline: -16px; padding-inline: 16px !important; scroll-padding-inline: 16px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .branches { grid-auto-columns: 88% !important; scrollbar-width: thin; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main :is(.quests, .party, .branches, .trophy-group:last-child .trophies) { margin-bottom: -14px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .dialog .dialog-text > p { font-size: 14px !important; line-height: 1.55 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .dialog .dialog-name { inset-inline-start: 14px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .dialog { margin-top: 34px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest .quest-media { margin-inline: 18px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest-media .quest-media-tag { display: none; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .quest h3 { min-height: 42px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]):not([lang="ar"]) main .quest h3 { display: flex; align-items: center; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .academy { gap: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .branches { row-gap: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .stage-lede { margin: -4px 0 20px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main :is(.inventory, .cheat-box) { margin-top: 20px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .save { margin-bottom: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .lang-panel { margin-bottom: 24px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .cv-card .cv-btn { min-height: 42px; border-width: 1.5px; font-weight: 400; text-transform: uppercase; box-shadow: 4px 4px 0 var(--shadow); }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .chips li { line-height: 15.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .chips-label { font-weight: 600; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .sub-tag { font-size: calc(17px / var(--hk)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .sub-tag .group-count { border-radius: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .member { gap: 12px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .member-when { text-transform: uppercase; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main #player .highlight { padding-inline: 13.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .story > :not(figure), html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .story-post > div { margin-inline: 14px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main :is(.story-chart, .story-post figcaption) { padding-inline: 14px; }
+  /* larger areas to tap, same look */
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) .hud :is(.lang-toggle, .mode-switch button) { position: relative; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) .hud .lang-toggle::after { content: ""; position: absolute; inset: -6px 0; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) .hud .mode-switch button::after { content: ""; position: absolute; inset: -9px 0; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .story-links a { padding-block: 4px; margin-block: -4px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main :is(.loot a, .quest-details > summary) { padding-block: 6px; margin-block: -6px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main .quest .quest-media { margin: 20px 18px 4px; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main .cv-card .cv-btn { font-family: arabicHeading, sans-serif !important; font-size: calc(min(16px, 4.1vw) / var(--hk)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main .school-when { font-family: digits, arabicHeading, sans-serif !important; font-size: 10px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"])[lang="ar"] main .objectives:not(.specs) li { padding-right: 18px !important; }
+}
+
+/* right to left: the back to top button sits where the lines end */
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[dir="rtl"] .to-top { right: auto !important; left: 12px !important; }
+}
+
+/* ---- phones, pro ---- */
+/* the whole name fits next to the buttons on narrow phones too */
+@media (max-width: 374px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([lang="ar"]) .hud .hud-logo { font-size: calc(8.3vw - 16.9px) !important; }
+}
+@media (max-width: 340px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][lang="ar"] .hud .hud-logo { font-size: 13px !important; }
+}
+@media (max-width: 600px) {
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([data-theme="dark"]) :is(.hud, .to-top) { --accent: #98405f; --pro-accent: #98405f; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .hud .hud-nav { margin-inline-start: -6px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.quests, .party, .trophy-group:last-child > .trophies) { margin-bottom: -14px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.quests, .party) { margin-top: -4px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .branches { padding-bottom: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.academy, .branches) { gap: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.lang-panel, .save) { margin-bottom: 20px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-list li:nth-last-child(-n + 2) { padding-bottom: 0; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .cta-row .btn { flex: 1 1 0 !important; font-size: 14px !important; font-weight: 600 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .cta-row .btn-alt { color: var(--pro-accent) !important; border-color: var(--pro-accent) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .hl-chip { font-weight: 400 !important; line-height: 1.65 !important; padding-block: 3px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][lang="ar"] main #player .hl-chip { line-height: 1.95 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .cv-card .cv-btn { min-height: 41px !important; border-width: 1.5px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .cv-actions { gap: 8px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .cv-thumb { border-width: 0 0 1px !important; border-radius: 15px 15px 0 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.quest-media, .quest-media img) { border-radius: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .quest h3 a { color: var(--ink) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .stats { padding-block: 8px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .stats > div { border-bottom: 1px solid var(--line) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .stats > div:nth-last-child(-n + 2) { border-bottom: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story > :not(figure) { margin-inline: 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.story-chart, .story-post figcaption, .links .link) { padding-inline: 18px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story-post figcaption { font-size: 13px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .links { border-radius: 16px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .chips-label { font-weight: 700 !important; letter-spacing: 0 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .dialog p:not(.chips-label) { font-size: 15px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .save h3 { color: var(--ink) !important; font-family: var(--font-pro), sans-serif !important; font-size: 16.5px !important; line-height: 1.35 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][lang="ar"] main .save h3 { font-family: var(--font-ar), sans-serif !important; font-weight: 700 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-list { column-gap: 24px !important; }
+  html:root:root:root:not(#x):not(#y)[data-mode="pro"] main #player .portrait-photo { border-width: 2px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .player-tag { text-wrap: balance; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .dialog p { text-wrap: pretty; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main #player .hl-chips { gap: 10px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .lang-list .lang-name { white-space: nowrap !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([lang="ar"]) main .stats dt { letter-spacing: 0.04em !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main :is(.trophy-date, .member-when) { font-weight: 600 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([lang="ar"]) main .trophy-date { line-height: 18.9px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][lang="ar"] main .school-when { font-family: var(--font-ar), sans-serif !important; font-size: 12.5px !important; line-height: 1.6 !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][lang="ar"] main h2.stage-tag { padding-bottom: 12px !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"]:not([data-theme="dark"]) .footer { background: #f0e6e0 !important; }
+  /* larger areas to tap, same look */
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .hud :is(.theme-toggle, .lang-toggle, .mode-switch button) { position: relative; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .hud :is(.theme-toggle, .lang-toggle)::after { content: ""; position: absolute; inset: -8px -2.5px; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .hud .mode-switch button::after { content: ""; position: absolute; inset: -11px 0; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .loot a { position: relative; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .loot a::after { content: ""; position: absolute; inset: -4px 0; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] .to-top::after { content: ""; position: absolute; inset: -8px -2px; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story-links a { padding-block: 7px; margin-block: -7px; }
+  /* dark: the light charts and the cv preview turn dark like the rest of the page */
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main :is(.quest:not(:nth-child(3)) .quest-media, .cv-thumb) { background: var(--surface) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main :is(.quest:not(:nth-child(3)) .quest-media, .cv-thumb) img { background: transparent !important; filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main .cv-thumb::after { background: linear-gradient(transparent, var(--surface)) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main #player .hl-chip { color: var(--pro-accent) !important; border-color: transparent !important; background: var(--pro-accent-soft) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main #player .highlight { background: var(--surface) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main #player .highlight .highlight-title { color: var(--pro-accent) !important; }
+  html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"][data-theme="dark"] main .links li:first-child .brand-icon { color: #5aa9f0 !important; }
 }

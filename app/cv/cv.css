@@ -323,3 +323,65 @@ body:has(.cv-wrap) a {
     margin-bottom: 0.15mm;
   }
 }
+
+/* phones: even bar, a contact line that wraps cleanly, the same marks in every list */
+.cv-entry li {
+  list-style: none;
+  position: relative;
+}
+.cv-entry li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -3.7mm;
+  top: 0.62em;
+  width: 1.15mm;
+  height: 1.15mm;
+  border-radius: 50% !important;
+  background: var(--cv-accent);
+}
+.cv-wrap[dir="rtl"] .cv-entry li::before {
+  top: 0.8em;
+}
+@media (max-width: 640px) {
+  .cv-wrap {
+    padding-top: 60px;
+  }
+  .cv-bar {
+    box-sizing: border-box;
+    height: 60px;
+    padding-block: 0;
+  }
+  .cv-bar a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+  .cv-bar .cv-lang {
+    justify-content: center;
+    min-width: 40px;
+  }
+  .cv-title span {
+    display: block;
+  }
+  .cv-title .cv-pipe,
+  .cv-contact .cv-dot {
+    display: none;
+  }
+  .cv-contact {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    column-gap: 14px;
+    font-size: 13px;
+    line-height: 28px;
+  }
+}
+@media print {
+  .cv-date {
+    padding-inline-end: 0.6mm;
+  }
+}
+
+.cv-keep {
+  white-space: nowrap;
+}

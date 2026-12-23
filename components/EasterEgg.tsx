@@ -1,7 +1,6 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState } from "react";
-import { playFx } from "./EasterEggs";
 import { LangContext, useT } from "./lang";
 
 const SECRETS = { en: "stay curious", ar: "ابقَ فضوليًا" };
@@ -54,7 +53,6 @@ export default function EasterEgg() {
       setText(next ? secret : binary);
       return;
     }
-    if (next) playFx("binary");
     setFading(true);
     timer.current = setTimeout(() => {
       setDecoded(next);

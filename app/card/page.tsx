@@ -3,9 +3,9 @@ import ShareButton from "./ShareButton";
 import "./card.css";
 import { share } from "../../components/share";
 
-const title = "Nelly Almaktoum - Contact";
+const title = "Nelly Almaktoum | Contact";
 const description =
-  "Save Nelly Almaktoum's contact details: the youngest UN-certified Saudi researcher, ML researcher and inventor at King Abdulaziz University.";
+  "Save Nelly Almaktoum’s contact details: AI/ML and green tech researcher and engineer at King Abdulaziz University, youngest UN-certified Saudi researcher.";
 
 export const metadata: Metadata = {
   title,
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 const ICON = {
   mail: "M3 6h18v12H3z M3 6l9 7 9-7",
   phone: "M6.6 3.5l3 3-2 2.2a12 12 0 0 0 7.7 7.7l2.2-2 3 3-2.3 2.6C10.6 20.6 3.4 13.4 4 5.8z",
-  link: "M8 10v6 M8 7.5v.01 M12 16v-3.5a2 2 0 0 1 4 0V16 M12 10v6",
+  link: "M5 9.5v10 M5 4.5v.01 M10.5 19.5v-10 M10.5 13.5a4 4 0 0 1 8 0v6",
   web: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M3 12h18 M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z",
 };
 
@@ -42,7 +42,7 @@ export default function CardPage() {
         </p>
 
         <p className="cp-org">
-          Faculty of Computing &amp; IT
+          Faculty of Computing and Information Technology
           <br />
           King Abdulaziz University
         </p>

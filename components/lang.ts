@@ -19,8 +19,8 @@ export function useT() {
   return (s: string) => translate(lang, s);
 }
 
-export const TITLE_EN = "Nelly Almaktoum";
-export const TITLE_AR = "نيللي المكتوم";
+export const TITLE_EN = "Nelly Almaktoum (نيللي المكتوم) | AI/ML Researcher & Engineer";
+export const TITLE_AR = "نيللي المكتوم (Nelly Almaktoum) | باحثة في الذكاء الاصطناعي وتعلّم الآلة";
 
 export function applyLang(lang: Lang) {
   const d = document.documentElement;

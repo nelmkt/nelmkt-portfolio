@@ -433,7 +433,7 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         className="game-canvas"
         tabIndex={0}
         role="application"
-        aria-label="Language Rush mini-game. Press space or tap to jump and collect programming language gems."
+        aria-label={t("Language Rush mini-game. Press space or tap to jump and collect programming language gems.")}
         onPointerDown={(e) => {
           if (stateRef.current.mode !== "playing") return; // could still be a scroll, wait for the click
           e.preventDefault();

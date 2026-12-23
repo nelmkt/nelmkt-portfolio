@@ -66,7 +66,7 @@ export default function CvDocument({ lang }: { lang: CvLang }) {
   const other: CvLang = lang === "ar" ? "en" : "ar";
   return (
     <div className="cv-wrap" dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
-      <nav className="cv-bar" aria-label="CV">
+      <nav className="cv-bar" aria-label={lang === "ar" ? "السيرة الذاتية" : "CV"}>
         <a href={lang === "ar" ? "/ar/" : "/"} dir="ltr">
           {t.back}
         </a>
@@ -81,7 +81,11 @@ export default function CvDocument({ lang }: { lang: CvLang }) {
       <article className="cv-doc">
         <header className="cv-head">
           <h1>{cv.name}</h1>
-          <p className="cv-title">{cv.title}</p>
+          <p className="cv-title">
+            <span>{cv.title.split(" | ")[0]}</span>
+            <span className="cv-pipe"> | </span>
+            <span>{cv.title.split(" | ")[1]}</span>
+          </p>
           <p className="cv-contact">
             {cv.contact.map((c, i) => (
               <span key={c.label}>
@@ -93,7 +97,9 @@ export default function CvDocument({ lang }: { lang: CvLang }) {
         </header>
 
         <Section title={t.profile}>
-          <p className="cv-profile">{cv.profile}</p>
+          <p className="cv-profile">
+            {cv.profile.split(/(UN-certified)/).map((s, i) => (i % 2 ? <span key={i} className="cv-keep">{s}</span> : s))}
+          </p>
           <p className="cv-interests"><strong>{t.researchInterests}:</strong> {cv.researchInterests[0].text}</p>
         </Section>
         <Section title={t.education}>

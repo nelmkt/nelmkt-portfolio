@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import PixelText from "./PixelText";
 import { profile } from "./data";
+import { useT } from "./lang";
 import { type Mode, setMode } from "./mode";
 import { FRAMES, SPRITE_H, SPRITE_W, drawSprite } from "./sprite";
 
@@ -40,6 +41,7 @@ function StartRunner() {
 }
 
 export default function StartScreen() {
+  const t = useT();
   const [open, setOpen] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [best, setBest] = useState(0);
@@ -56,7 +58,7 @@ export default function StartScreen() {
     if (!open) return;
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) {
+      if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Tab"].includes(e.key)) {
         e.preventDefault();
         const items = [...document.querySelectorAll<HTMLButtonElement>(".start-menu button")];
         const next = sel < 0 ? 0 : (sel + 1) % items.length;
@@ -93,7 +95,7 @@ export default function StartScreen() {
       className={`start-screen${leaving ? " leaving" : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Start screen"
+      aria-label={t("Start screen")}
     >
       <div className="start-sky" aria-hidden="true">
         {STARS.map((s, i) => (
@@ -122,7 +124,7 @@ export default function StartScreen() {
 
       <div className="start-inner">
         <div className="start-top">
-          <p className="start-kicker">NELMKT PRESENTS</p>
+          <p className="start-kicker">{t("NELMKT PRESENTS")}</p>
           <h1 className="start-title">
             NELLY
             <br />
@@ -135,13 +137,11 @@ export default function StartScreen() {
         </div>
         <div className="start-bottom">
           <p className="start-sub">
-            <span>ML Researcher &amp; Inventor</span>
+            <span className="start-role">{t("AI/ML & Green Tech Researcher & Engineer")}</span>
             <br />
-            <span>
-              King Abdulaziz University
-            </span>
+            <span>{t("King Abdulaziz University")}</span>
           </p>
-          <p className="start-choose">CHOOSE YOUR VIEW</p>
+          <p className="start-choose">{t("CHOOSE YOUR VIEW")}</p>
           <div className="start-menu start-choices">
             <button
               className={`start-choice choice-arcade${sel === 0 ? " sel" : ""}`}
@@ -153,7 +153,7 @@ export default function StartScreen() {
                 <path d="M2 0h8v1h1v1h1v5h-1v1H8V7H4v1H1V7H0V2h1V1h1z" fill="currentColor" />
                 <path d="M2 3h1V2h1v1h1v1H4v1H3V4H2z M8 2h1v1H8z M9 4h1v1H9z" fill="var(--choice-bg)" />
               </svg>
-              <span className="choice-title">ARCADE</span>
+              <span className="choice-title">{t("ARCADE")}</span>
             </button>
             <button
               className={`start-choice choice-pro${sel === 1 ? " sel" : ""}`}
@@ -164,7 +164,7 @@ export default function StartScreen() {
               <svg className="choice-ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M4 8h16v11H4z M9 8V5h6v3 M4 13h16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
               </svg>
-              <span className="choice-title">PROFESSIONAL</span>
+              <span className="choice-title">{t("PROFESSIONAL")}</span>
             </button>
           </div>
         </div>
