@@ -47,6 +47,7 @@ export const metadata: Metadata = {
     "Nelly Almaktoum (نيللي المكتوم) is the youngest United Nations-certified Saudi researcher, a title won for excellence in research in the technology sector at UN Open Source Week in New York in June 2025, with work spanning machine learning, IoT and satellite remote sensing at King Abdulaziz University. She has 18 awards and honours in total, including 9 national and international awards such as the UNCCD COP16 Young Researchers Award at 16, three special awards and two medals at SIIF 2026, i3EC bronze and IEEE 3rd place. She holds an American High School Diploma from Dar Al Fikr International Schools and is a Mawhiba alumna.",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
+  verification: { google: "0otI6-kde7ILOqKUtlE-i820y1zF7wYaeaEFJMN8U8I" },
   // lets google show the photos at full size
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   authors: [{ name: "Nelly Almaktoum", url: "https://nelmkt.com" }],
