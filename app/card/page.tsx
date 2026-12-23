@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import ShareButton from "./ShareButton";
 import "./card.css";
+import { share } from "../../components/share";
+
+const title = "Nelly Almaktoum - Contact";
+const description =
+  "Save Nelly Almaktoum's contact details: the youngest UN-certified Saudi researcher, ML researcher and inventor at King Abdulaziz University.";
 
 export const metadata: Metadata = {
-  title: "Nelly Almaktoum - Contact",
-  description: "Save Nelly Almaktoum's contact details: the youngest UN-certified Saudi researcher, ML researcher and inventor at King Abdulaziz University.",
+  title,
+  description,
   alternates: { canonical: "/card/" },
+  ...share(title, description, "/card/"),
 };
 
 const ICON = {
@@ -24,7 +30,7 @@ const rows = [
 
 export default function CardPage() {
   return (
-    <main className="cp">
+    <main className="cp" lang="en" dir="ltr">
       <div className="cp-inner">
         <p className="cp-kicker">PLAYER 1</p>
         <h1 className="cp-name">

@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import CvDocument from "../../components/CvDocument";
+import { share } from "../../components/share";
+
+const title = "CV - Nelly Almaktoum";
+const description =
+  "The CV of Nelly Almaktoum, the youngest UN-certified Saudi researcher: ML researcher and inventor at King Abdulaziz University, UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.";
 
 export const metadata: Metadata = {
-  title: "CV - Nelly Almaktoum",
-  description: "The CV of Nelly Almaktoum, the youngest UN-certified Saudi researcher: ML researcher and inventor at King Abdulaziz University, UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.",
+  title,
+  description,
   alternates: { canonical: "/cv/", languages: { en: "/cv/", ar: "/cv/ar/" } },
+  ...share(title, description, "/cv/"),
 };
 
 const toArabic = `try{if(localStorage.getItem("nelmkt-lang")==="ar")location.replace("/cv/ar/")}catch(e){}`;

@@ -6,7 +6,6 @@ import { LangContext, translate, useT } from "./lang";
 import { HEART } from "./PixelHeart";
 import { FRAMES, SPRITE_H, SPRITE_W, drawSprite } from "./sprite";
 
-const W = 640;
 const H = 200;
 const RES = 2;
 const GROUND = 168;
@@ -21,6 +20,8 @@ type Lang = (typeof languages)[number];
 type Item =
   | { kind: "gem"; x: number; y: number; lang: Lang }
   | { kind: "bug"; x: number; y: number };
+
+type Bit = { x: number; y: number; vx: number; vy: number; life: number; color: string };
 
 type Mode = "ready" | "playing" | "over";
 
@@ -38,6 +39,11 @@ type State = {
   scroll: number;
   toast: string;
   toastT: number;
+  jump: number; // frames a press is remembered, so a tap just before landing still counts
+  shake: number;
+  bits: Bit[];
+  overAt: number;
+  record: boolean;
 };
 
 function freshState(): State {
@@ -55,6 +61,11 @@ function freshState(): State {
     scroll: 0,
     toast: "",
     toastT: 0,
+    jump: 0,
+    shake: 0,
+    bits: [],
+    overAt: 0,
+    record: false,
   };
 }
 
@@ -87,14 +98,22 @@ export default function RunnerGame({ collected, onCollect }: Props) {
   const onCollectRef = useRef(onCollect);
   const bestRef = useRef(0);
   const [mode, setMode] = useState<Mode>("ready");
+  const [touch, setTouch] = useState(false);
 
   collectedRef.current = collected;
   onCollectRef.current = onCollect;
 
   useEffect(() => {
     bestRef.current = readBest();
+    setTouch(window.matchMedia("(hover: none)").matches);
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
+    // phones see a shorter stretch of the level, so everything in it is bigger
+    const small = window.innerWidth < 600;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const W = small ? 400 : 640;
+    const topSpeed = small ? 6.5 : 9;
+    canvas.style.aspectRatio = `${W} / ${H}`;
     canvas.width = W * RES;
     canvas.height = H * RES;
     ctx.setTransform(RES, 0, 0, RES, 0, 0);
@@ -125,9 +144,16 @@ export default function RunnerGame({ collected, onCollect }: Props) {
       const s = stateRef.current;
       if (s.mode !== "playing") return;
       s.tick++;
-      s.speed = Math.min(9, 4 + s.tick * 0.0016);
+      s.speed = Math.min(topSpeed, 4 + s.tick * 0.0016);
       s.scroll += s.speed;
 
+      if (s.jump > 0) {
+        s.jump--;
+        if (s.py >= GROUND - PH) {
+          s.vy = JUMP_V;
+          s.jump = 0;
+        }
+      }
       s.vy += GRAVITY;
       s.py += s.vy;
       if (s.py >= GROUND - PH) {
@@ -158,24 +184,36 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         if (!hit) return true;
         if (it.kind === "gem") {
           s.score += 50;
+          for (let i = 0; i < 12; i++) {
+            const a = (i / 12) * Math.PI * 2;
+            s.bits.push({ x: it.x + 8, y: it.y + 8, vx: Math.cos(a) * 2.6, vy: Math.sin(a) * 2.6 - 1, life: 26, color: i % 3 ? it.lang.color : "#ffffff" });
+          }
           const isNew = !collectedRef.current.includes(it.lang.name);
           s.toast = isNew
             ? ar()
-              ? `تم فتح ${it.lang.name}!`
+              ? `تم فتح ${it.lang.name}\u200e!`
               : `${it.lang.name.toUpperCase()} UNLOCKED!`
-            : `+50 ${it.lang.name.toUpperCase()}`;
+            : `\u200e+50 ${it.lang.name.toUpperCase()}\u200e`;
           s.toastT = 70;
-          if (isNew) onCollectRef.current(it.lang.name);
+          if (isNew) {
+            // the last gem sets off fireworks over the game, so nothing can hurt the runner meanwhile
+            if (collectedRef.current.length === languages.length - 1) s.invuln = 200;
+            onCollectRef.current(it.lang.name);
+          }
           return false;
         }
         if (s.invuln > 0) return true;
         s.hearts--;
         s.invuln = 70;
+        s.shake = calm ? 0 : 12;
         s.toast = translate(langRef.current, "OUCH! A BUG!");
         s.toastT = 50;
         if (s.hearts <= 0) {
+          s.shake = 0;
           s.mode = "over";
+          s.overAt = performance.now();
           if (s.score > bestRef.current) {
+            s.record = true;
             bestRef.current = s.score;
             writeBest(s.score);
           }
@@ -184,13 +222,21 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         return false;
       });
 
+      s.bits = s.bits.filter((b) => {
+        b.x += b.vx - s.speed * 0.3;
+        b.y += b.vy;
+        b.vy += 0.16;
+        return --b.life > 0;
+      });
+      if (s.shake > 0) s.shake--;
       if (s.invuln > 0) s.invuln--;
       if (s.toastT > 0) s.toastT--;
       if (s.tick % 6 === 0) s.score++;
     };
 
     const text = (str: string, x: number, y: number, size: number, color: string, align: CanvasTextAlign = "left", bold = false) => {
-      ctx.font = `${bold ? "700 " : ""}${size}px ${font}`;
+      const px = small && size < 14 ? size * 1.3 : size;
+      ctx.font = `${bold ? "700 " : ""}${px}px ${font}`;
       ctx.textAlign = align;
       ctx.fillStyle = color;
       ctx.fillText(translate(langRef.current, str), x, y);
@@ -213,7 +259,9 @@ export default function RunnerGame({ collected, onCollect }: Props) {
       ctx.fillRect(x + 6, yy + 12, 4, 2);
       ctx.fillStyle = "rgba(255,255,255,.75)";
       ctx.fillRect(x + 4, yy + 4, 2, 2);
+      ctx.direction = "ltr"; // or C# turns into #C on the arabic page
       text(label, x + 8, yy - 4, 7, "#3b0f2e", "center");
+      ctx.direction = "inherit";
     };
 
     const drawBug = (x: number, y: number, t: number) => {
@@ -235,6 +283,8 @@ export default function RunnerGame({ collected, onCollect }: Props) {
 
     const render = () => {
       const s = stateRef.current;
+      ctx.save();
+      if (s.shake > 0) ctx.translate(s.shake % 4 < 2 ? 3 : -3, 0);
       const sky = ctx.createLinearGradient(0, 0, 0, GROUND);
       sky.addColorStop(0, "#ffe3ef");
       sky.addColorStop(1, "#fff7fb");
@@ -284,6 +334,14 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         drawSprite(ctx, frame, PX, s.py, SCALE);
       }
 
+      for (const b of s.bits) {
+        ctx.globalAlpha = Math.min(1, b.life / 14);
+        ctx.fillStyle = b.color;
+        ctx.fillRect(Math.round(b.x), Math.round(b.y), 3, 3);
+      }
+      ctx.globalAlpha = 1;
+      ctx.restore();
+
       const tr = (w: string) => translate(langRef.current, w);
       text(`${tr("SCORE")} ${String(s.score).padStart(5, "0")}`, 12, 18, 9, "#3b0f2e");
       text(`${tr("BEST")} ${String(Math.max(bestRef.current, s.score)).padStart(5, "0")}`, 12, 32, 7, "#8a4f74");
@@ -304,7 +362,7 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         }
       }
 
-      if (s.toastT > 0) {
+      if (s.toastT > 0 && s.mode === "playing") {
         text(s.toast, W / 2, 62, 12, "#f56f9f", "center");
       }
 
@@ -313,15 +371,20 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         ctx.fillRect(0, 0, W, H);
         if (s.mode === "ready") {
           text("LANGUAGE RUSH", W / 2, 74, 18, "#f56f9f", "center", true);
-          text("COLLECT THE LANGUAGE GEMS - DODGE THE BUGS", W / 2, 100, 8, "#3b0f2e", "center");
+          if (small) {
+            text("COLLECT THE GEMS", W / 2, 96, 9, "#3b0f2e", "center");
+            text("DODGE THE BUGS", W / 2, 118, 9, "#3b0f2e", "center");
+          } else {
+            text("COLLECT THE LANGUAGE GEMS - DODGE THE BUGS", W / 2, 100, 8, "#3b0f2e", "center");
+          }
           if (Math.floor(performance.now() / 500) % 2 === 0) {
-            text("TAP OR PRESS SPACE TO START", W / 2, 130, 10, "#3b0f2e", "center");
+            text(small ? "TAP TO START" : "TAP OR PRESS SPACE TO START", W / 2, small ? 142 : 130, 10, "#3b0f2e", "center");
           }
         } else {
           text("GAME OVER", W / 2, 74, 20, "#f56f9f", "center", true);
-          text(`${tr("SCORE")} ${s.score}`, W / 2, 100, 10, "#3b0f2e", "center");
+          text(`${tr(s.record ? "NEW BEST!" : "SCORE")} ${s.score}`, W / 2, 100, 10, "#3b0f2e", "center");
           if (Math.floor(performance.now() / 500) % 2 === 0) {
-            text("TAP OR PRESS SPACE TO RETRY", W / 2, 130, 10, "#3b0f2e", "center");
+            text(small ? "TAP TO RETRY" : "TAP OR PRESS SPACE TO RETRY", W / 2, 130, 10, "#3b0f2e", "center");
           }
         }
       }
@@ -352,9 +415,11 @@ export default function RunnerGame({ collected, onCollect }: Props) {
   const press = () => {
     const s = stateRef.current;
     if (s.mode === "playing") {
-      if (s.py >= GROUND - PH) s.vy = JUMP_V;
+      s.jump = 8;
       return;
     }
+    // a jump pressed right as the game ends should not skip the score
+    if (s.mode === "over" && performance.now() - s.overAt < 700) return;
     const next = freshState();
     next.mode = "playing";
     stateRef.current = next;
@@ -370,19 +435,23 @@ export default function RunnerGame({ collected, onCollect }: Props) {
         role="application"
         aria-label="Language Rush mini-game. Press space or tap to jump and collect programming language gems."
         onPointerDown={(e) => {
+          if (stateRef.current.mode !== "playing") return; // could still be a scroll, wait for the click
           e.preventDefault();
-          (e.currentTarget as HTMLCanvasElement).focus();
           press();
+        }}
+        onClick={(e) => {
+          e.currentTarget.focus({ preventScroll: true });
+          if (stateRef.current.mode !== "playing") press();
         }}
         onKeyDown={(e) => {
           if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW" || e.code === "Enter") {
             e.preventDefault();
-            press();
+            if (!e.repeat) press();
           }
         }}
       />
       <p className="game-hint">
-        {t(mode === "playing" ? "SPACE / ↑ / TAP = JUMP" : "Click the screen, then press SPACE or tap to play")}
+        {t(touch ? "Tap the game to start, tap again to jump" : mode === "playing" ? "SPACE / ↑ / TAP = JUMP" : "Click the screen, then press SPACE or tap to play")}
       </p>
     </div>
   );

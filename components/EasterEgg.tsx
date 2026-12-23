@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext, useEffect, useRef, useState } from "react";
+import { playFx } from "./EasterEggs";
 import { LangContext, useT } from "./lang";
 
 const SECRETS = { en: "stay curious", ar: "ابقَ فضوليًا" };
@@ -26,7 +27,7 @@ export default function EasterEgg() {
 
   useEffect(() => {
     console.log(
-      `%c${BANNER}\n\n%cHey, fellow curious one <3\nThe footer is speaking binary. Click it to translate, or decode it yourself:\n${BINARY.en}`,
+      `%c${BANNER}\n\n%cHey, fellow curious one <3\nThe footer is speaking binary. Click it to translate, or decode it yourself:\n${BINARY.en}\n\nAlso: in arcade mode, some words do things if you type them on the page. Think games, anime and rappers.`,
       "color:#f56f9f;font-family:monospace;font-weight:bold",
       "color:#c08bd6;font-family:monospace",
     );
@@ -53,6 +54,7 @@ export default function EasterEgg() {
       setText(next ? secret : binary);
       return;
     }
+    if (next) playFx("binary");
     setFading(true);
     timer.current = setTimeout(() => {
       setDecoded(next);
