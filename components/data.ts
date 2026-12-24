@@ -366,7 +366,17 @@ export const abroad = {
   photo: "/nelly-almaktoum-siif-2026-awards.jpg",
   photoSize: [1238, 774],
   photoAlt: "Nelly Almaktoum (نيللي المكتوم) holding Wahaj’s medals and award certificates at the Seoul International Invention Fair 2026",
+  // the arcade version shows the same moment as pixel art, drawn on the grid of the profile picture
+  pixel: "/nelly-almaktoum-awards-pixel.png",
+  pixelSize: [1056, 836],
+  pixelAlt: "Nelly’s pixel character in Seoul with Wahaj’s two medals and three awards",
   caption: "Nelly Almaktoum with Wahaj’s medals and awards in Seoul, 2026",
+  // the post that tells the story of this picture
+  post: {
+    label: "Read the story on Medium",
+    title: "An Accurate Model Can Still Be Wrong",
+    url: "https://medium.com/@scifinel/what-this-year-taught-me-about-being-wrong-0874cffccfab",
+  },
 };
 
 export const stages = [

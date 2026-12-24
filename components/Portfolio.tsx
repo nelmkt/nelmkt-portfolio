@@ -375,9 +375,15 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             <article className="box story story-post">
               <figure className="story-media">
                 <a href={ar ? "/photos/ar/" : "/photos/"}>
-                  <img src={abroad.photo} alt={tr(abroad.photoAlt)} width={abroad.photoSize[0]} height={abroad.photoSize[1]} loading="lazy" decoding="async" />
+                  <img className="awards-photo" src={abroad.photo} alt={tr(abroad.photoAlt)} width={abroad.photoSize[0]} height={abroad.photoSize[1]} loading="lazy" decoding="async" />
+                  <img className="awards-pixel" src={abroad.pixel} alt={tr(abroad.pixelAlt)} width={abroad.pixelSize[0]} height={abroad.pixelSize[1]} loading="lazy" decoding="async" />
                 </a>
-                <figcaption>{tr(abroad.caption)}</figcaption>
+                <figcaption>
+                  {tr(abroad.caption)}
+                  <a className="photo-post" href={abroad.post.url} target="_blank" rel="noopener noreferrer">
+                    {tr(abroad.post.label)}: <span lang="en" dir="ltr">{abroad.post.title}</span>
+                  </a>
+                </figcaption>
               </figure>
               <div>
                 <p className="story-kicker"><Dual a="WORLD MAP" p="My work abroad" /></p>

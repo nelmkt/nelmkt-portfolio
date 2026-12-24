@@ -29,6 +29,13 @@ const person = {
   subjectOf: [
     { "@id": "https://nelmkt.com/photos/#gallery" },
     {
+      "@type": "BlogPosting",
+      headline: abroad.post.title,
+      author: { "@id": "https://nelmkt.com/#person" },
+      image: { "@id": "https://nelmkt.com/#awards-photo" },
+      url: abroad.post.url,
+    },
+    {
       "@type": "NewsArticle",
       headline: "How curiosity led a Saudi teenager to develop a UN award-winning smart waste management solution",
       publisher: { "@type": "Organization", name: "Saudi Gazette" },

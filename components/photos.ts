@@ -135,38 +135,6 @@ export const photoRows: Photo[][] = [
       },
     },
   ],
-  [
-    {
-      src: `${dir}start-anyway.png`,
-      w: 1500,
-      h: 844,
-      en: {
-        title: "Start anyway",
-        text: "My pixel character, in the style of this site.",
-        alt: "Pixel art of Nelly Almaktoum’s game character next to the words: Ready? No. Start anyway.",
-      },
-      ar: {
-        title: "ابدأ على أي حال",
-        text: "شخصيتي بأسلوب البكسل، كما في هذا الموقع.",
-        alt: "رسم بكسل لشخصية نيللي المكتوم في اللعبة بجانب عبارة: Ready? No. Start anyway.",
-      },
-    },
-    {
-      src: `${dir}un-title-card.png`,
-      w: 1684,
-      h: 1190,
-      en: {
-        title: "The UN title",
-        text: "A card I made for the title. It isn’t a document from the United Nations.",
-        alt: "Title card made by Nelly Almaktoum: youngest UN-certified Saudi researcher, UN Open Source Week, New York, June 2025",
-      },
-      ar: {
-        title: "اللقب الأممي",
-        text: "بطاقة أعددتُها بنفسي عن اللقب، وليست وثيقة من الأمم المتحدة.",
-        alt: "بطاقة من إعداد نيللي المكتوم: أصغر باحثة سعودية معتمدة من الأمم المتحدة، أسبوع الأمم المتحدة للمصادر المفتوحة، نيويورك، يونيو 2025",
-      },
-    },
-  ],
 ];
 
 export const photos = photoRows.flat();
