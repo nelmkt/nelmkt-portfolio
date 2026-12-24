@@ -7418,6 +7418,14 @@ html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child { pad
 html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dt { color: var(--accent); }
 html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dd { color: var(--ink); }
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-links { margin-top: 14px; }
+/* seoul picture: pixel art in arcade, the photo in pro */
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post img.awards-photo { display: none; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story-post img.awards-photo { display: block; }
+html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story-post img.awards-pixel { display: none; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post img.awards-pixel { aspect-ratio: 48 / 38; object-fit: contain; object-position: 50% 50%; background: linear-gradient(#ffa6ab 50%, #fa548c 50%); }
+/* the post that belongs to the seoul picture */
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .photo-post { display: block; width: fit-content; margin: 1px 0 0; padding-block: 3px; font-weight: 600; line-height: 1.5; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .photo-post span { display: inline-block; text-decoration: inherit; }
 @media (min-width: 861px) {
   html:root:root:root:not(#x):not(#y):not(#z)[lang="ar"] main .places > div { grid-template-columns: 178px minmax(0, 1fr); column-gap: 8px; }
 }

@@ -13,7 +13,7 @@ const EGGS: Record<string, { words: string[]; say: [string, string] }> = {
   listen: { words: ["listen", "zelda", "navi", "زيلدا"], say: ["HEY! LISTEN!", "SHE'S OPEN TO RESEARCH COLLABORATION"] },
   kanye: { words: ["kanye", "كانييه"], say: ["The College Dropout? Not this one.", ""] },
   lain: { words: ["lain"], say: ["Present day. Present time.", "YOU'RE ALREADY CONNECTED TO THE WIRED"] },
-  yeezy: { words: ["yeezy"], say: ["In 2030, Nelly has decided", "TO RUN FOR PRESIDENT… OF THE LAB"] },
+  radiohead: { words: ["radiohead", "inrainbows", "راديوهيد"], say: ["15 steps later, it converged.", "PAY WHAT YOU WANT, THE CODE IS FREE"] },
   yugioh: { words: ["yugioh", "يوغي"], say: ["You activated my trap card!", "IT'S TIME TO D-D-D-DEPLOY!"] },
   bloodborne: { words: ["bloodborne"], say: ["A hunter must hunt… for bugs.", "FEAR THE OLD CODE"] },
   hollowknight: { words: ["hollowknight", "silksong"], say: ["You rested at a bench.", "GEO SAVED: 18 AWARDS & HONORS"] },
@@ -21,7 +21,7 @@ const EGGS: Record<string, { words: string[]; say: [string, string] }> = {
   danganronpa: { words: ["danganronpa"], say: ["Wrong results are worthless?", "NO, THAT'S WRONG!"] },
   pokemon: { words: ["pokemon", "بوكيمون"], say: ["A wild RESEARCHER appeared!", "NELLY USED MACHINE LEARNING. IT'S SUPER EFFECTIVE!"] },
 };
-const NO_CHEAT: [string, string] = ["NOTHING HAPPENED…", "TRY A GAME, AN ANIME OR A RAPPER"];
+const NO_CHEAT: [string, string] = ["NOTHING HAPPENED…", "TRY A GAME, AN ANIME, A RAPPER OR A BAND"];
 
 // tap targets: what to tap, how many times, which egg
 const TAPS: [string, number, string][] = [
@@ -55,8 +55,13 @@ export default function EasterEggs() {
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setMsg(null), 4200);
     };
+    // "radiohead in rainbows" holds two of the words, the second one must not start the scene over
+    let playing = "";
+    let until = 0;
     const fire = (name: string) => {
-      if (isPro()) return;
+      if (isPro() || (name === playing && Date.now() < until)) return;
+      playing = name;
+      until = Date.now() + 3200;
       say(EGGS[name].say);
       playFx(name);
     };
