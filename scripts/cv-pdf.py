@@ -21,6 +21,8 @@ FONT_OR_LETTER = re.compile(
     re.S,
 )
 
+FONT = re.compile(rb"/(\w+) [\d.]+ Tf")
+
 
 def shapes(drawing):
     return b"".join(re.findall(rb"<([0-9A-Fa-f]+)> Tj", drawing)).decode().upper()
@@ -58,8 +60,11 @@ def tidy(pdf):
         for m in FONT_OR_LETTER.finditer(page.read_contents()):
             if m[1]:
                 font = m[1].decode()
-            elif m[2] and len(shapes(m[3])) == 4:
-                seen[font][shapes(m[3])][text_of(m[2])] += 1
+            elif m[2]:
+                if inside := FONT.search(m[3]):
+                    font = inside[1].decode()
+                if len(shapes(m[3])) == 4:
+                    seen[font][shapes(m[3])][text_of(m[2])] += 1
 
     maps = {}
     for font, xref in fonts.items():
@@ -87,6 +92,8 @@ def tidy(pdf):
             if m[1]:
                 font = m[1].decode()
             elif m[2]:
+                if inside := FONT.search(m[3]):
+                    font = inside[1].decode()
                 shape = shapes(m[3])
                 if len(shape) == 4 and maps.get(font, {}).get(shape) == text_of(m[2]).encode("utf-16-be").hex().upper():
                     return m[3]
