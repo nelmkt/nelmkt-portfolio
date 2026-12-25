@@ -1,6 +1,5 @@
 # nelmkt.com
 
-[![build](https://github.com/nelmkt/nelmkt-portfolio/actions/workflows/build.yml/badge.svg)](https://github.com/nelmkt/nelmkt-portfolio/actions/workflows/build.yml)
 [![site](https://img.shields.io/website?url=https%3A%2F%2Fnelmkt.com&label=nelmkt.com&up_message=online&style=flat-square&labelColor=2a0a20&up_color=ff4f9a)](https://nelmkt.com)
 ![React](https://img.shields.io/badge/React-19-ff4f9a?style=flat-square&logo=react&logoColor=white&labelColor=2a0a20)
 ![Next.js](https://img.shields.io/badge/Next.js-15-ff4f9a?style=flat-square&logo=nextdotjs&logoColor=white&labelColor=2a0a20)
