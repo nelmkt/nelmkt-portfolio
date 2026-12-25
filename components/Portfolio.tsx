@@ -374,10 +374,10 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             ))}
             <article className="box story story-post">
               <figure className="story-media">
-                <a href={ar ? "/photos/ar/" : "/photos/"}>
+                <div className="story-shot">
                   <img className="awards-photo" src={abroad.photo} alt={tr(abroad.photoAlt)} width={abroad.photoSize[0]} height={abroad.photoSize[1]} loading="lazy" decoding="async" />
                   <img className="awards-pixel" src={abroad.pixel} alt={tr(abroad.pixelAlt)} width={abroad.pixelSize[0]} height={abroad.pixelSize[1]} loading="lazy" decoding="async" />
-                </a>
+                </div>
                 <figcaption>
                   {tr(abroad.caption)}
                   <a className="photo-post" href={abroad.post.url} target="_blank" rel="noopener noreferrer">
@@ -396,9 +396,6 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                     </div>
                   ))}
                 </dl>
-                <p className="story-links">
-                  <a href={ar ? "/photos/ar/" : "/photos/"}>{tr("See the photos")}</a>
-                </p>
               </div>
             </article>
             <a className="stories-all" href="#trophies">
@@ -700,9 +697,6 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <p className="thanks arcade-only">{tr("THANKS FOR PLAYING!")}</p>
         <p className="thanks thanks-pro pro-only">{tr("Thanks for stopping by.")}</p>
         <EasterEgg />
-        <p className="footer-links">
-          <a href={ar ? "/photos/ar/" : "/photos/"}>{tr("Photos")}</a>
-        </p>
         <p className="footer-copy">{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS").replace(/ - /g, "\u00a0- ")}</p>
         <p className="footer-about">
           {tr("Nelly Almaktoum is an AI/ML and green tech researcher and engineer and the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}

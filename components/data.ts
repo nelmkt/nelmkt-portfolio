@@ -7,15 +7,16 @@ export const profile = {
   tagline:
     "Undergraduate researcher and developer working across software, hardware, data, AI/ML and green tech.",
   about: [
-    "I’m an AI/ML and green tech researcher and engineer, studying computer science at King Abdulaziz University. I like problems that sit between code and the real world, and I build my projects end to end, from the data and the model to the hardware.",
-    "In 2026 that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah, and Maeen, which catches pipeline leaks in real time. Wahaj won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin.",
-    "I care about honest, reproducible results, even the ones that don’t go my way. Next stop: a Ph.D. and a career in academia, with a growing interest in HPC. My projects are in the Quest Log below.",
-    "I’m also an artist, which probably explains why this site looks the way it does.",
+    "As a kid, if I had a question, I kept searching until I knew the how and the why. At 13, that took me to the national math olympiad, and by 14 my evenings went into reading research papers and teaching myself to code. Now I study computer science at King Abdulaziz University and work as an AI/ML and green tech researcher and engineer, and I still can’t leave a question alone.",
+    "My biggest projects started as simple questions. Can a street bin be smarter? That became Aykah. How much do trees really cool Jeddah? That became Wahaj. I like doing all of it, from the data and the model to the wiring, and I’d rather show a result that went against me than hide it.",
+    "Next stop: a Ph.D. and a life in research, with bigger computers along the way.",
+    "I’m also an artist and a gamer, which probably explains why this site looks the way it does.",
   ],
   aboutPro: [
-    "I’m an AI/ML and green tech researcher and engineer, studying computer science at King Abdulaziz University. I like problems that sit between code and the real world, and I build my projects end to end, from the data and the model to the hardware.",
-    "In 2026 that meant Wahaj, a framework that measures from satellite data how much urban greening actually cools Jeddah, and Maeen, which catches pipeline leaks in real time. Wahaj won three international awards and two medals at the Seoul International Invention Fair 2026. Before that I designed and built Aykah, a patented solar-powered smart bin.",
-    "I care about honest, reproducible results, even the ones that don’t go my way. I’m working toward a Ph.D. and a career in academia, with a growing interest in high-performance computing. You’ll find my work under Research & projects below.",
+    "As a kid, if I had a question, I kept searching until I knew the how and the why. At 13, that took me to the national math olympiad, and by 14 my evenings went into reading research papers and teaching myself to code. Now I study computer science at King Abdulaziz University and work as an AI/ML and green tech researcher and engineer, and I still can’t leave a question alone.",
+    "My biggest projects started as simple questions. Can a street bin be smarter? That became Aykah. How much do trees really cool Jeddah? That became Wahaj. I like doing all of it, from the data and the model to the wiring, and I’d rather show a result that went against me than hide it.",
+    "I’m working toward a Ph.D. and a career in academia, with a growing interest in HPC.",
+    "I also draw, paint and play video games, which is where the arcade version of this site comes from.",
   ],
   highlight: "Youngest UN-Certified Saudi Researcher",
   highlightDetail: "Title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters, New York",
