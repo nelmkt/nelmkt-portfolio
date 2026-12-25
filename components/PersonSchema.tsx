@@ -27,7 +27,6 @@ const person = {
   jobTitle: "AI/ML Researcher & Engineer",
   disambiguatingDescription: "Youngest UN-certified Saudi researcher",
   subjectOf: [
-    { "@id": "https://nelmkt.com/photos/#gallery" },
     {
       "@type": "BlogPosting",
       headline: abroad.post.title,

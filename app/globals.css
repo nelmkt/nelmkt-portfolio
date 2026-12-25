@@ -4043,6 +4043,12 @@ html[data-mode="pro"] .quest h3 {
 html[dir="rtl"] .lang-list li.star .lang-name::after {
   margin-inline-start: 12px;
 }
+/* pro version: a plain star, the pixel one stays in arcade */
+html[data-mode="pro"] .lang-list li.star .lang-name::after {
+  width: 13px;
+  height: 13px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='1.6 1.8 20.8 20.8'%3E%3Cpath fill='%23f5b82e' stroke='%23f5b82e' stroke-width='1.6' stroke-linejoin='round' d='M12.00 3.30L14.65 9.25L21.13 9.93L16.29 14.29L17.64 20.67L12.00 17.41L6.36 20.67L7.71 14.29L2.87 9.93L9.35 9.25Z'/%3E%3C/svg%3E");
+}
 html[lang="ar"] #bonus .stage-label {
   font-weight: 700;
 }
@@ -7235,7 +7241,7 @@ html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main h2.stage-tag::
 /* newest article with the seoul photo: photo on one side, words on the other */
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post { grid-column: 1 / -1; grid-row: auto; display: grid; grid-template-rows: auto; grid-template-columns: minmax(0, 44%) minmax(0, 1fr); align-items: center; margin: 20px 0 0; padding: 0 !important; }
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-media { align-self: stretch; display: flex; flex-direction: column; height: auto; }
-html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-media a { flex: 1; display: block; }
+html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-shot { flex: 1; }
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post img { display: block; width: 100%; height: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 40%; }
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post figcaption { padding: 9px 16px 10px; font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); text-wrap: balance; }
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post > div { margin-inline: 28px; padding-block: 20px; }
@@ -7417,7 +7423,6 @@ html:root:root:root:not(#x):not(#y):not(#z) main .places dd { margin: 0; font-si
 html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child { padding-bottom: 11px; border-bottom: 1px solid var(--line); }
 html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dt { color: var(--accent); }
 html:root:root:root:not(#x):not(#y):not(#z) main .places > div:first-child dd { color: var(--ink); }
-html:root:root:root:not(#x):not(#y):not(#z) main .story-post .story-links { margin-top: 14px; }
 /* seoul picture: pixel art in arcade, the photo in pro */
 html:root:root:root:not(#x):not(#y):not(#z) main .story-post img.awards-photo { display: none; }
 html:root:root:root:not(#x):not(#y):not(#z)[data-mode="pro"] main .story-post img.awards-photo { display: block; }
@@ -7469,10 +7474,6 @@ html:root:root:root[lang="ar"] .start-screen .start-choice.choice-pro { font-fam
   html:root:root:root .start-screen .start-inner .start-sub span { white-space: normal; }
 }
 
-/* small link to the photos under the text at the end */
-html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links { margin: 0 0 6px; font-size: 13.5px; }
-html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links a { display: inline-block; padding: 6px 12px; color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
-
 /* ---- phones: one set of sizes, insets and gaps in every section, both versions ---- */
 @media (max-width: 600px) {
   html:root:root:root:not(#x):not(#y):not(#z) .hud { padding-inline: 16px !important; }
@@ -7486,8 +7487,6 @@ html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links a { display: i
   html:root:root:root:not(#x):not(#y):not(#z) main .story-post h3 { font-size: 19px !important; }
   html:root:root:root:not(#x):not(#y):not(#z) main :is(.story-chart figcaption, .story-photo figcaption > span, .stats dd, .trophy h3, .member h3, .school h3) { text-wrap: balance; }
   html:root:root:root:not(#x):not(#y):not(#z) main .places { gap: 10px; margin-top: 10px; }
-  html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links { font-size: 13px; }
-  html:root:root:root:not(#x):not(#y):not(#z) .footer .footer-links a { padding: 10px 12px; }
   html:root:root:root:not(#x):not(#y):not(#z) .hud .mode-switch { height: 28px !important; }
   /* larger areas to tap, same look */
   html:root:root:root:not(#x):not(#y):not(#z) .hud .hud-logo { padding-block: 11px !important; margin-block: -11px !important; }
