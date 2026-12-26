@@ -5,18 +5,19 @@ import EasterEggs, { playFx, tappable } from "./EasterEggs";
 import BrandIcon from "./BrandIcon";
 import CheatBox from "./CheatBox";
 import ContactIcon from "./ContactIcon";
-import CursorFx from "./CursorFx";
 import EasterEgg from "./EasterEgg";
 import PageFx from "./PageFx";
 import PixelHeart from "./PixelHeart";
 import PixelIcon from "./PixelIcon";
 import PixelText from "./PixelText";
+import Proof from "./Proof";
 import RunnerGame from "./RunnerGame";
 import StartScreen from "./StartScreen";
 import { type Lang, LangContext, LANG_KEY, TITLE_AR, TITLE_EN, applyLang, translate, useT } from "./lang";
 import { setMode, toggleTheme } from "./mode";
 import { cvPage, cvPdfs } from "./cv";
-import { abroad, academy, languages, links, party, profile, quests, skillTree, stages, trophies } from "./data";
+import "../app/pro.css";
+import { abroad, academy, languages, links, party, profile, proofs, quests, skillTree, stages, trophies } from "./data";
 
 const STORE_KEY = "nelmkt-collected";
 
@@ -35,24 +36,24 @@ const COOL_MAX = 12;
 const stories = [
   {
     id: "wahaj",
-    title: "Does greenery really cool a desert city?",
-    text: "Wahaj, my satellite study of Jeddah, says yes. The ground cooled by about 1.18 °C for every 30-meter patch that turned green outside the built-up area. It also caught an accurate AI model getting that cooling wrong by up to 7.2 °C.",
+    title: "Wahaj: how much greenery cools Jeddah",
+    text: "I used satellite data to measure how much the ground in Jeddah cools when an area turns green. Outside the built-up area it cooled by about 1.18 °C for every 30-meter patch that turned green. I also tested an AI model that predicts ground temperature accurately, and it got that cooling wrong by up to 7.2 °C.",
     awards: ["Gold medal for best international invention, Seoul 2026", "Special awards from Thailand, Taiwan and Hong Kong", "Special medal for breakthrough invention", "Poster finalist, Saudi HPC/AI Conference 2026, KAUST"],
     links: [
       { label: "Read the research", url: "https://doi.org/10.5281/zenodo.23168529" },
-      { label: "See the awards", url: "https://x.com/nelmkt/status/2130191466756493548" },
-      { label: "See the KAUST result", url: "/proof/kaust-hpcai-finalist.png" },
+      { label: "See the awards", url: "siif" },
+      { label: "See the KAUST result", url: "kaust" },
     ],
   },
   {
     id: "aykah",
-    title: "What if the bin did the explaining?",
-    text: "I asked 222 people about waste in Jeddah. 72% blamed a lack of public awareness, and 82% backed smarter technology. So I invented Aykah, a bin with a screen that shows you what to do. It runs on solar power, senses how full it is and filters odors. I built the first one in high school with about 504 SAR of electronics.",
+    title: "Aykah: a solar-powered smart bin",
+    text: "I surveyed 222 people about waste in Jeddah. 72% blamed a lack of public awareness and 82% supported smarter technology, so I gave Aykah a screen that shows people how to use it. It runs on solar power, senses how full it is and filters odors. I built the first one in high school with about 504 SAR of electronics.",
     awards: ["Patent No. SA495068330", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
       { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
       { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
-      { label: "See the award", url: "/proof/unccd-cop16-young-researchers.jpg" },
+      { label: "See the award", url: "cop16" },
     ],
   },
 ];
@@ -63,6 +64,20 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
   const [lang, setLang] = useState<Lang>(home);
   const tr = (s: string) => translate(lang, s).replace(/ (?=°)/g, "\u00a0").replace(/ (?=[\d.]+\u00a0°)/g, "\u00a0").replace(/(\d-)(?=meter)/g, "$1\u2060").replace(/( an?) /g, "$1\u00a0").replace(/(SIIF|i3EC|COP16) (?=20\d\d)/g, "$1\u00a0").replace(/(\d{4}) – (\d{4})/g, "$1\u00a0–\u00a0$2").replace(/(\d) (m|km)\b/g, "$1\u00a0$2").replace(/هونغ كونغ/g, "هونغ\u00a0كونغ");
   const ar = lang === "ar";
+  const comma = ar ? "، " : ", ";
+  const [proof, setProof] = useState<string | null>(null);
+  // a picture opens on top of the page, everything else is a normal link
+  const proofLink = (at: string) =>
+    proofs[at]
+      ? {
+          href: proofs[at].pictures[0].src,
+          onClick: (e: React.MouseEvent) => {
+            if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+            e.preventDefault();
+            setProof(at);
+          },
+        }
+      : { href: at };
 
   // on phones, quest highlights start folded so one card never fills the screen
   const [phone, setPhone] = useState(false);
@@ -203,7 +218,6 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
   return (
     <LangContext.Provider value={lang}>
-      <CursorFx />
       <StartScreen />
       <EasterEggs />
       <PageFx />
@@ -233,10 +247,10 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         </button>
         <div className="mode-switch" role="group" aria-label={tr("Choose view")}>
           <button type="button" className="ms-arcade" onClick={() => setMode("arcade")}>
-            {tr("ARCADE")}
+            <Dual a="ARCADE" p="Arcade" />
           </button>
           <button type="button" className="ms-pro" onClick={() => setMode("pro")}>
-            {tr("PRO")}
+            <Dual a="PRO" p="Pro" />
           </button>
         </div>
         <div className="hud-hearts" aria-hidden="true" onClick={tappable}>
@@ -255,7 +269,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 <img className="portrait-img" src="/portrait.jpg" alt={tr("Pixel-art portrait of Nelly")} width={433} height={412} />
                 <img className="portrait-photo" src="/photo.jpg" alt={tr("Photo of Nelly Almaktoum")} width={640} height={640} loading="lazy" />
               </div>
-              <p className="player-handle">@{profile.handle}</p>
+              <p className="player-handle"><bdi dir="ltr">@{profile.handle}</bdi></p>
               <p className="player-role">{tr("AI/ML & Green Tech Researcher & Engineer")}</p>
               <div className="xp arcade-only">
                 <span>LV</span>
@@ -278,11 +292,11 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 return (
                   <div className="player-headline">
                     <p className="hl-school">{school}</p>
-                    <ul className="hl-chips">
-                      {badges.map((b) => (
-                        <li key={b} className="hl-chip"><bdi>{b}</bdi></li>
+                    <p className="hl-list">
+                      {badges.map((b, i) => (
+                        <span key={b}>{i > 0 && " | "}<bdi>{b}</bdi></span>
                       ))}
-                    </ul>
+                    </p>
                   </div>
                 );
               })()}
@@ -314,7 +328,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
               <article key={w.id} className="box story">
                 {w.id === "wahaj" ? (
                   <figure className="story-media story-chart">
-                    <figcaption>{tr("Change in ground temperature (°C) by green patches, out of 9. Thin lines are 95% ranges.")}</figcaption>
+                    <figcaption>{tr("Change in ground temperature (°C) by number of green patches, out of 9. Thin lines are 95% confidence intervals.")}</figcaption>
                     <div className="cool" role="img" aria-label={tr("The more greenery, the cooler the ground: from 2.8 °C cooler with 1–2 green patches to 10.8 °C cooler with 9")}>
                       {cooling.map((d) => (
                         <div key={d.patches} className="cool-col" aria-hidden="true">
@@ -330,27 +344,13 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                   </figure>
                 ) : (
                   <figure className="story-media story-photo">
-                    <img src="/projects/aykah-bin.webp" alt={tr("The Aykah smart bin: a metal body with a screen opening on the front, round side lights and a blue leaf logo")} width={1280} height={720} loading="lazy" />
+                    <img src="/projects/aykah-bin.webp" alt={tr(quests[2].imageAlt)} width={1280} height={720} loading="lazy" />
                     <figcaption>
-                      <span>{tr("Four systems, one design")}</span>
-                      <dl>
-                        <div>
-                          <dt>{tr("Solar power")}</dt>
-                          <dd>{tr("panel on the lid")}</dd>
-                        </div>
-                        <div>
-                          <dt>{tr("Fill sensor")}</dt>
-                          <dd>{tr("never touches the waste")}</dd>
-                        </div>
-                        <div>
-                          <dt>{tr("Live screen")}</dt>
-                          <dd>{tr("shows you what to do")}</dd>
-                        </div>
-                        <div>
-                          <dt>{tr("Air filter")}</dt>
-                          <dd>{tr("cuts the odors")}</dd>
-                        </div>
-                      </dl>
+                      <ul>
+                        {["Solar panel on the lid", "Screen on the front", "Ultrasonic fill sensor", "Air filter"].map((x) => (
+                          <li key={x}>{tr(x)}</li>
+                        ))}
+                      </ul>
                     </figcaption>
                   </figure>
                 )}
@@ -365,7 +365,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 </ul>
                 <p className="story-links">
                   {w.links.map((l) => (
-                    <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer">
+                    <a key={l.url} {...proofLink(l.url)} target="_blank" rel="noopener noreferrer">
                       {tr(l.label)}
                     </a>
                   ))}
@@ -386,7 +386,6 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 </figcaption>
               </figure>
               <div>
-                <p className="story-kicker"><Dual a="WORLD MAP" p="My work abroad" /></p>
                 <h3 aria-level={2}>{tr(abroad.title)}</h3>
                 <dl className="places">
                   {abroad.places.map((x) => (
@@ -427,8 +426,8 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             ))}
             </div>
             <div className="dialog-side">
-              <p className="chips-label">{tr("FOCUS AREAS")}</p>
-              <ul className="chips">
+              <p className="chips-label"><Dual a="FOCUS AREAS" p="Focus areas" /></p>
+              <ul className="focus">
                 {profile.interests.map((i) => (
                   <li key={i}>{tr(i)}</li>
                 ))}
@@ -462,7 +461,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
         <section id="quests" className="stage">
           <StageTag code="1-3" label="QUEST LOG" pro="Research & projects" />
-          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more")}</p>
           <div className="quests">
             {quests.map((q, i) => (
               <article key={q.id} className="box quest ramp" style={ramp(i, quests.length)}>
@@ -475,14 +474,9 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="quest-media-tag" aria-hidden="true">
-                    <Dual a="OPEN" p="View project" /> <PixelIcon name="play" size={8} />
-                  </span>
                 </a>
                 <div className="quest-body">
-                  <p className="quest-status">
-                    <Dual a={q.status} p={q.statusPro} />
-                  </p>
+                  <p className="quest-status pro-only">{tr(q.status)}</p>
                   <h3>
                     <a href={q.url} target="_blank" rel="noreferrer">
                       {ar ? (
@@ -492,17 +486,16 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                       )}
                     </a>
                   </h3>
-                  <p>{q.hook && <strong className="quest-hook">{tr(q.hook)} </strong>}{tr(q.summary)}</p>
+                  <p>{tr(q.summary)}</p>
                   <details className="quest-details" open={!phone}>
                     <summary>
                       <h4>
-                        {q.specs ? <Dual a="ABILITIES" p="What it does" /> : <Dual a="OBJECTIVES CLEARED" p="Highlights" />}
-                        <span className="quest-count">{q.objectives.length}</span>
+                        <Dual a="OBJECTIVES CLEARED" p="Highlights" />
                       </h4>
                     </summary>
-                    <ul className={q.specs ? "objectives specs" : "objectives"}>
+                    <ul className="objectives">
                       {q.objectives.map((o) => (
-                        <li key={o}>{q.specs ? <><b>{tr(o).split(": ")[0]}</b><span>{tr(o).split(": ")[1]}</span></> : tr(o)}</li>
+                        <li key={o}>{tr(o)}</li>
                       ))}
                     </ul>
                   </details>
@@ -521,11 +514,11 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                       </a>
                     </li>
                   </ul>
-                  <ul className="chips small">
-                    {q.tags.map((t) => (
-                      <li key={t}>{tr(t)}</li>
+                  <p className="tags">
+                    {q.tags.map((x, n) => (
+                      <span key={x}>{n > 0 && comma}<bdi>{tr(x)}</bdi></span>
                     ))}
-                  </ul>
+                  </p>
                 </div>
               </article>
             ))}
@@ -541,8 +534,8 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
             const list = trophies.filter((t) => t.group === g);
             return (
               <div key={g} className="trophy-group">
-                <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count" onClick={tappable}>{list.length}</span></h3>
-                <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
+                <h3 className="sub-tag"><Dual a={a} p={p} /> <span className="group-count" onClick={tappable}>({list.length})</span></h3>
+                <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more")}</p>
                 <ol className="trophies">
                   {list.map((t, i) => (
                     <li key={t.title} className={`box trophy ramp ${t.tier}`} style={ramp(i, list.length)}>
@@ -562,8 +555,8 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                         <span className="trophy-date">{tr(t.year)}</span>
                         <span className="trophy-by">{tr(t.by)}</span>
                         {t.proof && (
-                          <a className="trophy-proof" href={t.proof} target="_blank" rel="noopener noreferrer">
-                            {tr("View proof")} {ar ? "↖" : "↗"}
+                          <a className="trophy-proof" {...proofLink(t.proof)} target="_blank" rel="noopener noreferrer">
+                            {tr("View proof")}
                           </a>
                         )}
                       </div>
@@ -592,7 +585,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <section id="skills" className="stage">
           <StageTag code="1-6" label="SKILL TREE" pro="Technical skills" />
           <div className="box lang-panel">
-            <h3>{tr("LANGUAGES & FRAMEWORKS")}</h3>
+            <h3><Dual a="LANGUAGES & FRAMEWORKS" p="Languages & frameworks" /></h3>
             <ul className="lang-list">
               {languages.map((l) => (
                 <li key={l.name} className={l.name === "Python" ? "star" : undefined}>
@@ -608,16 +601,16 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
               ))}
             </ul>
           </div>
-          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more")}</p>
           <div className="branches">
             {skillTree.map((b, i) => (
               <div key={b.branch} className="box branch ramp" style={ramp(i, skillTree.length)}>
-                <h3>{ar ? tr(b.branch) : b.branch.toUpperCase()}</h3>
-                <ul className="chips">
-                  {b.items.map((i) => (
-                    <li key={i}>{tr(i)}</li>
+                <h3>{tr(b.branch)}</h3>
+                <p className="skills-text">
+                  {b.items.map((x, n) => (
+                    <span key={x}>{n > 0 && comma}<bdi>{tr(x)}</bdi></span>
                   ))}
-                </ul>
+                </p>
               </div>
             ))}
           </div>
@@ -625,11 +618,10 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
         <section id="party" className="stage">
           <StageTag code="1-7" label="PARTY & GUILDS" pro="Leadership & community" />
-          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more →")}</p>
+          <p className="swipe-hint" aria-hidden="true">{tr("Swipe for more")}</p>
           <ul className="party">
             {party.map((p, i) => (
               <li key={p.role + p.where} className="box member ramp" style={ramp(i, party.length)}>
-                <span className="slot">{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3>{tr(p.role)}</h3>
                   <p>{tr(p.where)}</p>
@@ -650,7 +642,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
               <h3>
                 <Dual a="MY FULL CV" p="My full CV" />
               </h3>
-              <p>{tr("Education, research, patent, awards, leadership and activities, all in one place.")}</p>
+              <p>{tr("Education, research, patent, awards, leadership and activities.")}</p>
               <div className="cv-actions">
                 <a className="cv-btn primary" href={cvPage[ar ? "ar" : "en"]}>
                   {tr("View CV")}
@@ -684,8 +676,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                   <ContactIcon name={l.label} />
                   <BrandIcon name={l.label} />
                   <span className="link-label">{tr(l.label)}</span>
-                  <span className="link-value">{l.value}</span>
-                  <PixelIcon name="play" size={10} />
+                  <span className="link-value"><bdi dir="ltr">{l.value}</bdi></span>
                 </a>
               </li>
             ))}
@@ -695,13 +686,13 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
 
       <footer className="footer">
         <p className="thanks arcade-only">{tr("THANKS FOR PLAYING!")}</p>
-        <p className="thanks thanks-pro pro-only">{tr("Thanks for stopping by.")}</p>
         <EasterEgg />
         <p className="footer-copy">{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS").replace(/ - /g, "\u00a0- ")}</p>
         <p className="footer-about">
           {tr("Nelly Almaktoum is an AI/ML and green tech researcher and engineer and the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}
         </p>
       </footer>
+      <Proof id={proof} onClose={() => setProof(null)} />
     </LangContext.Provider>
   );
 }

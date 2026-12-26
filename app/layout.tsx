@@ -24,14 +24,7 @@ const digits = localFont({
   ],
 });
 const body = Chakra_Petch({ weight: ["400", "500", "600", "700"], subsets: ["latin"], variable: "--font-body" });
-const pro = localFont({ src: "./fonts/IBMPlexSans-Variable.woff2", weight: "100 700", variable: "--font-pro", preload: false });
-const proHeading = localFont({
-  src: "./fonts/IBMPlexSans-Variable.woff2",
-  weight: "100 700",
-  variable: "--font-pro-heading",
-  preload: false,
-  declarations: [{ prop: "size-adjust", value: "150%" }],
-});
+const pro = localFont({ src: "./fonts/IBMPlexSans-Variable.woff2", weight: "100 700", variable: "--font-pro", preload: false, adjustFontFallback: false });
 const arabic = Noto_Kufi_Arabic({ weight: ["400", "500", "700"], subsets: ["arabic"], variable: "--font-ar" });
 const arabicHeading = localFont({
   src: "./fonts/NotoKufiArabic-Variable.woff2",
@@ -54,7 +47,7 @@ export const metadata: Metadata = {
   keywords: ["Nelly Almaktoum", "نيللي المكتوم", "nelmkt", "youngest UN-certified Saudi researcher", "youngest United Nations-certified Saudi researcher", "أصغر باحثة سعودية معتمدة من الأمم المتحدة", "excellence in research technology sector", "UNCCD COP16 Young Researchers Award", "SIIF 2026", "Aykah", "Wahaj", "King Abdulaziz University", "AI/ML researcher", "machine learning engineer", "green tech", "green technology", "machine learning", "artificial intelligence", "React", "Next.js", "high-performance computing", "HPC", "Saudi researcher", "باحثة سعودية", "التقنيات الخضراء", "جائزة الباحثين الشباب", "الميدالية الذهبية لأفضل اختراع دولي", "معرض سيول الدولي للاختراعات", "وهّاج", "آيكة", "مَعين", "Maeen", "جامعة الملك عبدالعزيز"],
   openGraph: {
     title: "Nelly Almaktoum",
-    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026. Press start.",
+    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026.",
     url: "https://nelmkt.com",
     siteName: "Nelly Almaktoum",
     type: "website",
@@ -70,7 +63,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Nelly Almaktoum",
-    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026. Press start.",
+    description: "AI/ML and green tech researcher and engineer at King Abdulaziz University, and the youngest UN-certified Saudi researcher. 18 awards and honors, including the UNCCD COP16 Young Researchers Award at 16, three awards and two medals at SIIF 2026.",
     images: ["/og.png"],
   },
   icons: { icon: "/favicon.svg" },
@@ -82,7 +75,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${pixel.variable} ${banner.variable} ${digits.variable} ${body.variable} ${pro.variable} ${proHeading.variable} ${arabic.variable} ${arabicHeading.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${pixel.variable} ${banner.variable} ${digits.variable} ${body.variable} ${pro.variable} ${arabic.variable} ${arabicHeading.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: modeBootScript }} />
       </head>

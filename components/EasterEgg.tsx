@@ -67,7 +67,7 @@ export default function EasterEgg() {
       type="button"
       className={`egg${decoded ? " open" : ""}`}
       onClick={toggle}
-      data-hint={decoded ? undefined : t("▸ tap to decode")}
+      data-hint={decoded ? undefined : t("tap to decode")}
       aria-label={
         decoded
           ? t(`Decoded message: ${secret}. Click to encode again.`)

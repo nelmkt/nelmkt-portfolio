@@ -32,7 +32,6 @@ export default function CardPage() {
   return (
     <main className="cp" lang="en" dir="ltr">
       <div className="cp-inner">
-        <p className="cp-kicker">PLAYER 1</p>
         <h1 className="cp-name">
           <span>NELLY</span>
           <span>ALMAKTOUM</span>
@@ -70,15 +69,10 @@ export default function CardPage() {
                   <span className="cp-row-label">{r.label}</span>
                   <span className="cp-row-value">{r.value}</span>
                 </span>
-                <span className="cp-chev" aria-hidden="true">›</span>
               </a>
             </li>
           ))}
         </ul>
-
-        <p className="cp-foot">
-          <a href="/">nelmkt.com</a>
-        </p>
       </div>
     </main>
   );
