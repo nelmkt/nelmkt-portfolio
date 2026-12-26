@@ -343,6 +343,8 @@ export const AR: Record<string, string> = {
   "Wahaj’s awards from SIIF 2026": "جوائز وهّاج من معرض SIIF 2026",
   "Nelly Almaktoum’s Wahaj stand at the Seoul International Invention Fair 2026, under the Saudi Arabia banner": "ركن وهّاج لنيللي المكتوم في معرض سيؤول الدولي للاختراعات 2026 تحت راية المملكة العربية السعودية",
   "See the post on X": "شاهد المنشور على X",
+  "Presenting the team’s goals, September 2026": "عرض أهداف القسم التقني، سبتمبر 2026",
+  "Nelly Almaktoum presenting the Waed Students Community technical team’s goals to the deanship at King Abdulaziz University, September 2026": "نيللي المكتوم تعرض أهداف القسم التقني لمجتمع طلاب واعد أمام العمادة في جامعة الملك عبدالعزيز، سبتمبر 2026",
   "Young Researchers at UNCCD COP16": "الباحثون الشباب في مؤتمر الأطراف COP16",
   "The researchers selected at UNCCD COP16, Nelly Almaktoum among them": "الباحثون المختارون في مؤتمر الأطراف COP16، ومن بينهم نيللي المكتوم",
   "IEEE Ideation Competition, January 2025": "مسابقة IEEE للأفكار الإبداعية، يناير 2025",

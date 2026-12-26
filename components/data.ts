@@ -305,7 +305,7 @@ export const skillTree = [
 ];
 
 export const party = [
-  { role: "Technical Team Lead", where: "Waed Students Community, KAU", when: "Sep 2026 – Present" },
+  { role: "Technical Team Lead", where: "Waed Students Community, KAU", when: "Sep 2026 – Present", proof: "waed" },
   { role: "Webmaster", where: "IEEE KAU SB (Female) Research Community, 2027 term", when: "Nov 2026 – Present" },
   { role: "Tech Department Member", where: "IEEE, 2027 term", when: "Oct 2026 – Present" },
   { role: "Tech Department Vice Leader", where: "Programming Club, 2027 term", when: "Oct 2026 – Present" },
@@ -421,6 +421,12 @@ export const proofs: Record<string, { title: string; pictures: Picture[]; link?:
   olympiad: {
     title: "National Mathematics Olympiad, 2022",
     pictures: [{ src: "/proof/math-olympiad-2022.jpg", size: [471, 358], alt: "Nelly Almaktoum’s certificate for reaching the final stage of the National Mathematics Olympiad 2022" }],
+    page: true,
+  },
+  waed: {
+    title: "Presenting the team’s goals, September 2026",
+    pictures: [{ src: "/proof/nelly-almaktoum-waed-presentation-2026.jpg", size: [635, 611], alt: "Nelly Almaktoum presenting the Waed Students Community technical team’s goals to the deanship at King Abdulaziz University, September 2026" }],
+    link: { label: "See the post on X", url: "https://x.com/nelmkt/status/2104265709354139674" },
     page: true,
   },
   appreciation: {

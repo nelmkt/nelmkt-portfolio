@@ -626,6 +626,11 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                   <h3>{tr(p.role)}</h3>
                   <p>{tr(p.where)}</p>
                   <p className="member-when">{tr(p.when)}</p>
+                  {p.proof && (
+                    <a className="trophy-proof" {...proofLink(p.proof)} target="_blank" rel="noopener noreferrer">
+                      {tr("View proof")}
+                    </a>
+                  )}
                 </div>
               </li>
             ))}
