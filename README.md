@@ -12,7 +12,7 @@ you can look at it two ways: an arcade version (pink, pixel fonts, a little runn
 
 the cv is at /cv and /cv/ar, and /card is the page the qr code on my business card opens.
 
-made with react, next.js and typescript, static export, hosted on cloudflare. the css is all hand written.
+made with react, next.js and typescript, static export, hosted on cloudflare. plain css, no framework.
 
 ## running it
 

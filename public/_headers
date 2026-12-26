@@ -17,3 +17,12 @@
 /nelly-almaktoum.vcf
   Content-Type: text/vcard; charset=utf-8
   Content-Disposition: attachment; filename="nelly-almaktoum.vcf"
+
+/proof/*
+  Cache-Control: public,max-age=604800
+
+# other people are named or shown on these two, so they stay out of image search
+/proof/unccd-cop16-young-researchers.jpg
+  X-Robots-Tag: noindex
+/proof/kaust-hpcai-finalist.png
+  X-Robots-Tag: noindex

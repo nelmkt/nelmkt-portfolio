@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import "../app/start.css";
 import PixelText from "./PixelText";
 import { profile } from "./data";
 import { useT } from "./lang";
@@ -124,7 +125,6 @@ export default function StartScreen() {
 
       <div className="start-inner">
         <div className="start-top">
-          <p className="start-kicker">{t("NELMKT PRESENTS")}</p>
           <h1 className="start-title">
             NELLY
             <br />
@@ -133,7 +133,6 @@ export default function StartScreen() {
           <p className="start-ar">
             <PixelText text={profile.nameAr} size={14} scale={3} shadow="#b8306f" />
           </p>
-          <div className="start-thermal" aria-hidden="true" />
         </div>
         <div className="start-bottom">
           <p className="start-sub">

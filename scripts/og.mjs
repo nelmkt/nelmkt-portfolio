@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const W = 1200, H = 630, HZ = 410;
+const W = 1200, H = 630, HZ = 430;
 
 const grid = (rows, x0, y0, s, colors) =>
   rows
@@ -33,7 +33,7 @@ for (let i = 0; i < 40; i++) {
 let floor = "";
 for (let i = -12; i <= 12; i++) floor += `<line x1="${W / 2}" y1="${HZ}" x2="${W / 2 + i * 150}" y2="${H}"/>`;
 [8, 22, 42, 70, 108, 160, 220].forEach((d) => (floor += `<line x1="0" y1="${HZ + d}" x2="${W}" y2="${HZ + d}"/>`));
-const slats = [[HZ - 70, 6], [HZ - 48, 9], [HZ - 26, 12]]
+const slats = [[HZ - 52, 4], [HZ - 35, 6], [HZ - 18, 8]]
   .map(([y, h]) => `<rect x="${W / 2 - 220}" y="${y}" width="440" height="${h}" fill="url(#sky)"/>`)
   .join("");
 
@@ -77,10 +77,6 @@ const svg = `
     <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#ffd000"/><stop offset=".5" stop-color="#ff6a00"/><stop offset="1" stop-color="#ff1f7a"/>
     </linearGradient>
-    <linearGradient id="rainbow" x1="0" x2="1">
-      <stop offset="0" stop-color="#ff1f7a"/><stop offset=".2" stop-color="#ff6a00"/><stop offset=".4" stop-color="#ffd000"/>
-      <stop offset=".6" stop-color="#00d25b"/><stop offset=".8" stop-color="#0091ff"/><stop offset="1" stop-color="#8a2be2"/>
-    </linearGradient>
     <linearGradient id="fade" x1="0" y1="${HZ}" x2="0" y2="${H}" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ff3d8b" stop-opacity="0"/><stop offset=".35" stop-color="#ff3d8b" stop-opacity=".5"/>
     </linearGradient>
@@ -90,22 +86,20 @@ const svg = `
   <rect y="${HZ}" width="${W}" height="${H - HZ}" fill="#08030a"/>
   ${stars}
   <g clip-path="url(#above)">
-    <circle cx="${W / 2}" cy="${HZ}" r="210" fill="url(#sun)"/>
+    <circle cx="${W / 2}" cy="${HZ}" r="138" fill="url(#sun)"/>
     ${slats}
   </g>
   <g stroke="url(#fade)" stroke-width="2.5">${floor}</g>
   <rect y="${HZ - 1}" width="${W}" height="3" fill="#ff3d8b" opacity=".7"/>
 
-  <text x="${W / 2}" y="78" font-size="18" font-family="Press Start 2P" fill="#ff8cc0" text-anchor="middle" letter-spacing="4">NELMKT PRESENTS</text>
-  ${shadowed("NELLY ALMAKTOUM", W / 2, 178, 62, "Press Start 2P", 4)}
-  ${pixelArabic("نيللي المكتوم", W / 2, 222, 17, 4)}
+  ${shadowed("NELLY ALMAKTOUM", W / 2, 128, 62, "Press Start 2P", 4)}
+  ${pixelArabic("نيللي المكتوم", W / 2, 164, 17, 4)}
 
-  ${grid(SPRITE, 150, HZ + 40, 7, SPRITE_COLORS)}
+  ${grid(SPRITE, 150, HZ + 38, 7, SPRITE_COLORS)}
   <rect x="${W / 2 - 230}" y="${H - 104}" width="460" height="58" fill="#ffffff" stroke="#1a0612" stroke-width="4"/>
   <rect x="${W / 2 - 222}" y="${H - 96}" width="460" height="58" fill="none" stroke="#1a0612" stroke-width="4" opacity=".6"/>
   <polygon points="${W / 2 - 200},${H - 87} ${W / 2 - 200},${H - 63} ${W / 2 - 184},${H - 75}" fill="#ff1f7a"/>
   <text x="${W / 2 + 14}" y="${H - 64}" font-size="24" font-family="Press Start 2P" fill="#3b0f2e" text-anchor="middle">NELMKT.COM</text>
-  <rect y="${H - 10}" width="${W}" height="10" fill="url(#rainbow)"/>
 </svg>`;
 
 const png = new Resvg(svg, {
