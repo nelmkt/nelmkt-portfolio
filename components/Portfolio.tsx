@@ -294,7 +294,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                     <p className="hl-school">{school}</p>
                     <p className="hl-list">
                       {badges.map((b, i) => (
-                        <span key={b}>{i > 0 && " | "}<bdi>{b}</bdi></span>
+                        <span key={b}>{i > 0 && <span className="sep"> | </span>}<bdi>{b}</bdi></span>
                       ))}
                     </p>
                   </div>
@@ -516,7 +516,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                   </ul>
                   <p className="tags">
                     {q.tags.map((x, n) => (
-                      <span key={x}>{n > 0 && comma}<bdi>{tr(x)}</bdi></span>
+                      <span key={x}>{n > 0 && <span className="sep">{comma}</span>}<bdi>{tr(x)}</bdi></span>
                     ))}
                   </p>
                 </div>
@@ -608,7 +608,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 <h3>{tr(b.branch)}</h3>
                 <p className="skills-text">
                   {b.items.map((x, n) => (
-                    <span key={x}>{n > 0 && comma}<bdi>{tr(x)}</bdi></span>
+                    <span key={x}>{n > 0 && <span className="sep">{comma}</span>}<bdi>{tr(x)}</bdi></span>
                   ))}
                 </p>
               </div>
