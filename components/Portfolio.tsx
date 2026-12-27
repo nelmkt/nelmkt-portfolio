@@ -292,11 +292,11 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
                 return (
                   <div className="player-headline">
                     <p className="hl-school">{school}</p>
-                    <p className="hl-list">
-                      {badges.map((b, i) => (
-                        <span key={b}>{i > 0 && <span className="sep"> | </span>}<bdi>{b}</bdi></span>
+                    <ul className="hl-list">
+                      {badges.map((b) => (
+                        <li key={b}><bdi>{b}</bdi></li>
                       ))}
-                    </p>
+                    </ul>
                   </div>
                 );
               })()}

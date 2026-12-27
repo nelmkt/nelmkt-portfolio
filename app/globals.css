@@ -3679,9 +3679,24 @@ html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .story-p
   html:root:root:root:not(#x):not(#y):not(#z)[dir="rtl"]:where(:not([data-mode="pro"])) .to-top { right: auto !important; left: 12px !important; }
 }
 
-/* arcade: names line, focus areas, tags and skills are plain text */
-html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .hl-list { margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink); }
-html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .hl-list bdi { white-space: nowrap; }
+/* arcade: the badges under the school sit in small square boxes */
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .hl-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .hl-list bdi {
+  display: block;
+  padding: 5px 8px;
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .hl-list bdi { border-width: 2px; font-size: 12.5px; }
+}
+
+/* arcade: focus areas, tags and skills are plain text */
 html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .focus { margin: 6px 0 0; padding: 0; list-style: none; }
 html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .focus li { padding-block: 7px; font-size: 15px; line-height: 1.45; }
 html:root:root:root:not(#x):not(#y):not(#z):not([data-mode="pro"]) main .focus li + li { border-top: 1px solid var(--line); }
