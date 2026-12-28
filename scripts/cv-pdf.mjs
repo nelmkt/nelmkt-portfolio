@@ -18,7 +18,7 @@ const jobs = [
 // segoe ui works, and so do words without vowel marks. only the pdf changes, the page keeps its look
 const arabic = `(() => {
   const style = document.createElement("style");
-  style.textContent = '@media print { .cv-wrap[dir="rtl"], .cv-wrap[dir="rtl"] * { font-family: "Segoe UI", sans-serif !important; } .cv-wrap[dir="rtl"] { font-size: 8.9pt !important; line-height: 1.36 !important; } }';
+  style.textContent = '@media print { .cv-wrap[dir="rtl"], .cv-wrap[dir="rtl"] * { font-family: "Segoe UI", sans-serif !important; } .cv-wrap[dir="rtl"] { font-size: 8.9pt !important; line-height: 1.36 !important; } .cv-wrap:not([dir="rtl"]) { font-family: var(--font-pro), "Segoe UI", sans-serif !important; } }';
   document.head.appendChild(style);
   const texts = document.createTreeWalker(document.querySelector(".cv-doc"), NodeFilter.SHOW_TEXT);
   while (texts.nextNode()) texts.currentNode.data = texts.currentNode.data.replace(/[\\u064b-\\u0652\\u0670]/g, "");
@@ -45,7 +45,7 @@ const devtools = await new Promise((done, fail) => {
   });
 });
 
-for (const { lang, page, file } of jobs) {
+for (const { page, file } of jobs) {
   const tab = await (await fetch(`http://${devtools}/json/new?about:blank`, { method: "PUT" })).json();
   const socket = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((done) => (socket.onopen = done));
@@ -68,7 +68,7 @@ for (const { lang, page, file } of jobs) {
   await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}${page}` });
   await new Promise((done) => setTimeout(done, 2000));
   await run("document.fonts.ready");
-  if (lang === "ar") await run(arabic);
+  await run(arabic);
   const { data } = await send("Page.printToPDF", { preferCSSPageSize: true, printBackground: true });
   writeFileSync(join(root, "public", file), Buffer.from(data, "base64"));
   socket.close();

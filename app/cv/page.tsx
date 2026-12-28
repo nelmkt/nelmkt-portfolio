@@ -4,7 +4,7 @@ import { share } from "../../components/share";
 
 const title = "Nelly Almaktoum | CV";
 const description =
-  "The CV of Nelly Almaktoum, AI/ML and green tech researcher and engineer at King Abdulaziz University and the youngest UN-certified Saudi researcher: UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.";
+  "The CV of Nelly Almaktoum, AI/ML and green tech researcher and engineer at King Abdulaziz University. Title of Youngest UN-Certified Saudi Researcher from UN Open Source Week 2025 in New York, UNCCD COP16 Young Researchers Award, three awards and two medals at SIIF 2026.";
 
 export const metadata: Metadata = {
   title,

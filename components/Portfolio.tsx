@@ -694,7 +694,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
         <EasterEgg />
         <p className="footer-copy">{tr("© 2027 Nelly Almaktoum - Built with React, Next.js, TypeScript, HTML & CSS").replace(/ - /g, "\u00a0- ")}</p>
         <p className="footer-about">
-          {tr("Nelly Almaktoum is an AI/ML and green tech researcher and engineer and the youngest United Nations-certified Saudi researcher, a title for excellence in research in the technology sector from UN Open Source Week at the UN Headquarters in New York, June 2025. At 16, she also won the UNCCD COP16 Young Researchers Award for Aykah.")}
+          {tr("Nelly Almaktoum is an AI/ML and green tech researcher and engineer. In June 2025, at UN Open Source Week at the United Nations Headquarters in New York, she received the title of Youngest UN-Certified Saudi Researcher for excellence in research in the technology sector. At 16, she won the UNCCD COP16 Young Researchers Award for Aykah.")}
         </p>
       </footer>
       <Proof id={proof} onClose={() => setProof(null)} />

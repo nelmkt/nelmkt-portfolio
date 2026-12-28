@@ -5,7 +5,7 @@ import { share } from "../../components/share";
 
 const title = "Nelly Almaktoum | Contact";
 const description =
-  "Save Nelly Almaktoum’s contact details: AI/ML and green tech researcher and engineer at King Abdulaziz University, youngest UN-certified Saudi researcher.";
+  "Save Nelly Almaktoum’s contact details: AI/ML and green tech researcher and engineer at King Abdulaziz University, Jeddah.";
 
 export const metadata: Metadata = {
   title,
