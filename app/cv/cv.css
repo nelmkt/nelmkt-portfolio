@@ -261,7 +261,7 @@ body:has(.cv-wrap) a {
   }
   .cv-doc {
     max-width: none;
-    box-shadow: none;
+    border: 0;
     padding: 0;
   }
   .cv-wrap {

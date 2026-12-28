@@ -25,7 +25,7 @@ const person = {
   url: "https://nelmkt.com/",
   image: [awardsPhoto, "https://nelmkt.com/photo.jpg", "https://nelmkt.com/portrait.jpg"],
   jobTitle: "AI/ML Researcher & Engineer",
-  disambiguatingDescription: "Youngest UN-certified Saudi researcher",
+  disambiguatingDescription: "AI/ML and green tech researcher and engineer in Jeddah, Saudi Arabia, who received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week 2025",
   subjectOf: [
     {
       "@type": "BlogPosting",
@@ -67,7 +67,7 @@ const person = {
     },
   ],
   description:
-    "AI/ML and green tech researcher and engineer at King Abdulaziz University and the youngest UN-certified Saudi researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), a title won for excellence in research in the technology sector at UN Open Source Week, UN Headquarters, New York. Builds machine learning systems and hardware for environmental problems: Wahaj on urban heat, Maeen on pipeline leaks and Aykah, a patented smart bin. Holder of 18 awards and honors in total, including 6 awards and 3 medals, among them the UNCCD COP16 Young Researchers Award at 16 and three international special awards and two medals at the Seoul International Invention Fair 2026. نيللي المكتوم: باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء وأصغر باحثة سعودية معتمدة من الأمم المتحدة، حاصلة على 18 جائزة وتكريمًا، منها جائزة الباحثين الشباب في COP16 وثلاث جوائز دولية وميداليتان في معرض سيؤول الدولي للاختراعات 2026.",
+    "AI/ML and green tech researcher and engineer at King Abdulaziz University. In June 2025 she received the title of Youngest UN-Certified Saudi Researcher (أصغر باحثة سعودية معتمدة من الأمم المتحدة), for excellence in research in the technology sector, at UN Open Source Week, United Nations Headquarters, New York. Builds machine learning systems and hardware for environmental problems: Wahaj on urban heat, Maeen on pipeline leaks and Aykah, a patented smart bin. Holder of 18 awards and honors in total, including 6 awards and 3 medals, among them the UNCCD COP16 Young Researchers Award at 16 and three international special awards and two medals at the Seoul International Invention Fair 2026. نيللي المكتوم: باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء. نالت لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة في أسبوع الأمم المتحدة للمصادر المفتوحة بمقر الأمم المتحدة في نيويورك في يونيو 2025، ولها 18 جائزة وتكريمًا، منها جائزة الباحثين الشباب في COP16 وثلاث جوائز دولية وميداليتان في معرض سيؤول الدولي للاختراعات 2026.",
   nationality: { "@type": "Country", name: "Saudi Arabia" },
   homeLocation: { "@type": "Place", name: "Jeddah, Saudi Arabia" },
   affiliation: { "@type": "CollegeOrUniversity", name: "King Abdulaziz University", url: "https://www.kau.edu.sa/" },
@@ -104,7 +104,7 @@ const page = {
   "@id": "https://nelmkt.com/#profile",
   url: "https://nelmkt.com/",
   name: "Nelly Almaktoum - نيللي المكتوم",
-  description: "Portfolio of Nelly Almaktoum, AI/ML and green tech researcher and engineer and the youngest UN-certified Saudi researcher.",
+  description: "Portfolio of Nelly Almaktoum, AI/ML and green tech researcher and engineer at King Abdulaziz University.",
   mainEntity: { "@id": "https://nelmkt.com/#person" },
   primaryImageOfPage: awardsPhoto,
   dateModified: new Date().toISOString(),
