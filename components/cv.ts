@@ -19,7 +19,7 @@ export const cvPdfs = { en: cvPdf, ar: cvPdfAr } as const;
 
 export const cv = {
   name: "Nelly F. Almaktoum",
-  title: "Computer Science Student | AI/ML & Green Tech Researcher & Engineer",
+  title: "FCIT Student | AI/ML & Green Tech Researcher & Engineer",
   contact: [
     { label: "Jeddah, Saudi Arabia" },
     { label: "nelly@nelmkt.com", url: "mailto:nelly@nelmkt.com" },
@@ -31,7 +31,7 @@ export const cv = {
   ] as { label: string; url?: string }[],
 
   profile:
-    "AI/ML and green tech researcher and engineer, studying Computer Science at King Abdulaziz University on the Waed Distinctive Excellence track and preparing for Ph.D. study and an academic research career in machine learning and AI. I research and build reproducible, interpretable ML systems for environmental and infrastructure problems: urban heat modeling in Wahaj, leak detection from sensor data in Maeen, and the hardware of the patented Aykah smart bin (Patent No. SA495068330). In June 2025 I received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week at the United Nations Headquarters in New York. At COP16 I won the UNCCD Young Researchers Award as the youngest of 209 researchers and professors from 36 countries. My work has also earned awards and medals from Thailand, Taiwan, Hong Kong and Malaysia.",
+    "AI/ML and green tech researcher and engineer, studying at the Faculty of Computing and Information Technology (FCIT), King Abdulaziz University, on the Waed Distinctive Excellence track and preparing for Ph.D. study and an academic research career in machine learning and AI. I research and build reproducible, interpretable ML systems for environmental and infrastructure problems: urban heat modeling in Wahaj, leak detection from sensor data in Maeen, and the hardware of the patented Aykah smart bin (Patent No. SA495068330). In June 2025 I received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week at the United Nations Headquarters in New York. At COP16 I won the UNCCD Young Researchers Award as the youngest of 209 researchers and professors from 36 countries. My work has also earned awards and medals from Thailand, Taiwan, Hong Kong and Malaysia.",
 
   researchInterests: [
     { lead: "Research interests", text: "Neural networks and deep learning; green tech and AI for environmental sustainability and resilient infrastructure; representation learning; trustworthy and explainable AI; model evaluation and generalization; high-performance computing (HPC)." },
@@ -40,7 +40,7 @@ export const cv = {
   education: [
     {
       title: "King Abdulaziz University, Jeddah",
-      role: "B.S. Computer Science, Faculty of Computing and Information Technology",
+      role: "Bachelor’s degree, Faculty of Computing and Information Technology (FCIT)",
       date: "2025 – 2030 (expected)",
       bullets: [
         "Waed Distinctive Excellence track for gifted students (Waed Scholar).",
@@ -207,7 +207,7 @@ export const cv = {
 
 export const cvAr: typeof cv = {
   name: "نيللي فيصل المكتوم",
-  title: "طالبة علوم حاسب | أبحاث وهندسة الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء",
+  title: "طالبة في كلية الحاسبات | أبحاث وهندسة الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء",
   contact: [
     { label: "جدة، المملكة العربية السعودية" },
     { label: "nelly@nelmkt.com", url: "mailto:nelly@nelmkt.com" },
@@ -219,7 +219,7 @@ export const cvAr: typeof cv = {
   ],
 
   profile:
-    "باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء، وطالبة علوم حاسب في جامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في المجال. أبحث في أنظمة تعلّم آلة قابلة للتكرار والتفسير وأبنيها لتحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهّاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، وعتاد حاوية آيكة الذكية الحاصلة على براءة اختراع رقم SA495068330. في يونيو 2025 نلتُ لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة في أسبوع الأمم المتحدة للمصادر المفتوحة بمقر الأمم المتحدة في نيويورك، وفي COP16 فزتُ بجائزة الباحثين الشباب من UNCCD، وكنتُ الأصغر بين 209 باحثين وأساتذة من 36 دولة. كما نالت أعمالي جوائز وميداليات من تايلند وتايوان وهونغ كونغ وماليزيا.",
+    "باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء، وطالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في المجال. أبحث في أنظمة تعلّم آلة قابلة للتكرار والتفسير وأبنيها لتحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهّاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، وعتاد حاوية آيكة الذكية الحاصلة على براءة اختراع رقم SA495068330. في يونيو 2025 نلتُ لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة في أسبوع الأمم المتحدة للمصادر المفتوحة بمقر الأمم المتحدة في نيويورك، وفي COP16 فزتُ بجائزة الباحثين الشباب من UNCCD، وكنتُ الأصغر بين 209 باحثين وأساتذة من 36 دولة. كما نالت أعمالي جوائز وميداليات من تايلند وتايوان وهونغ كونغ وماليزيا.",
 
   researchInterests: [
     { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ التقنيات الخضراء وتوظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ الحوسبة عالية الأداء (HPC)." },
@@ -228,7 +228,7 @@ export const cvAr: typeof cv = {
   education: [
     {
       title: "جامعة الملك عبدالعزيز، جدة",
-      role: "بكالوريوس علوم الحاسب، كلية الحاسبات وتقنية المعلومات",
+      role: "بكالوريوس، كلية الحاسبات وتقنية المعلومات",
       date: "2025 – 2030 (متوقع)",
       bullets: [
         "مسار واعد للتميز النوعي للطلبة الموهوبين (منحة واعد).",

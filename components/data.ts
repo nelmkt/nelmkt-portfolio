@@ -7,13 +7,13 @@ export const profile = {
   tagline:
     "Undergraduate researcher and developer working across software, hardware, data, AI/ML and green tech.",
   about: [
-    "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study computer science at King Abdulaziz University and work as an AI/ML and green tech researcher and engineer.",
+    "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study at FCIT, King Abdulaziz University, and work as an AI/ML and green tech researcher and engineer.",
     "Most of what I work on sounds ordinary: a street bin, city trees, a leaking water pipe. The bin took me to a UN conference at 16, and the trees took me to Seoul. The pipe hasn’t taken me anywhere yet.",
     "I want to do research for a living, so the plan is a Ph.D. and then academia, ideally somewhere with a supercomputer.",
     "I hid a few things in this version of my site, which is mostly an excuse to put a video game on my CV.",
   ],
   aboutPro: [
-    "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study computer science at King Abdulaziz University and work as an AI/ML and green tech researcher and engineer.",
+    "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study at FCIT, King Abdulaziz University, and work as an AI/ML and green tech researcher and engineer.",
     "In high school I designed and built a solar-powered street bin, which took me to a UN conference when I was 16. In 2026 I was the technical lead on a prototype that finds leaks in water pipes, and I went to Seoul to present my research on how much trees cool Jeddah.",
     "After my degree I plan to do a Ph.D. and then work in academia, ideally at a university with a supercomputer.",
     "This site also has an arcade version with a small game, and I hid a few things in it.",
@@ -22,7 +22,7 @@ export const profile = {
   highlightDetail: "Title for excellence in research in the technology sector, UN Open Source Week, UN Headquarters, New York",
   stats: [
     { label: "CLASS", pro: "Role", value: "AI/ML & Green Tech Researcher - Engineer - Inventor" },
-    { label: "GUILD", pro: "University", value: "KAU - B.S. Computer Science - Waed track" },
+    { label: "GUILD", pro: "University", value: "KAU - FCIT - Waed track" },
     { label: "BASE", pro: "Location", value: "Jeddah, Saudi Arabia" },
     { label: "LANGS", pro: "Languages", value: "Arabic - English" },
     { label: "MAIN QUEST", pro: "Goal", value: "Ph.D., then academia" },
@@ -322,7 +322,7 @@ export const party = [
 export const academy = [
   {
     school: "King Abdulaziz University",
-    degree: "B.S. Computer Science - FCIT",
+    degree: "Bachelor’s degree - FCIT",
     when: "2025–2030 (expected)",
     note: "Waed Distinctive Excellence track for gifted students",
   },
