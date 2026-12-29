@@ -66,7 +66,7 @@ export const AR: Record<string, string> = {
   "FCIT Student at King Abdulaziz University (Waed ’26) - SIIF 2026 - UNCCD COP16 2024 - IEEE 2025 - Inventor - American Diploma - Mawhiba Alumna":
     "طالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز (واعد 2026) - SIIF 2026 - UNCCD COP16 2024 - IEEE 2025 - حاصلة على براءة اختراع - شهادة الثانوية الأمريكية - خريجة موهبة",
   "Undergraduate researcher and developer working across software, hardware, data, AI/ML and green tech.": "باحثة ومطوّرة في مرحلة البكالوريوس، أعمل في البرمجيات والعتاد والبيانات والذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء.",
-  "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study computer science at King Abdulaziz University and work as an AI/ML and green tech researcher and engineer.": "منذ صغري، إذا خطر لي سؤال ظللتُ أبحث حتى أعرف كيف ولماذا. وصلتُ إلى أولمبياد الرياضيات الوطني في الثالثة عشرة، وفي الرابعة عشرة كنتُ أقضي أمسياتي في قراءة الأبحاث وتعلّم البرمجة بنفسي. واليوم أدرس علوم الحاسب في جامعة الملك عبدالعزيز، وأعمل في أبحاث وهندسة الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء.",
+  "As a kid, if I had a question, I kept searching until I knew how and why. I reached the national math olympiad at 13, and at 14 I was spending my evenings reading research papers and teaching myself to code. Now I study at FCIT, King Abdulaziz University, and work as an AI/ML and green tech researcher and engineer.": "منذ صغري، إذا خطر لي سؤال ظللتُ أبحث حتى أعرف كيف ولماذا. وصلتُ إلى أولمبياد الرياضيات الوطني في الثالثة عشرة، وفي الرابعة عشرة كنتُ أقضي أمسياتي في قراءة الأبحاث وتعلّم البرمجة بنفسي. واليوم أدرس في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز، وأعمل في أبحاث وهندسة الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء.",
   "Most of what I work on sounds ordinary: a street bin, city trees, a leaking water pipe. The bin took me to a UN conference at 16, and the trees took me to Seoul. The pipe hasn’t taken me anywhere yet.": "معظم ما أعمل عليه يبدو عاديًا: حاوية في شارع، وأشجار في مدينة، وأنبوب يتسرّب منه الماء. الحاوية أوصلتني إلى مؤتمر للأمم المتحدة وأنا في السادسة عشرة، والأشجار أوصلتني إلى سيؤول، أما الأنبوب فلم يوصلني إلى أي مكان بعد.",
   "I want to do research for a living, so the plan is a Ph.D. and then academia, ideally somewhere with a supercomputer.": "أريد أن يكون البحث العلمي مهنتي، لذلك أخطط للدكتوراه ثم العمل الأكاديمي، ويا حبذا في جامعة لديها حاسوب فائق.",
   "I hid a few things in this version of my site, which is mostly an excuse to put a video game on my CV.": "خبأتُ أشياء في هذه النسخة من موقعي، وهي في الأصل حجة لأضع لعبة فيديو في سيرتي الذاتية.",
@@ -148,7 +148,7 @@ export const AR: Record<string, string> = {
   Languages: "اللغات",
   Goal: "الهدف",
   "Outside research": "اهتمامات أخرى",
-  "KAU - B.S. Computer Science - Waed track": "جامعة الملك عبدالعزيز - بكالوريوس علوم الحاسب - مسار واعد",
+  "KAU - FCIT - Waed track": "جامعة الملك عبدالعزيز - كلية الحاسبات وتقنية المعلومات - مسار واعد",
   "Jeddah, Saudi Arabia": "جدة، المملكة العربية السعودية",
   "Arabic - English": "العربية والإنجليزية",
   "Ph.D., then academia": "الدكتوراه ثم المسار الأكاديمي",
@@ -275,7 +275,7 @@ export const AR: Record<string, string> = {
   "Mawhiba: STEM enrichment classes for gifted students, 2022–2025": "موهبة: برامج إثرائية في العلوم والتقنية للطلبة الموهوبين، 2022 – 2025",
   "Jun 2025 – Present": "يونيو 2025 – الآن",
 
-  "B.S. Computer Science - FCIT": "بكالوريوس علوم الحاسب - كلية الحاسبات وتقنية المعلومات",
+  "Bachelor’s degree - FCIT": "بكالوريوس - كلية الحاسبات وتقنية المعلومات",
   "2025–2030 (expected)": "2025 – 2030 (متوقع)",
   "Waed Distinctive Excellence track for gifted students": "واعد للتميز النوعي (المواهب الخاصة)",
   "Dar Al Fikr Schools": "مدارس دار الفكر",
