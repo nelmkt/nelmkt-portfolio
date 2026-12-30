@@ -37,7 +37,7 @@ const arabicHeading = localFont({
 export const metadata: Metadata = {
   title: "Nelly Almaktoum (نيللي المكتوم) | AI/ML Researcher & Engineer",
   description:
-    "Nelly Almaktoum (نيللي المكتوم) received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week, United Nations Headquarters, New York, in June 2025. AI/ML and green tech researcher and engineer at King Abdulaziz University. Projects: Wahaj, Maeen and Aykah, a patented smart bin.",
+    "Nelly Almaktoum (نيللي المكتوم) received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week, United Nations Headquarters, New York, in June 2025. AI/ML and green tech researcher and engineer at King Abdulaziz University. Projects: Wahaj, Maeen and Aykah, a smart bin (patent application No. SA1020250299).",
   metadataBase: new URL("https://nelmkt.com"),
   alternates: { canonical: "/" },
   verification: { google: "0otI6-kde7ILOqKUtlE-i820y1zF7wYaeaEFJMN8U8I" },
