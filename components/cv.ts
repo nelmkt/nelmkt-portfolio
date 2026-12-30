@@ -89,7 +89,7 @@ export const cv = {
       bullets: [
         "Designed, built and prototyped a low-cost smart bin end to end: Raspberry Pi, ultrasonic fill sensing, LCD interface, LED status indicators, air filtration and solar power.",
         "Grounded in a community survey of 222 participants on waste habits and acceptance of smart waste technology, and developed into a business concept with its own identity.",
-        "Won the UNCCD Young Researchers Award at COP16, featured in the Saudi Gazette, and filed as patent application No. SA1020250299.",
+        "Won the UNCCD Young Researchers Award at COP16 and a Saudi Gazette feature; patent application No. SA1020250299.",
       ],
     },
   ] as CvEntry[],
