@@ -31,7 +31,7 @@ export const cv = {
   ] as { label: string; url?: string }[],
 
   profile:
-    "AI/ML and green tech researcher and engineer, studying at the Faculty of Computing and Information Technology (FCIT), King Abdulaziz University, on the Waed Distinctive Excellence track and preparing for Ph.D. study and an academic research career in machine learning and AI. I research and build reproducible, interpretable ML systems for environmental and infrastructure problems: urban heat modeling in Wahaj, leak detection from sensor data in Maeen, and the hardware of the patented Aykah smart bin (Patent No. SA495068330). In June 2025 I received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week at the United Nations Headquarters in New York. At COP16 I won the UNCCD Young Researchers Award as the youngest of 209 researchers and professors from 36 countries. My work has also earned awards and medals from Thailand, Taiwan, Hong Kong and Malaysia.",
+    "AI/ML and green tech researcher and engineer, studying at the Faculty of Computing and Information Technology (FCIT), King Abdulaziz University, on the Waed Distinctive Excellence track and preparing for Ph.D. study and an academic research career in machine learning and AI. I research and build reproducible, interpretable ML systems for environmental and infrastructure problems: urban heat modeling in Wahaj, leak detection from sensor data in Maeen, and the hardware of the Aykah smart bin (patent application No. SA1020250299). In June 2025 I received the title of Youngest UN-Certified Saudi Researcher at UN Open Source Week at the United Nations Headquarters in New York. At COP16 I won the UNCCD Young Researchers Award as the youngest of 209 researchers and professors from 36 countries. My work has also earned awards and medals from Thailand, Taiwan, Hong Kong and Malaysia.",
 
   researchInterests: [
     { lead: "Research interests", text: "Neural networks and deep learning; green tech and AI for environmental sustainability and resilient infrastructure; representation learning; trustworthy and explainable AI; model evaluation and generalization; high-performance computing (HPC)." },
@@ -83,19 +83,19 @@ export const cv = {
     },
     {
       title: "Aykah (آيكة): Solar-Powered IoT Smart Bin",
-      role: "Inventor and project lead - Patent No. SA495068330",
+      role: "Inventor and project lead - Patent application No. SA1020250299",
       date: "Oct 2024 – Mar 2025",
       link: { label: "github.com/nelmkt/Smart-Bin-Aykah", url: "https://github.com/nelmkt/Smart-Bin-Aykah" },
       bullets: [
         "Designed, built and prototyped a low-cost smart bin end to end: Raspberry Pi, ultrasonic fill sensing, LCD interface, LED status indicators, air filtration and solar power.",
         "Grounded in a community survey of 222 participants on waste habits and acceptance of smart waste technology, and developed into a business concept with its own identity.",
-        "Won the UNCCD Young Researchers Award at COP16, protected by Patent No. SA495068330, and featured in the Saudi Gazette.",
+        "Won the UNCCD Young Researchers Award at COP16, featured in the Saudi Gazette, and filed as patent application No. SA1020250299.",
       ],
     },
   ] as CvEntry[],
 
   publications: [
-    { lead: "Patent", text: "No. SA495068330, Aykah smart waste management system (inventor)" },
+    { lead: "Patent application", text: "No. SA1020250299, Aykah smart waste management system (inventor)", date: "2025" },
     { lead: "Research paper", text: "2nd Conference on Sustainability and Quality of Life, King Abdulaziz University", date: "2026" },
     {
       lead: "Software release",
@@ -219,7 +219,7 @@ export const cvAr: typeof cv = {
   ],
 
   profile:
-    "باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء، وطالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في المجال. أبحث في أنظمة تعلّم آلة قابلة للتكرار والتفسير وأبنيها لتحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهّاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، وعتاد حاوية آيكة الذكية الحاصلة على براءة اختراع رقم SA495068330. في يونيو 2025 نلتُ لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة في أسبوع الأمم المتحدة للمصادر المفتوحة بمقر الأمم المتحدة في نيويورك، وفي COP16 فزتُ بجائزة الباحثين الشباب من UNCCD، وكنتُ الأصغر بين 209 باحثين وأساتذة من 36 دولة. كما نالت أعمالي جوائز وميداليات من تايلند وتايوان وهونغ كونغ وماليزيا.",
+    "باحثة في الذكاء الاصطناعي وتعلّم الآلة والتقنيات الخضراء، وطالبة في كلية الحاسبات وتقنية المعلومات بجامعة الملك عبدالعزيز ضمن مسار واعد للتميز النوعي، وأسعى إلى دراسة الدكتوراه ومسيرة بحثية أكاديمية في المجال. أبحث في أنظمة تعلّم آلة قابلة للتكرار والتفسير وأبنيها لتحديات البيئة والبنية التحتية: نمذجة الحرارة الحضرية في وهّاج، ورصد تسريبات المياه من بيانات الحساسات في مَعين، وعتاد حاوية آيكة الذكية (طلب براءة اختراع رقم SA1020250299). في يونيو 2025 نلتُ لقب أصغر باحثة سعودية معتمدة من الأمم المتحدة في أسبوع الأمم المتحدة للمصادر المفتوحة بمقر الأمم المتحدة في نيويورك، وفي COP16 فزتُ بجائزة الباحثين الشباب من UNCCD، وكنتُ الأصغر بين 209 باحثين وأساتذة من 36 دولة. كما نالت أعمالي جوائز وميداليات من تايلند وتايوان وهونغ كونغ وماليزيا.",
 
   researchInterests: [
     { lead: "الاهتمامات البحثية", text: "الشبكات العصبية والتعلّم العميق؛ التقنيات الخضراء وتوظيف الذكاء الاصطناعي للاستدامة البيئية ومرونة البنية التحتية؛ تعلّم التمثيلات؛ الذكاء الاصطناعي الموثوق والقابل للتفسير؛ تقييم النماذج وقدرتها على التعميم؛ الحوسبة عالية الأداء (HPC)." },
@@ -271,19 +271,19 @@ export const cvAr: typeof cv = {
     },
     {
       title: "آيكة: حاوية نفايات ذكية بالطاقة الشمسية وإنترنت الأشياء",
-      role: "المخترعة وقائدة المشروع - براءة اختراع رقم SA495068330",
+      role: "المخترعة وقائدة المشروع - طلب براءة اختراع رقم SA1020250299",
       date: "أكتوبر 2024 – مارس 2025",
       link: { label: "github.com/nelmkt/Smart-Bin-Aykah", url: "https://github.com/nelmkt/Smart-Bin-Aykah" },
       bullets: [
         "صممتُ حاوية ذكية منخفضة التكلفة وبنيتُها حتى النموذج الأولي: Raspberry Pi وحساس بالموجات فوق الصوتية لقياس الامتلاء وشاشة LCD ومؤشرات LED وتنقية للهواء وطاقة شمسية.",
         "مبنية على استبيان مجتمعي شارك فيه 222 شخصًا حول عادات التخلص من النفايات وتقبّل الحلول الذكية، وطُوّرت إلى فكرة مشروع تجاري بهوية مستقلة.",
-        "فازت بجائزة الباحثين الشباب في COP16، وحصلت على براءة اختراع رقم SA495068330، ونشرت عنها صحيفة سعودي جازيت.",
+        "فازت بجائزة الباحثين الشباب في COP16، ونشرت عنها صحيفة سعودي جازيت، وقُدّم لها طلب براءة اختراع برقم SA1020250299.",
       ],
     },
   ],
 
   publications: [
-    { lead: "براءة اختراع", text: "رقم SA495068330، نظام آيكة الذكي لإدارة النفايات (المخترعة)" },
+    { lead: "طلب براءة اختراع", text: "رقم SA1020250299، نظام آيكة الذكي لإدارة النفايات (المخترعة)", date: "2025" },
     { lead: "ورقة بحثية", text: "المؤتمر الثاني للاستدامة وجودة الحياة، جامعة الملك عبدالعزيز", date: "2026" },
     {
       lead: "إصدار برمجي",
@@ -401,7 +401,7 @@ export const cvLabels = {
     researchInterests: "Research interests",
     education: "Education",
     research: "Research Experience & Selected Projects",
-    publications: "Research Outputs & Patent",
+    publications: "Research Outputs & Patent Application",
     awards: "Awards & Honors",
     leadership: "Leadership & Extracurricular Activities",
     events: "Conferences, Competitions & Events",
@@ -417,7 +417,7 @@ export const cvLabels = {
     researchInterests: "الاهتمامات البحثية",
     education: "التعليم",
     research: "الخبرة البحثية ومشاريع مختارة",
-    publications: "المخرجات البحثية وبراءة الاختراع",
+    publications: "المخرجات البحثية وطلب براءة الاختراع",
     awards: "الجوائز والتكريم",
     leadership: "القيادة والأنشطة اللاصفية",
     events: "المؤتمرات والمسابقات والفعاليات",

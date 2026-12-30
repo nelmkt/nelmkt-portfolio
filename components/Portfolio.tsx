@@ -49,7 +49,7 @@ const stories = [
     id: "aykah",
     title: "Aykah: a solar-powered smart bin",
     text: "I surveyed 222 people about waste in Jeddah. 72% blamed a lack of public awareness and 82% supported smarter technology, so I gave Aykah a screen that shows people how to use it. It runs on solar power, senses how full it is and filters odors. I built the first one in high school with about 504 SAR of electronics.",
-    awards: ["Patent No. SA495068330", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
+    awards: ["Patent application No. SA1020250299", "UN Young Researchers Award at 16, youngest of 209", "Bronze medal at i3EC 2026, Malaysia", "National recognition from two Saudi government bodies"],
     links: [
       { label: "See how it works", url: "https://github.com/nelmkt/Smart-Bin-Aykah#how-it-works" },
       { label: "Read the news story", url: "https://saudigazette.com.sa/article/664214/saudi-arabia/how-curiosity-led-a-saudi-teenager-to-develop-a-un-award-winning-smart-waste-management-solution" },
@@ -647,7 +647,7 @@ export default function Portfolio({ home = "en" }: { home?: Lang }) {
               <h3>
                 <Dual a="MY FULL CV" p="My full CV" />
               </h3>
-              <p>{tr("Education, research, patent, awards, leadership and activities.")}</p>
+              <p>{tr("Education, research, patent application, awards, leadership and activities.")}</p>
               <div className="cv-actions">
                 <a className="cv-btn primary" href={cvPage[ar ? "ar" : "en"]}>
                   {tr("View CV")}
